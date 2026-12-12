@@ -1,5 +1,4 @@
 {
-  "_meta": "Importer/caller: Blackwall Orchestrator (this chat). Affected repo: Blackwall-xs/blackwall-site. Affected API/data: src/content/status.json fields (titleTesting.stage, titleTesting.progress, titleTesting.stages[].done). Data schema: types.ts TitleTestData { title: string, stage: TitleTestStageState, progress: number, stages: TitleTestStage[] }. User verbatim instruction: \"The website status is wrong, the executable of the title is not running yet, make the visual beter\".",
   "updated": "2026-12-12",
   "stage": {
     "current": 3,
@@ -91,7 +90,7 @@
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-12T03:53:08Z"
+    "at": "2026-12-12T17:01:44Z"
   },
   "titleTesting": {
     "title": "GTA VI",
