@@ -5,12 +5,19 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Daily refresh of the deployed snapshots (09:00 UTC). Pull request builds
+    # keep the committed snapshots so npm run verify stays offline.
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  # The deploy refresh reads the blackwall-core CI runs and task issues.
+  actions: read
+  issues: read
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -37,6 +44,18 @@ jobs:
       - name: Install Chromium for the site checks
         if: github.event_name == 'pull_request'
         run: npx playwright install --with-deps chromium
+
+      # Deploy builds regenerate the snapshots so the published page carries
+      # fresh figures without pushing to protected main. Pull request builds
+      # skip this and use the committed snapshots, keeping verify offline and
+      # reproducible.
+      - name: Refresh status snapshots
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run status
+          npm run core-info
 
       - name: Build
         run: npm run build
