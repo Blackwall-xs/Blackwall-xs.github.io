@@ -175,7 +175,7 @@ export const pt: SiteData = {
     {
       question: 'O projeto é open source? Como contribuo?',
       answer:
-        'Sim. O núcleo do runner e o quadro de tarefas são públicos no GitHub (Blackwall-xs/blackwall-core e Blackwall-xs/blackwall-plan-tasks), ambos sob GPL-3.0-or-later. Escolhe uma tarefa do quadro, abre uma issue e envia um pull request; o Discord serve para coordenação, não para acesso.'
+        'Sim. O núcleo do runner e o plano são públicos no GitHub em Blackwall-xs/blackwall-core, sob GPL-3.0-or-later. Escolhe uma tarefa nas issues ou no quadro da organização, abre uma issue e envia um pull request; o Discord serve para coordenação, não para acesso.'
     },
   ],
   ui: {
@@ -249,18 +249,18 @@ export const pt: SiteData = {
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas e verificações do repositório vêm do quadro público do plano; o progresso das tarefas conta os dois quadros (Blackwall-xs/blackwall-plan-tasks para o plano e Blackwall-xs/blackwall-core para o núcleo do runner) e a última execução de CI; os números de cobertura vêm do README do runner.',
+        'As etapas e as verificações do repositório vêm do plano público em Blackwall-xs/blackwall-core; o progresso das tarefas conta as issues de tarefas nesse repositório e a última execução de CI; os números de cobertura vêm do README do runner.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
         'A etapa 2 fechou com as quatro provas de conceito concluídas; o trabalho está agora na etapa 3, o núcleo.',
       gatesTitle: 'Verificações',
       gatesNote:
-        'Correm no repositório público do plano em cada pull request e em cada push para a main, não neste site.',
+        'Correm em Blackwall-xs/blackwall-core em cada pull request e em cada push para a main, não neste site.',
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
       tracksNote:
-        'Fechada é concluída, a etiqueta «in-progress» é ativa, a etiqueta «blocked» é bloqueada, e as restantes estão em fila. O repositório do plano e o núcleo do runner contam em conjunto.',
+        'Fechada é concluída, a etiqueta «in-progress» é ativa, a etiqueta «blocked» é bloqueada, e as restantes estão em fila. As tarefas do plano e as tarefas do núcleo do runner contam em conjunto.',
       ciTitle: 'Integração contínua',
       ciSuccess: 'A passar',
       ciFailure: 'A falhar',
@@ -301,7 +301,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado dos quadros públicos de tarefas (Blackwall-xs/blackwall-plan-tasks e Blackwall-xs/blackwall-core): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado das issues públicas de tarefas em Blackwall-xs/blackwall-core: a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
         'Progresso pelos estágios de teste do primeiro título. A barra preenche à medida que os estágios são concluídos.',
@@ -332,7 +332,7 @@ export const pt: SiteData = {
       steps: [
         {
           title: 'Lê o plano',
-          body: 'Começa pelo PLAN.md em Blackwall-xs/blackwall-plan-tasks e pelo quadro de tarefas: as tarefas e o seu estado são públicos.',
+          body: 'Começa por docs/plan/PLAN.md em Blackwall-xs/blackwall-core e pelo quadro da organização (github.com/orgs/Blackwall-xs/projects/1): as tarefas e o seu estado são públicos.',
         },
         {
           title: 'Escolhe uma tarefa aberta',

@@ -3,13 +3,17 @@
 Public site for Blackwall: the experimental Xbox Series X|S title runner for
 Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
-Live: https://blackwall-6.github.io/blackwall-site/
+Live: https://blackwall-xs.github.io/blackwall-site/
 
-The runner core lives in `Blackwall-xs/blackwall-core` and the task board in
-`Blackwall-xs/blackwall-plan-tasks`. Both repositories are public on GitHub under
-GPL-3.0-or-later, and so is this site. Contribution happens through public issues
-and pull requests: pick a task, agree the scope in an issue, and send a pull
-request with a second reviewer. The Blackwall Discord
+The runner core and the plan live in `Blackwall-xs/blackwall-core`, public on
+GitHub under GPL-3.0-or-later, and so is this site. The former planning
+repository was archived on 2026-12-15 and folded into core: its issues moved
+with numbers preserved and the plan docs live at `docs/plan/`
+(`docs/plan/PLAN.md`, `docs/plan/README.md`). Tasks are tracked in the core
+issues and on the organisation board
+<https://github.com/orgs/Blackwall-xs/projects/1>. Contribution happens through
+public issues and pull requests: pick a task, agree the scope in an issue, and
+send a pull request with a second reviewer. The Blackwall Discord
 (<https://discord.gg/eeuYhcP3av>) is for coordination and questions, not for
 access.
 
@@ -94,12 +98,11 @@ The status section (`src/components/StatusSection.vue`) renders
 - `stages`: plan stages and their state.
 - `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
   `main` passed.
-- `tracks` / `totals`: task counts per track, from the task issues in both
-  repositories the board covers: `Blackwall-xs/blackwall-plan-tasks` (an
-  `E`/`V`/`N`/`M` id in the title names the track) and
-  `Blackwall-xs/blackwall-core` (the `task` label, all in the core track).
-  Closed = done, open with the `blocked` label = blocked, open with the
-  `in-progress` label = active, the rest = queued.
+- `tracks` / `totals`: task counts per track, from the task issues in
+  `Blackwall-xs/blackwall-core`: an `E`/`V`/`N`/`M` id in the title names the
+  track, and the `task` label marks the core track. Closed = done, open with the
+  `blocked` label = blocked, open with the `in-progress` label = active, the
+  rest = queued.
 - `ci`: the last `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
@@ -141,7 +144,7 @@ can be run by hand (`workflow_dispatch`):
    merge that would publish it.
 
 `dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
-site is served from `https://blackwall-6.github.io/blackwall-site/`, so
+site is served from `https://blackwall-xs.github.io/blackwall-site/`, so
 `vite.config.ts` sets `base: '/blackwall-site/'`; changing that base without
 changing the repository name breaks every asset URL.
 
