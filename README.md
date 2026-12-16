@@ -1,9 +1,9 @@
-# blackwall-site
+# Blackwall-xs.github.io
 
 Public site for Blackwall: the experimental Xbox Series X|S title runner for
 Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
-Live: https://blackwall-xs.github.io/blackwall-site/
+Live: https://blackwall-xs.github.io/
 
 The runner core and the plan live in `Blackwall-xs/blackwall-core`, public on
 GitHub under GPL-3.0-or-later, and so is this site. The former planning
@@ -44,12 +44,12 @@ Testing on other people's machines is not open at this stage.
 
 ```sh
 npm ci            # install exactly what package-lock.json pins
-npm run dev       # dev server at http://localhost:5173/blackwall-site/
+npm run dev       # dev server at http://localhost:5173/
 npm run build     # vue-tsc --noEmit, then vite build into dist/
 npm run preview   # serve the built dist/
 npm run status    # refresh the status snapshot from the task board
 npm run core-info # refresh the coverage snapshot from the runner README
-npm run verify    # build, serve dist under /blackwall-site/, drive it in Chromium
+npm run verify    # build, serve dist at the site root /, drive it in Chromium
 ```
 
 `npm run verify` is the check that matters before a pull request: it rebuilds the
@@ -138,19 +138,20 @@ Coverage counts shim and API items, not titles that run, and the panel says so.
 can be run by hand (`workflow_dispatch`):
 
 1. `npm ci`, then `npm run build`.
-2. The build fails if `dist/index.html` does not reference `/blackwall-site/`.
+2. The build fails if `dist/index.html` does not reference `/assets/`.
 3. `dist/` is uploaded as the Pages artifact and deployed.
 4. On a pull request the same job builds but does not deploy, installs
    Chromium and runs `npm run verify`, so a broken page is caught before the
    merge that would publish it.
 
 `dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
-site is served from `https://blackwall-xs.github.io/blackwall-site/`, so
-`vite.config.ts` sets `base: '/blackwall-site/'`; changing that base without
-changing the repository name breaks every asset URL.
+site is served from `https://blackwall-xs.github.io/`, the organisation root, so
+`vite.config.ts` sets `base: '/'`; this repository is the organisation Pages
+repository, one of the two names Pages serves at the root. Changing that base
+without a matching repository rename breaks every asset URL.
 
 Pages must stay on **GitHub Actions** as its source (`gh api
-repos/Blackwall-xs/blackwall-site/pages` reports `"build_type": "workflow"`). If it
+repos/Blackwall-xs/Blackwall-xs.github.io/pages` reports `"build_type": "workflow"`). If it
 is switched to "deploy from a branch", Pages publishes the repository root,
 which has no built assets, and the site renders as an empty page with the title
 only. The workflow publishes a build artifact, so the source setting is part of

@@ -6,7 +6,7 @@ defineProps<{
   license: string
 }>()
 
-const SITE_REPO = 'https://github.com/Blackwall-xs/blackwall-site'
+const SITE_REPO = 'https://github.com/Blackwall-xs/Blackwall-xs.github.io'
 const DISCORD = 'https://discord.gg/eeuYhcP3av'
 
 const year = new Date().getFullYear()
