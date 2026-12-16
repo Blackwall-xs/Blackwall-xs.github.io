@@ -101,7 +101,13 @@ check('dist html declares English', /<html lang="en"/.test(indexHtml))
 // says the project is not shipping yet.
 check('title says in development', /<title>[^<]*in development[^<]*<\/title>/.test(indexHtml), indexHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
 check('meta description drops the live claim', !/Live project status/i.test(indexHtml))
-check('canonical url present', indexHtml.includes('rel="canonical"') && indexHtml.includes('https://blackwall-xs.github.io/blackwall-site/'))
+// Match the canonical link tag itself: og:image and twitter:image also carry
+// the Pages prefix, so a loose substring check would pass on a partial revert.
+check(
+  'canonical url present',
+  /<link[^>]+rel="canonical"[^>]+href="https:\/\/blackwall-xs\.github\.io\/blackwall-site\/"/.test(indexHtml) &&
+    !indexHtml.includes('blackwall-6.github.io'),
+)
 check('og:url and og:locale present', indexHtml.includes('property="og:url"') && indexHtml.includes('property="og:locale"'))
 check(
   'og:image is declared 1200x630',
@@ -625,7 +631,8 @@ try {
   )
   check(
     'status copy follows the toggle',
-    ((await page.textContent('.status .intro')) ?? '').includes('Blackwall-xs/blackwall-core'),
+    ((await page.textContent('.status .intro')) ?? '').includes('plano público em Blackwall-xs/blackwall-core'),
+    (await page.textContent('.status .intro')) ?? '',
   )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
