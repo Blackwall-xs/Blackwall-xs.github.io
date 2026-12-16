@@ -192,6 +192,7 @@ export const en: SiteData = {
       features: 'Runner',
       contribute: 'Contribute',
       discord: 'Discord',
+      github: 'GitHub',
       menu: 'Menu',
       close: 'Close',
     },
@@ -199,6 +200,7 @@ export const en: SiteData = {
       primaryNav: 'Primary',
       contentTabs: 'Content views',
       discord: 'Join the Blackwall Discord',
+      github: 'Blackwall on GitHub',
       brandHome: 'Blackwall, back to top',
       languageGroup: 'Language',
     },
@@ -327,6 +329,7 @@ export const en: SiteData = {
       intro:
         'Blackwall is developed in public repositories on GitHub under GPL-3.0-or-later. Pick a task from the board, open an issue, and send a pull request.',
       ctaDiscord: 'Join the Discord',
+      ctaGithub: 'GitHub',
       ctaStatus: 'See the status',
       stepsTitle: 'How to contribute',
       steps: [

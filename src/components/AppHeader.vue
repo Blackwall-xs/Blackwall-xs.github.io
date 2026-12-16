@@ -12,6 +12,7 @@ const emit = defineEmits<{
 }>()
 
 const DISCORD = 'https://discord.gg/eeuYhcP3av'
+const GITHUB_ORG = 'https://github.com/Blackwall-xs'
 
 // Four destinations only: the two detail tabs live inside the content section,
 // where the tab strip owns them. One link, one current marker.
@@ -107,6 +108,22 @@ onBeforeUnmount(() => {
       </nav>
 
       <a
+        class="header-github"
+        :href="GITHUB_ORG"
+        target="_blank"
+        rel="noreferrer noopener"
+        :aria-label="ui.a11y.github"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="github-label">{{ ui.nav.github }}</span>
+      </a>
+
+      <a
         class="header-discord"
         :href="DISCORD"
         target="_blank"
@@ -180,6 +197,17 @@ onBeforeUnmount(() => {
         @click="closeMenu"
       >
         <span>{{ ui.nav.discord }}</span>
+        <span class="idx mono" aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="mobile-github"
+        :href="GITHUB_ORG"
+        target="_blank"
+        rel="noreferrer noopener"
+        :aria-label="ui.a11y.github"
+        @click="closeMenu"
+      >
+        <span>{{ ui.nav.github }}</span>
         <span class="idx mono" aria-hidden="true">↗</span>
       </a>
     </nav>
@@ -341,6 +369,38 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 
+/* Idle button from the design system: panel fill, accent border, light text.
+   The Discord button carries cyan; GitHub stays on the primary red family so
+   the two read as separate controls without borrowing a status hue. */
+.header-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  min-height: 2rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.7rem;
+}
+
+.header-github svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.header-github:hover {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: #080808;
+  text-decoration: none;
+}
+
 .lang {
   display: inline-flex;
   align-items: center;
@@ -473,6 +533,12 @@ onBeforeUnmount(() => {
   border-left-color: var(--signal-magenta);
 }
 
+.mobile-nav .mobile-github {
+  border-radius: var(--radius-sm);
+  background: rgba(23, 23, 23, 0.7);
+  color: var(--text);
+}
+
 .progress {
   height: 2px;
   background: transparent;
@@ -499,8 +565,11 @@ onBeforeUnmount(() => {
   .links {
     display: none;
   }
-  .header-discord {
+  .header-github {
     margin-left: auto;
+  }
+  .header-discord {
+    margin-left: 0;
   }
   .lang {
     margin-left: 0;
@@ -527,11 +596,30 @@ onBeforeUnmount(() => {
   .header-discord .discord-label {
     display: none;
   }
+  .header-github {
+    gap: 0;
+    padding: 0.3rem 0.55rem;
+  }
+  .header-github .github-label {
+    display: none;
+  }
 }
 
 @media (max-width: 420px) {
   .wordmark {
     display: none;
+  }
+}
+
+/* Both icon buttons plus the language switch and the menu toggle have to fit
+   a 320px phone without sideways scroll. */
+@media (max-width: 380px) {
+  .bar {
+    gap: 0.35rem;
+  }
+  .menu-toggle {
+    padding: 0.42rem 0.45rem;
+    gap: 0.35rem;
   }
 }
 </style>

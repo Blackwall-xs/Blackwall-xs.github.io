@@ -53,6 +53,7 @@ export interface UiStrings {
     features: string
     contribute: string
     discord: string
+    github: string
     menu: string
     close: string
   }
@@ -60,6 +61,7 @@ export interface UiStrings {
     primaryNav: string
     contentTabs: string
     discord: string
+    github: string
     brandHome: string
     languageGroup: string
   }
@@ -145,6 +147,7 @@ export interface UiStrings {
     title: string
     intro: string
     ctaDiscord: string
+    ctaGithub: string
     ctaStatus: string
     stepsTitle: string
     steps: { title: string; body: string }[]
