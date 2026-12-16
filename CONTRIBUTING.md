@@ -1,4 +1,4 @@
-# Contributing to blackwall-site
+# Contributing to Blackwall-xs.github.io
 
 This repository is the public site for Blackwall, the experimental Xbox Series
 X|S title runner for Windows x64. It is a small static site: Vite, Vue 3 and
@@ -33,15 +33,15 @@ one of the two languages, an accessibility defect, a check added to
 Node 20 or newer. No secrets and no network access beyond `npm ci`.
 
 ```sh
-git clone https://github.com/Blackwall-xs/blackwall-site.git
-cd blackwall-site
+git clone https://github.com/Blackwall-xs/Blackwall-xs.github.io.git
+cd Blackwall-xs.github.io
 npm ci
-npm run dev       # http://localhost:5173/blackwall-site/
+npm run dev       # http://localhost:5173/
 npm run verify    # production build, then headless checks
 ```
 
 `npm run verify` is the gate before a pull request. It rebuilds the site, serves
-`dist/` under `/blackwall-site/` (the path GitHub Pages uses) and drives it in
+`dist/` at the site root `/` (the path GitHub Pages uses) and drives it in
 headless Chromium: default language, status data, tabs, the PT/EN toggle,
 console errors, failed requests and horizontal overflow at 390px. It writes
 screenshots to `test-results/`.
@@ -60,9 +60,10 @@ Other commands:
 - **Two languages, always.** Every visible string lives in `src/content/en.ts`
   and `src/content/pt.ts`. A pull request that adds English without Portuguese
   is incomplete. English is the default; the toggle must switch every string.
-- **The base path.** `vite.config.ts` sets `base: '/blackwall-site/'` because
-  the site is served from a repository subpath. Asset URLs must keep that
-  prefix, and the workflow fails the build if `dist/index.html` loses it.
+- **The base path.** `vite.config.ts` sets `base: '/'` because this repository
+  is the organisation Pages site, served from the domain root. Asset URLs are
+  `/assets/...`, and the workflow fails the build if `dist/index.html` loses
+  that path.
 - **No runtime API calls.** The status section reads a committed snapshot. The
   page must stay static and reproducible: no fetch to GitHub, no trackers, no
   cookies, no webfonts.

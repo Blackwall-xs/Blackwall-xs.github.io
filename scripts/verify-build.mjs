@@ -3,8 +3,8 @@
 //
 //   npm run verify
 //
-// Builds the site, serves dist/ under /blackwall-site/ (the path Pages uses),
-// and drives it in headless Chromium. Fails on any console error, missing
+// Builds the site, serves dist/ at the site root / (the org Pages path), and
+// drives it in headless Chromium. Fails on any console error, missing
 // status data, wrong default language, or horizontal overflow.
 import { execSync } from 'node:child_process'
 import { createServer } from 'node:http'
@@ -18,7 +18,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
 const OUT = join(ROOT, 'test-results')
 const STATUS = join(ROOT, 'src', 'content', 'status.json')
-const BASE = '/blackwall-site/'
+const BASE = '/'
 const PORT = 4173
 const ORIGIN = `http://127.0.0.1:${PORT}`
 
@@ -94,7 +94,8 @@ execSync('npm run build', { cwd: ROOT, stdio: 'inherit' })
 
 const indexHtml = readFileSync(join(DIST, 'index.html'), 'utf8')
 check('dist/index.html exists', indexHtml.length > 0)
-check('dist assets use the Pages base path', indexHtml.includes(`${BASE}assets/`))
+check('dist assets are served from /assets/', indexHtml.includes(`${BASE}assets/`))
+check('dist html carries no /blackwall-site/ path', !indexHtml.includes('/blackwall-site/'))
 check('dist html declares English', /<html lang="en"/.test(indexHtml))
 
 // Metadata: a 1200x630 unfurl card, an explicit canonical URL and a title that
@@ -105,7 +106,8 @@ check('meta description drops the live claim', !/Live project status/i.test(inde
 // the Pages prefix, so a loose substring check would pass on a partial revert.
 check(
   'canonical url present',
-  /<link[^>]+rel="canonical"[^>]+href="https:\/\/blackwall-xs\.github\.io\/blackwall-site\/"/.test(indexHtml) &&
+  /<link[^>]+rel="canonical"[^>]+href="https:\/\/blackwall-xs\.github\.io\/"/.test(indexHtml) &&
+    !indexHtml.includes('/blackwall-site/') &&
     !indexHtml.includes('blackwall-6.github.io'),
 )
 check('og:url and og:locale present', indexHtml.includes('property="og:url"') && indexHtml.includes('property="og:locale"'))
@@ -376,7 +378,7 @@ try {
       (link) =>
         link.icons === 1 &&
         /Site repository/.test(link.label ?? '') &&
-        link.href === 'https://github.com/Blackwall-xs/blackwall-site',
+        link.href === 'https://github.com/Blackwall-xs/Blackwall-xs.github.io',
     ),
     JSON.stringify(footerIconLinks),
   )
@@ -577,7 +579,7 @@ try {
   )
   check(
     'the public site repository is linked once',
-    repoLinks.filter((href) => href === 'https://github.com/Blackwall-xs/blackwall-site').length === 1,
+    repoLinks.filter((href) => href === 'https://github.com/Blackwall-xs/Blackwall-xs.github.io').length === 1,
     repoLinks.join(' | '),
   )
 

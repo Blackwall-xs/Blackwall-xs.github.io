@@ -1,4 +1,4 @@
-<!-- Importer/caller: Blackwall Orchestrator (this chat). Affected repo: Blackwall-xs/blackwall-site. Affected API/data: src/components/StatusSection.vue tt-stage chip styling for TitleTestStageState 'notStarted'. Data schema: types.ts TitleTestStageState ('notStarted' | 'inProgress' | 'done'). User verbatim instruction: "The website status is wrong, the executable of the title is not running yet, make the visual beter". -->
+<!-- Importer/caller: Blackwall Orchestrator (this chat). Affected repo: Blackwall-xs/Blackwall-xs.github.io. Affected API/data: src/components/StatusSection.vue tt-stage chip styling for TitleTestStageState 'notStarted'. Data schema: types.ts TitleTestStageState ('notStarted' | 'inProgress' | 'done'). User verbatim instruction: "The website status is wrong, the executable of the title is not running yet, make the visual beter". -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CoreInfoData, Lang, StatusData, UiStrings } from '../content/types'
