@@ -1,51 +1,42 @@
 #!/usr/bin/env node
-// Regenerates src/content/status.json from the GitHub task board and CI runs.
+// Regenerates src/content/status.json from the blackwall-core task board and CI
+// runs.
 //
 // Usage:
 //   npm run status                 # uses the local `gh` login
-//   BLACKWALL_STATUS_TOKEN=... npm run status
+//   GH_TOKEN=... npm run status
 //
 // The site never calls GitHub at runtime: it renders the committed snapshot, so
 // the build stays offline and reproducible. Run this to refresh the snapshot.
+//
+// An API failure fails the run (exit 1) on purpose: the workflow has to go red
+// instead of silently keeping an old snapshot.
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/status.json')
 
-const PLAN_REPO = 'Blackwall-xs/blackwall-plan-tasks'
 const CORE_REPO = 'Blackwall-xs/blackwall-core'
 const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
 const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
 
-// The org board (Blackwall-xs project 1) covers two repositories, and a panel
-// that reads only one of them reports a fraction of the work: the plan repo
-// carried 25 tasks while the runner core had 71, 17 of them still open. Both
-// repositories are read here and every task is filed under one of the four
-// tracks. The plan repo names a task by the E/V/N/M id in its title; the core
-// repo marks one with the `task` label and it belongs to the core track.
-const SOURCES = [
-  {
-    repo: PLAN_REPO,
-    label: 'plan',
+// The archived plan repository was folded into blackwall-core, so every task
+// lives there now, marked with the `task` label. The E/V/N/M id in the title
+// says which track a task belongs to; an N task or a task with no id at all is
+// core work.
+const TRACK_SOURCE = {
+  repo: CORE_REPO,
+  label: 'core',
+  track: (title, labels) => {
     // Board hygiene issues carry the label but no task id; they are not tasks.
-    track: (title, labels) => {
-      if (!labels.includes('task')) return null
-      const match = /^\[?([EVNM])\d+\b/.exec(title)
-      return match ? TRACK_BY_PREFIX[match[1]] : null
-    },
-    // One task can have an older duplicate issue, so keep the newest per id.
-    dedupeById: true,
+    if (!labels.includes('task')) return null
+    const match = /^\[?([EVNM])\d+\b/.exec(title)
+    return match ? TRACK_BY_PREFIX[match[1]] : 'core'
   },
-  {
-    repo: CORE_REPO,
-    label: 'core',
-    track: (title, labels) => (labels.includes('task') ? 'core' : null),
-    dedupeById: false,
-  },
-]
+}
 
 // Stages are a plan decision, not something the API can tell us. Stages 0 to 2
 // closed (the four proofs of concept are done); stage 3 is the core, in progress.
@@ -88,30 +79,22 @@ function hasGh() {
 }
 
 function ghApi(path) {
-  const env = { ...process.env }
-  if (process.env.BLACKWALL_STATUS_TOKEN) env.GH_TOKEN = process.env.BLACKWALL_STATUS_TOKEN
   // --slurp wraps every page in one array, so the output is always valid JSON.
   const out = execFileSync('gh', ['api', '--paginate', '--slurp', path], {
     encoding: 'utf8',
     maxBuffer: 32 * 1024 * 1024,
-    env,
   })
   const pages = JSON.parse(out)
   return pages.flatMap((page) => (Array.isArray(page) ? page : [page]))
 }
 
-function keepCommitted(reason) {
-  console.warn(`status: ${reason}; keeping the committed snapshot.`)
-  try {
-    readFileSync(OUT, 'utf8')
-    process.exit(0)
-  } catch {
-    console.error('status: no committed snapshot to fall back to.')
-    process.exit(1)
-  }
+// No fallback on purpose: a stale snapshot must not look like a healthy refresh.
+function fail(reason) {
+  console.error(`status: ${reason}; the snapshot was not refreshed.`)
+  process.exit(1)
 }
 
-if (!hasGh()) keepCommitted('the gh CLI is not available')
+if (!hasGh()) fail('the gh CLI is not available')
 
 function loadTasks(source) {
   const issues = ghApi(`repos/${source.repo}/issues?state=all&per_page=100`)
@@ -122,7 +105,8 @@ function loadTasks(source) {
     const title = issue.title ?? ''
     const track = source.track(title, labels)
     if (!track || !TRACK_ORDER.includes(track)) continue
-    const id = source.dedupeById ? /^\[?([EVNM]\d+)\b/.exec(title)?.[1] : null
+    // One task can have an older duplicate issue, so keep the newest per id.
+    const id = /^\[?([EVNM]\d+)\b/.exec(title)?.[1] ?? null
     const key = id ?? String(issue.number)
     const previous = byKey.get(key)
     if (!previous || previous.number < issue.number) {
@@ -135,17 +119,14 @@ function loadTasks(source) {
 let runs
 let tasks = []
 try {
-  for (const source of SOURCES) {
-    const found = loadTasks(source)
-    const open = found.filter((task) => task.state !== 'closed').length
-    console.log(`status: ${source.label} board ${source.repo}: ${found.length} tasks, ${open} open`)
-    tasks.push(...found)
-  }
-  // Gates follow the plan repository's CI: it is the workflow that checks the
-  // plan, the task front matter and the repository automation.
-  runs = ghApi(`repos/${PLAN_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+  tasks = loadTasks(TRACK_SOURCE)
+  const open = tasks.filter((task) => task.state !== 'closed').length
+  console.log(`status: ${TRACK_SOURCE.label} board ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
+  // Gates follow the runner core's CI workflow on main: it is the workflow
+  // that builds and tests the runner itself.
+  runs = ghApi(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
 } catch (error) {
-  keepCommitted(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
+  fail(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
 }
 
 const tracks = new Map(
