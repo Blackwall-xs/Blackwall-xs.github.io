@@ -88,6 +88,17 @@ function ghApi(path) {
   return pages.flatMap((page) => (Array.isArray(page) ? page : [page]))
 }
 
+// One request, no pagination. `gh api` prints the response body as it comes: an
+// object for endpoints like the workflow runs list, an array for list
+// endpoints. Callers normalize both shapes.
+function ghApiSingle(path) {
+  const out = execFileSync('gh', ['api', path], {
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+  })
+  return JSON.parse(out)
+}
+
 // No fallback on purpose: a stale snapshot must not look like a healthy refresh.
 function fail(reason) {
   console.error(`status: ${reason}; the snapshot was not refreshed.`)
@@ -123,8 +134,10 @@ try {
   const open = tasks.filter((task) => task.state !== 'closed').length
   console.log(`status: ${TRACK_SOURCE.label} board ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
   // Gates follow the runner core's CI workflow on main: it is the workflow
-  // that builds and tests the runner itself.
-  runs = ghApi(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+  // that builds and tests the runner itself. One page only: --paginate with
+  // per_page=1 walks every CI run page (hundreds of requests, minutes per
+  // refresh) to return the single run we need.
+  runs = ghApiSingle(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
 } catch (error) {
   fail(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
 }
@@ -154,8 +167,17 @@ const totals = ordered.reduce(
   { done: 0, active: 0, queued: 0, blocked: 0, total: 0 },
 )
 
-// The runs endpoint answers with { workflow_runs: [...] }, not a bare array.
-const latest = runs.flatMap((page) => page.workflow_runs ?? [page])[0]
+// The runs endpoint answers with { workflow_runs: [...] }, not a bare array. A
+// list endpoint would answer with an array and a single run is one object, so
+// every shape normalizes to a list.
+const runList = Array.isArray(runs)
+  ? runs
+  : Array.isArray(runs?.workflow_runs)
+    ? runs.workflow_runs
+    : runs
+      ? [runs]
+      : []
+const latest = runList[0]
 const conclusion = !latest
   ? 'unknown'
   : latest.status !== 'completed'

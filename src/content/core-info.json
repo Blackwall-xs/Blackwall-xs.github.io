@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "source": "Blackwall-xs/blackwall-core",
   "coverage": {
     "percent": 99.9,
-    "covered": 693,
-    "total": 694
+    "covered": 694,
+    "total": 695
   },
-  "exports": 557,
+  "exports": 560,
   "tests": {
-    "passed": 110,
-    "total": 111
+    "passed": 164,
+    "total": 164
   },
   "target": "Xbox Series X|S (Gen9)",
   "opcodes": {

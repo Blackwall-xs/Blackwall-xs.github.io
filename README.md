@@ -107,7 +107,7 @@ The status section (`src/components/StatusSection.vue`) renders
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
 build offline and reproducible. `npm run status` regenerates the file with the local
-`gh` login or `GH_TOKEN` from the environment (the refresh workflow passes
+`gh` login or `GH_TOKEN` from the environment (the Pages deploy refresh passes
 `secrets.GITHUB_TOKEN`), and the refreshed file is committed with the change
 that moved the numbers. When `gh` is missing or the API call fails, the script
 exits non-zero and leaves `src/content/status.json` untouched.
@@ -134,14 +134,18 @@ Coverage counts shim and API items, not titles that run, and the panel says so.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and publishes on every push to `main`, and
-can be run by hand (`workflow_dispatch`):
+`.github/workflows/pages.yml` builds and publishes on every push to `main`, on a
+daily schedule (09:00 UTC) and by hand (`workflow_dispatch`):
 
-1. `npm ci`, then `npm run build`.
-2. The build fails if `dist/index.html` does not reference `/assets/`.
-3. `dist/` is uploaded as the Pages artifact and deployed.
-4. On a pull request the same job builds but does not deploy, installs
-   Chromium and runs `npm run verify`, so a broken page is caught before the
+1. `npm ci`, then on every non-pull-request run `npm run status` and
+   `npm run core-info` with `GH_TOKEN` (`secrets.GITHUB_TOKEN`), so the deployed
+   page carries fresh figures without pushing to protected `main`.
+2. `npm run build`.
+3. The build fails if `dist/index.html` does not reference `/assets/`.
+4. `dist/` is uploaded as the Pages artifact and deployed.
+5. On a pull request the same job skips the refresh and builds from the
+   committed snapshots, installs Chromium and runs `npm run verify`, so the
+   check stays offline and reproducible and a broken page is caught before the
    merge that would publish it.
 
 `dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
