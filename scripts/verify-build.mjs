@@ -568,13 +568,65 @@ try {
       discordBox.x + discordBox.width <= langBox.x + 1,
     [navBox?.x, discordBox?.x, langBox?.x].join(' | '),
   )
+  const githubHref = await page.getAttribute('.header-github', 'href')
+  check(
+    'header GitHub button points at the organisation',
+    githubHref === 'https://github.com/Blackwall-xs',
+    githubHref ?? '',
+  )
+  const githubTarget = await page.getAttribute('.header-github', 'target')
+  const githubRel = (await page.getAttribute('.header-github', 'rel')) ?? ''
+  check(
+    'header GitHub button opens in a new tab safely',
+    githubTarget === '_blank' && githubRel.includes('noreferrer') && githubRel.includes('noopener'),
+    `${githubTarget ?? ''} / ${githubRel}`,
+  )
+  check('header GitHub button is visible', await page.locator('.header-github').isVisible())
+  const githubBox = await page.locator('.header-github').boundingBox()
+  check(
+    'GitHub sits between navigation and language switch',
+    !!navBox &&
+      !!githubBox &&
+      !!discordBox &&
+      !!langBox &&
+      navBox.x + navBox.width <= githubBox.x + 1 &&
+      githubBox.x + githubBox.width <= discordBox.x + 1 &&
+      discordBox.x + discordBox.width <= langBox.x + 1,
+    [navBox?.x, githubBox?.x, discordBox?.x, langBox?.x].join(' | '),
+  )
+  check(
+    'header GitHub button is labelled for screen readers',
+    (await page.getAttribute('.header-github', 'aria-label')) === 'Blackwall on GitHub',
+    (await page.getAttribute('.header-github', 'aria-label')) ?? '',
+  )
+
+  // The Contribute CTA row carries the GitHub button beside Discord and status.
+  const ctaGithub = page.locator('#contribute .cta a.cta-github')
+  const ctaGithubCount = await ctaGithub.count()
+  const ctaGithubHref = ctaGithubCount === 1 ? await ctaGithub.getAttribute('href') : null
+  check(
+    'Contribute GitHub button points at blackwall-core',
+    ctaGithubHref === 'https://github.com/Blackwall-xs/blackwall-core',
+    ctaGithubHref ?? '',
+  )
+  const ctaGithubTarget = ctaGithubCount === 1 ? await ctaGithub.getAttribute('target') : null
+  const ctaGithubRel = ctaGithubCount === 1 ? (await ctaGithub.getAttribute('rel')) ?? '' : ''
+  check(
+    'Contribute GitHub button opens in a new tab safely',
+    ctaGithubTarget === '_blank' && ctaGithubRel.includes('noreferrer') && ctaGithubRel.includes('noopener'),
+    `${ctaGithubTarget ?? ''} / ${ctaGithubRel}`,
+  )
+  check(
+    'Contribute GitHub button is visible in the CTA row',
+    ctaGithubCount === 1 && (await ctaGithub.isVisible()),
+  )
   check('Source button removed from header', (await page.locator('.site-header .source, .site-header .mobile-source').count()) === 0)
   const repoLinks = await page.evaluate(() =>
     [...document.querySelectorAll('a[href*="github.com"]')].map((link) => link.getAttribute('href')),
   )
   check(
     'every linked repository is in the public org',
-    repoLinks.every((href) => !href || /github\.com\/Blackwall-xs\//.test(href)),
+    repoLinks.every((href) => !href || /^https:\/\/github\.com\/Blackwall-xs(?:\/|$)/.test(href)),
     repoLinks.join(' | '),
   )
   check(
@@ -666,10 +718,11 @@ try {
   )
   check('no horizontal overflow at 1024px', tabletOverflow <= 0, `${tabletOverflow}px`)
   check('header Discord button visible at 1024px', await tablet.locator('.header-discord').isVisible())
+  check('header GitHub button visible at 1024px', await tablet.locator('.header-github').isVisible())
   await tablet.close()
 
   // Narrow tablet and small-phone widths must keep the header controls inside the page.
-  for (const width of [360, 768]) {
+  for (const width of [320, 360, 768]) {
     const viewportPage = await browser.newPage({ viewport: { width, height: 800 } })
     await viewportPage.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })
     const viewportOverflow = await viewportPage.evaluate(
@@ -677,6 +730,7 @@ try {
     )
     check(`no horizontal overflow at ${width}px`, viewportOverflow <= 0, `${viewportOverflow}px`)
     check(`header Discord button visible at ${width}px`, await viewportPage.locator('.header-discord').isVisible())
+    check(`header GitHub button visible at ${width}px`, await viewportPage.locator('.header-github').isVisible())
     await viewportPage.close()
   }
 
@@ -714,11 +768,32 @@ try {
   check('mobile menu opens', await mobileNav.isVisible())
   const mobileLinks = (await mobileNav.locator('a').allTextContents()).map((text) => text.trim())
   check(
-    'mobile menu keeps Status, FAQ and Discord',
+    'mobile menu keeps Status, FAQ, Discord and GitHub',
     mobileLinks.some((text) => text.startsWith('Status')) &&
       mobileLinks.some((text) => text.startsWith('FAQ')) &&
-      mobileLinks.some((text) => text.startsWith('Discord')),
+      mobileLinks.some((text) => text.startsWith('Discord')) &&
+      mobileLinks.some((text) => text.startsWith('GitHub')),
     mobileLinks.join(' | '),
+  )
+  const mobileGithub = mobileNav.locator('a.mobile-github')
+  const mobileGithubCount = await mobileGithub.count()
+  check(
+    'mobile menu carries a visible GitHub entry',
+    mobileGithubCount === 1 && (await mobileGithub.isVisible()),
+    String(mobileGithubCount),
+  )
+  const mobileGithubHref = mobileGithubCount === 1 ? await mobileGithub.getAttribute('href') : null
+  check(
+    'mobile GitHub entry points at the organisation',
+    mobileGithubHref === 'https://github.com/Blackwall-xs',
+    mobileGithubHref ?? '',
+  )
+  const mobileGithubTarget = mobileGithubCount === 1 ? await mobileGithub.getAttribute('target') : null
+  const mobileGithubRel = mobileGithubCount === 1 ? (await mobileGithub.getAttribute('rel')) ?? '' : ''
+  check(
+    'mobile GitHub entry opens in a new tab safely',
+    mobileGithubTarget === '_blank' && mobileGithubRel.includes('noreferrer') && mobileGithubRel.includes('noopener'),
+    `${mobileGithubTarget ?? ''} / ${mobileGithubRel}`,
   )
   await mobile.screenshot({ path: join(OUT, 'site-en-mobile-menu.png'), fullPage: false })
   await mobileNav.locator('a[href="#status"]').click()
