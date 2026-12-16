@@ -175,7 +175,7 @@ export const en: SiteData = {
     {
       question: 'Is the project open source? How do I contribute?',
       answer:
-        'Yes. The runner core and the task board are public on GitHub (Blackwall-xs/blackwall-core and Blackwall-xs/blackwall-plan-tasks), both under GPL-3.0-or-later. Pick a task from the board, open an issue, and send a pull request; the Discord is for coordination, not for access.'
+        'Yes. The runner core and the plan are public on GitHub at Blackwall-xs/blackwall-core, under GPL-3.0-or-later. Pick a task from the issues or the organisation board, open an issue, and send a pull request; the Discord is for coordination, not for access.'
     },
   ],
   ui: {
@@ -249,18 +249,18 @@ export const en: SiteData = {
     status: {
       title: 'Project status',
       intro:
-        'Stages and repository gates come from the public plan board; task progress counts both boards (Blackwall-xs/blackwall-plan-tasks for the plan and Blackwall-xs/blackwall-core for the runner core) and the last CI run; the coverage figures come from the runner README.',
+        'Stages and repository gates come from the public plan in Blackwall-xs/blackwall-core; task progress counts the task issues in that repository and the last CI run; the coverage figures come from the runner README.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
         'Stage 2 closed with all four proofs of concept done; the work is now in stage 3, the core.',
       gatesTitle: 'Gates',
       gatesNote:
-        'Run in the public plan repository on every pull request and every push to main, not on this site.',
+        'Run in Blackwall-xs/blackwall-core on every pull request and every push to main, not on this site.',
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote:
-        'Closed is done, an in-progress label is active, a blocked label is blocked, and the rest is queued. The plan repository and the runner core are counted together.',
+        'Closed is done, an in-progress label is active, a blocked label is blocked, and the rest is queued. The plan tasks and the runner core tasks are counted together.',
       ciTitle: 'Continuous integration',
       ciSuccess: 'Passing',
       ciFailure: 'Failing',
@@ -301,7 +301,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot of the public task boards (Blackwall-xs/blackwall-plan-tasks and Blackwall-xs/blackwall-core): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the public task issues in Blackwall-xs/blackwall-core: the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
         'Progress through the test stages of the first title. The bar fills as stages complete.',
@@ -332,7 +332,7 @@ export const en: SiteData = {
       steps: [
         {
           title: 'Read the plan',
-          body: 'Start from PLAN.md in Blackwall-xs/blackwall-plan-tasks and the task board: the tasks and their state are public.',
+          body: 'Start from docs/plan/PLAN.md in Blackwall-xs/blackwall-core and the organisation board (github.com/orgs/Blackwall-xs/projects/1): the tasks and their state are public.',
         },
         {
           title: 'Pick an open task',

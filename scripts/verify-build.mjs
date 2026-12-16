@@ -101,7 +101,7 @@ check('dist html declares English', /<html lang="en"/.test(indexHtml))
 // says the project is not shipping yet.
 check('title says in development', /<title>[^<]*in development[^<]*<\/title>/.test(indexHtml), indexHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
 check('meta description drops the live claim', !/Live project status/i.test(indexHtml))
-check('canonical url present', indexHtml.includes('rel="canonical"') && indexHtml.includes('https://blackwall-6.github.io/blackwall-site/'))
+check('canonical url present', indexHtml.includes('rel="canonical"') && indexHtml.includes('https://blackwall-xs.github.io/blackwall-site/'))
 check('og:url and og:locale present', indexHtml.includes('property="og:url"') && indexHtml.includes('property="og:locale"'))
 check(
   'og:image is declared 1200x630',
@@ -232,7 +232,7 @@ try {
   )
   check(
     'status copy names the source repository',
-    ((await page.textContent('.status .intro')) ?? '').includes('blackwall-plan-tasks'),
+    ((await page.textContent('.status .intro')) ?? '').includes('blackwall-core'),
   )
   const statusColours = await page.evaluate(() => {
     const background = (selector) => {
@@ -625,7 +625,7 @@ try {
   )
   check(
     'status copy follows the toggle',
-    ((await page.textContent('.status .intro')) ?? '').includes('quadro público do plano'),
+    ((await page.textContent('.status .intro')) ?? '').includes('Blackwall-xs/blackwall-core'),
   )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
