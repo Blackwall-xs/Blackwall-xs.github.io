@@ -35,7 +35,7 @@ jobs:
       - name: Regenerate status.json
         run: npm run status
         env:
-          BLACKWALL_STATUS_TOKEN: ${{ secrets.BLACKWALL_STATUS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit and push status.json
         id: commit

@@ -107,9 +107,10 @@ The status section (`src/components/StatusSection.vue`) renders
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
 build offline and reproducible. `npm run status` regenerates the file with the local
-`gh` login (or `BLACKWALL_STATUS_TOKEN`), and the refreshed file is committed
-with the change that moved the numbers. When `gh` is missing or the call fails,
-the script keeps the committed snapshot and exits without touching anything.
+`gh` login or `GH_TOKEN` from the environment (the refresh workflow passes
+`secrets.GITHUB_TOKEN`), and the refreshed file is committed with the change
+that moved the numbers. When `gh` is missing or the API call fails, the script
+exits non-zero and leaves `src/content/status.json` untouched.
 
 Stage states are a plan decision, not something the API reports, so they live at
 the top of `scripts/build-status.mjs` (`STAGES`, `CURRENT_STAGE`).
