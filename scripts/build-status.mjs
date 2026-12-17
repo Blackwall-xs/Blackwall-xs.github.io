@@ -134,10 +134,12 @@ try {
   const open = tasks.filter((task) => task.state !== 'closed').length
   console.log(`status: ${TRACK_SOURCE.label} task issues in ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
   // Gates follow the runner core's CI workflow on main: it is the workflow
-  // that builds and tests the runner itself. One page only: --paginate with
-  // per_page=1 walks every CI run page (hundreds of requests, minutes per
-  // refresh) to return the single run we need.
-  runs = ghApiSingle(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+  // that builds and tests the runner itself. Ask for completed runs only, so
+  // a deploy that lands while the next core run is still booting keeps the
+  // last known gate result instead of flipping every gate to unknown. One page
+  // only: --paginate with per_page=1 walks every CI run page (hundreds of
+  // requests, minutes per refresh) to return the single run we need.
+  runs = ghApiSingle(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1`)
 } catch (error) {
   fail(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
 }

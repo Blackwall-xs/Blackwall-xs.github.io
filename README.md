@@ -100,14 +100,15 @@ The status section (`src/components/StatusSection.vue`) renders
 `src/content/status.json`:
 
 - `stages`: plan stages and their state.
-- `gates`: the repository gates (G1 to G4) and whether the last CI run on
-  `main` passed.
+- `gates`: the repository gates (G1 to G4) and whether the last completed CI
+  run on `main` passed. A core run that is still in progress does not flip the
+  gates to unknown.
 - `tracks` / `totals`: task counts per track, from the task issues in
   `Blackwall-xs/blackwall-core`: the `task` label marks a task, an `E`/`V`/`N`/`M`
   id in the title names the track, and an `N` task or one with no id counts as
   core. Closed = done, open with the `blocked` label = blocked, open with the
   `in-progress` label = active, the rest = queued.
-- `ci`: the last `CI` workflow run on `main`.
+- `ci`: the last completed `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
 build offline and reproducible. `npm run status` regenerates the file with the local

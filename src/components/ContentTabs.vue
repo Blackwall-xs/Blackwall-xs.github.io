@@ -169,7 +169,7 @@ h2 {
   background: var(--panel);
   padding: 1.6rem 1.7rem;
   display: grid;
-  grid-template-columns: minmax(0, 0.48fr) minmax(0, 1.52fr);
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
   gap: 1.75rem;
 }
 
