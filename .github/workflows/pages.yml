@@ -6,9 +6,11 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Daily refresh of the deployed snapshots (09:00 UTC). Pull request builds
-    # keep the committed snapshots so npm run verify stays offline.
-    - cron: '0 9 * * *'
+    # Deployed snapshots are refreshed every 15 minutes, so a core change
+    # appears on the site automatically without a manual refresh run (GitHub
+    # can delay scheduled runs under load). Pull request builds keep the
+    # committed snapshots so npm run verify stays offline.
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:

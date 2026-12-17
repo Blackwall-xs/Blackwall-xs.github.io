@@ -135,7 +135,7 @@ Coverage counts shim and API items, not titles that run, and the panel says so.
 ## Deploy
 
 `.github/workflows/pages.yml` builds and publishes on every push to `main`, on a
-daily schedule (09:00 UTC) and by hand (`workflow_dispatch`):
+schedule every 15 minutes and by hand (`workflow_dispatch`):
 
 1. `npm ci`, then on every non-pull-request run `npm run status` and
    `npm run core-info` with `GH_TOKEN` (`secrets.GITHUB_TOKEN`), so the deployed
@@ -147,6 +147,13 @@ daily schedule (09:00 UTC) and by hand (`workflow_dispatch`):
    committed snapshots, installs Chromium and runs `npm run verify`, so the
    check stays offline and reproducible and a broken page is caught before the
    merge that would publish it.
+
+The deployed snapshots refresh every 15 minutes automatically, so a merged core
+change appears on the site without anyone running the refresh skill; GitHub can
+delay a scheduled run under load. The committed snapshots
+(`src/content/status.json`, `src/content/core-info.json`) still change only
+through a normal pull request. To refresh the deployment by hand, run
+`gh workflow run pages.yml -R Blackwall-xs/Blackwall-xs.github.io`.
 
 `dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
 site is served from `https://blackwall-xs.github.io/`, the organisation root, so
