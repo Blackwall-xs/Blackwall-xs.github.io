@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="bw-iceberg-title bw-iceberg-desc">
+  <title id="bw-iceberg-title">Blackwall iceberg symbol</title>
+  <desc id="bw-iceberg-desc">An animated iceberg with a white tip and a glowing red lower body; its triangular facets break apart and reassemble in a loop.</desc>
+
+  <style>
+    .bw-frag {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bwPiece 8.2s cubic-bezier(0.45, 0.05, 0.3, 1) infinite;
+      animation-delay: var(--d);
+      will-change: transform, opacity;
+    }
+    @keyframes bwPiece {
+      0%, 8% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      36% {
+        transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--sc));
+        opacity: 0.32;
+      }
+      46% {
+        transform: translate(var(--dx2), var(--dy2)) rotate(var(--rot2)) scale(var(--sc));
+        opacity: 0.22;
+      }
+      72%, 100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bw-frag { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <filter id="redGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <g id="iceberg-tip" stroke="#E2E8F0" stroke-width="0.6" stroke-linejoin="round">
+    <polygon points="256,56 244,124 296,86" fill="#CBD5E1" class="bw-frag" style="--dx:6.2px;--dy:-65.2px;--dx2:6.8px;--dy2:-70.4px;--rot:39.7deg;--rot2:44.5deg;--sc:0.784;--d:0.00s" />
+    <polygon points="256,56 212,114 244,124" fill="#FFFFFF" class="bw-frag" style="--dx:0.6px;--dy:-53.1px;--dx2:0.6px;--dy2:-57.4px;--rot:67.5deg;--rot2:75.6deg;--sc:0.704;--d:0.03s" />
+    <polygon points="296,86 244,124 284,138" fill="#94A3B8" class="bw-frag" style="--dx:13.2px;--dy:-63.7px;--dx2:14.5px;--dy2:-68.8px;--rot:62.9deg;--rot2:70.4deg;--sc:0.748;--d:0.06s" />
+    <polygon points="296,86 284,138 316,124" fill="#E2E8F0" class="bw-frag" style="--dx:4.4px;--dy:-52.6px;--dx2:4.8px;--dy2:-56.8px;--rot:-49.3deg;--rot2:-55.2deg;--sc:0.842;--d:0.09s" />
+    <polygon points="212,114 186,110 212,154" fill="#F8FAFC" class="bw-frag" style="--dx:-15.7px;--dy:-50.0px;--dx2:-17.3px;--dy2:-54.0px;--rot:42.4deg;--rot2:47.5deg;--sc:0.860;--d:0.12s" />
+    <polygon points="212,114 212,154 244,124" fill="#E2E8F0" class="bw-frag" style="--dx:-3.0px;--dy:-50.9px;--dx2:-3.3px;--dy2:-55.0px;--rot:41.0deg;--rot2:45.9deg;--sc:0.727;--d:0.15s" />
+    <polygon points="186,110 154,152 212,154" fill="#FFFFFF" class="bw-frag" style="--dx:-29.0px;--dy:-56.5px;--dx2:-31.9px;--dy2:-61.0px;--rot:-52.9deg;--rot2:-59.2deg;--sc:0.807;--d:0.18s" />
+    <polygon points="244,124 248,178 284,138" fill="#F1F5F9" class="bw-frag" style="--dx:0.8px;--dy:-56.8px;--dx2:0.9px;--dy2:-61.4px;--rot:-49.5deg;--rot2:-55.4deg;--sc:0.703;--d:0.21s" />
+    <polygon points="284,138 334,156 316,124" fill="#64748B" class="bw-frag" style="--dx:26.8px;--dy:-49.4px;--dx2:29.5px;--dy2:-53.4px;--rot:-41.2deg;--rot2:-46.1deg;--sc:0.808;--d:0.24s" />
+    <polygon points="316,124 334,156 344,128" fill="#F1F5F9" class="bw-frag" style="--dx:37.1px;--dy:-50.5px;--dx2:40.8px;--dy2:-54.6px;--rot:-36.0deg;--rot2:-40.3deg;--sc:0.727;--d:0.27s" />
+    <polygon points="344,128 334,156 364,156" fill="#94A3B8" class="bw-frag" style="--dx:19.6px;--dy:-44.4px;--dx2:21.6px;--dy2:-48.0px;--rot:-65.5deg;--rot2:-73.3deg;--sc:0.785;--d:0.30s" />
+    <polygon points="212,154 248,178 244,124" fill="#94A3B8" class="bw-frag" style="--dx:-0.4px;--dy:-50.6px;--dx2:-0.4px;--dy2:-54.7px;--rot:-57.4deg;--rot2:-64.3deg;--sc:0.740;--d:0.33s" />
+    <polygon points="284,138 318,178 334,156" fill="#CBD5E1" class="bw-frag" style="--dx:32.5px;--dy:-47.2px;--dx2:35.8px;--dy2:-51.0px;--rot:40.7deg;--rot2:45.6deg;--sc:0.730;--d:0.36s" />
+    <polygon points="154,152 128,178 182,178" fill="#E2E8F0" class="bw-frag" style="--dx:-32.2px;--dy:-40.1px;--dx2:-35.4px;--dy2:-43.3px;--rot:-47.2deg;--rot2:-52.9deg;--sc:0.760;--d:0.39s" />
+    <polygon points="154,152 182,178 212,154" fill="#CBD5E1" class="bw-frag" style="--dx:-50.8px;--dy:-44.0px;--dx2:-55.9px;--dy2:-47.5px;--rot:69.8deg;--rot2:78.2deg;--sc:0.776;--d:0.42s" />
+    <polygon points="212,154 182,178 248,178" fill="#F8FAFC" class="bw-frag" style="--dx:-25.6px;--dy:-49.1px;--dx2:-28.1px;--dy2:-53.0px;--rot:68.6deg;--rot2:76.8deg;--sc:0.743;--d:0.45s" />
+    <polygon points="284,138 248,178 318,178" fill="#94A3B8" class="bw-frag" style="--dx:22.0px;--dy:-63.1px;--dx2:24.2px;--dy2:-68.2px;--rot:39.7deg;--rot2:44.5deg;--sc:0.708;--d:0.48s" />
+    <polygon points="334,156 318,178 384,178" fill="#64748B" class="bw-frag" style="--dx:32.4px;--dy:-48.2px;--dx2:35.6px;--dy2:-52.0px;--rot:37.1deg;--rot2:41.6deg;--sc:0.747;--d:0.51s" />
+    <polygon points="334,156 384,178 364,156" fill="#CBD5E1" class="bw-frag" style="--dx:48.4px;--dy:-47.5px;--dx2:53.2px;--dy2:-51.3px;--rot:60.3deg;--rot2:67.6deg;--sc:0.728;--d:0.54s" />
+  </g>
+  <g id="iceberg-bottom" stroke="#FF1E38" stroke-width="1.6" stroke-linejoin="round" filter="url(#redGlow)">
+    <polygon points="128,178 164,246 182,178" fill="#7F1D1D" class="bw-frag" style="--dx:-38.4px;--dy:23.9px;--dx2:-42.2px;--dy2:25.8px;--rot:59.0deg;--rot2:66.0deg;--sc:0.737;--d:0.57s" />
+    <polygon points="182,178 224,232 248,178" fill="#DC2626" class="bw-frag" style="--dx:-27.7px;--dy:3.1px;--dx2:-30.5px;--dy2:3.3px;--rot:-27.1deg;--rot2:-30.3deg;--sc:0.755;--d:0.60s" />
+    <polygon points="248,178 292,248 318,178" fill="#6B0F1A" class="bw-frag" style="--dx:34.4px;--dy:2.1px;--dx2:37.8px;--dy2:2.3px;--rot:-46.0deg;--rot2:-51.5deg;--sc:0.787;--d:0.63s" />
+    <polygon points="318,178 348,226 384,178" fill="#5C0A0A" class="bw-frag" style="--dx:56.3px;--dy:29.5px;--dx2:62.0px;--dy2:31.9px;--rot:-54.3deg;--rot2:-60.8deg;--sc:0.864;--d:0.66s" />
+    <polygon points="128,178 102,224 164,246" fill="#991B1B" class="bw-frag" style="--dx:-54.4px;--dy:23.5px;--dx2:-59.8px;--dy2:25.3px;--rot:47.2deg;--rot2:52.9deg;--sc:0.863;--d:0.69s" />
+    <polygon points="384,178 348,226 410,222" fill="#881337" class="bw-frag" style="--dx:61.3px;--dy:28.3px;--dx2:67.4px;--dy2:30.5px;--rot:-34.3deg;--rot2:-38.4deg;--sc:0.870;--d:0.72s" />
+    <polygon points="182,178 164,246 224,232" fill="#B91C1C" class="bw-frag" style="--dx:-57.8px;--dy:35.9px;--dx2:-63.6px;--dy2:38.8px;--rot:-55.6deg;--rot2:-62.2deg;--sc:0.779;--d:0.75s" />
+    <polygon points="248,178 224,232 292,248" fill="#991B1B" class="bw-frag" style="--dx:-1.5px;--dy:-9.7px;--dx2:-1.7px;--dy2:-10.4px;--rot:-41.3deg;--rot2:-46.2deg;--sc:0.791;--d:0.78s" />
+    <polygon points="318,178 292,248 348,226" fill="#7F1D1D" class="bw-frag" style="--dx:49.2px;--dy:16.0px;--dx2:54.2px;--dy2:17.3px;--rot:54.2deg;--rot2:60.7deg;--sc:0.876;--d:0.81s" />
+    <polygon points="348,226 392,282 410,222" fill="#7F1D1D" class="bw-frag" style="--dx:47.7px;--dy:26.4px;--dx2:52.5px;--dy2:28.6px;--rot:50.1deg;--rot2:56.1deg;--sc:0.864;--d:0.84s" />
+    <polygon points="102,224 118,282 164,246" fill="#6B0F1A" class="bw-frag" style="--dx:-52.0px;--dy:48.1px;--dx2:-57.2px;--dy2:51.9px;--rot:-53.1deg;--rot2:-59.5deg;--sc:0.777;--d:0.87s" />
+    <polygon points="164,246 188,298 224,232" fill="#7F1D1D" class="bw-frag" style="--dx:-57.4px;--dy:39.9px;--dx2:-63.1px;--dy2:43.1px;--rot:43.7deg;--rot2:48.9deg;--sc:0.736;--d:0.90s" />
+    <polygon points="224,232 258,292 292,248" fill="#5C0A0A" class="bw-frag" style="--dx:6.0px;--dy:72.0px;--dx2:6.6px;--dy2:77.8px;--rot:-30.8deg;--rot2:-34.5deg;--sc:0.838;--d:0.93s" />
+    <polygon points="292,248 332,304 348,226" fill="#450A0A" class="bw-frag" style="--dx:59.6px;--dy:40.0px;--dx2:65.5px;--dy2:43.2px;--rot:-58.1deg;--rot2:-65.1deg;--sc:0.879;--d:0.96s" />
+    <polygon points="348,226 332,304 392,282" fill="#5C0A0A" class="bw-frag" style="--dx:65.3px;--dy:37.3px;--dx2:71.8px;--dy2:40.3px;--rot:-30.7deg;--rot2:-34.4deg;--sc:0.723;--d:0.99s" />
+    <polygon points="164,246 118,282 188,298" fill="#4C0519" class="bw-frag" style="--dx:-64.7px;--dy:59.5px;--dx2:-71.2px;--dy2:64.2px;--rot:50.1deg;--rot2:56.1deg;--sc:0.826;--d:1.02s" />
+    <polygon points="224,232 188,298 258,292" fill="#991B1B" class="bw-frag" style="--dx:-39.7px;--dy:49.0px;--dx2:-43.7px;--dy2:52.9px;--rot:39.6deg;--rot2:44.4deg;--sc:0.732;--d:1.05s" />
+    <polygon points="292,248 258,292 332,304" fill="#6B0F1A" class="bw-frag" style="--dx:39.4px;--dy:72.5px;--dx2:43.4px;--dy2:78.4px;--rot:-45.3deg;--rot2:-50.7deg;--sc:0.815;--d:1.08s" />
+    <polygon points="118,282 146,348 188,298" fill="#450A0A" class="bw-frag" style="--dx:-45.7px;--dy:47.5px;--dx2:-50.3px;--dy2:51.3px;--rot:-25.6deg;--rot2:-28.7deg;--sc:0.787;--d:1.11s" />
+    <polygon points="332,304 362,350 392,282" fill="#3B0606" class="bw-frag" style="--dx:37.3px;--dy:48.1px;--dx2:41.0px;--dy2:51.9px;--rot:-55.2deg;--rot2:-61.8deg;--sc:0.753;--d:1.14s" />
+    <polygon points="188,298 214,360 258,292" fill="#3B0606" class="bw-frag" style="--dx:-18.0px;--dy:70.7px;--dx2:-19.8px;--dy2:76.4px;--rot:-44.7deg;--rot2:-50.1deg;--sc:0.809;--d:1.17s" />
+    <polygon points="258,292 296,356 332,304" fill="#450A0A" class="bw-frag" style="--dx:22.8px;--dy:65.0px;--dx2:25.1px;--dy2:70.3px;--rot:49.1deg;--rot2:55.0deg;--sc:0.874;--d:1.20s" />
+    <polygon points="188,298 146,348 214,360" fill="#5C0A0A" class="bw-frag" style="--dx:-48.6px;--dy:61.1px;--dx2:-53.5px;--dy2:66.0px;--rot:-30.7deg;--rot2:-34.3deg;--sc:0.872;--d:1.23s" />
+    <polygon points="258,292 214,360 296,356" fill="#6B0F1A" class="bw-frag" style="--dx:-1.3px;--dy:72.3px;--dx2:-1.5px;--dy2:78.1px;--rot:48.4deg;--rot2:54.2deg;--sc:0.737;--d:1.26s" />
+    <polygon points="332,304 296,356 362,350" fill="#5C0A0A" class="bw-frag" style="--dx:19.2px;--dy:53.7px;--dx2:21.2px;--dy2:58.0px;--rot:-54.2deg;--rot2:-60.7deg;--sc:0.790;--d:1.29s" />
+    <polygon points="146,348 188,412 214,360" fill="#5C0A0A" class="bw-frag" style="--dx:-25.1px;--dy:69.4px;--dx2:-27.6px;--dy2:74.9px;--rot:-60.2deg;--rot2:-67.4deg;--sc:0.753;--d:1.32s" />
+    <polygon points="214,360 248,418 296,356" fill="#2D0404" class="bw-frag" style="--dx:-12.7px;--dy:62.8px;--dx2:-14.0px;--dy2:67.9px;--rot:47.6deg;--rot2:53.4deg;--sc:0.756;--d:1.35s" />
+    <polygon points="296,356 314,414 362,350" fill="#450A0A" class="bw-frag" style="--dx:10.3px;--dy:75.9px;--dx2:11.3px;--dy2:82.0px;--rot:43.9deg;--rot2:49.1deg;--sc:0.755;--d:1.38s" />
+    <polygon points="214,360 188,412 248,418" fill="#450A0A" class="bw-frag" style="--dx:-17.9px;--dy:66.4px;--dx2:-19.7px;--dy2:71.7px;--rot:-28.9deg;--rot2:-32.4deg;--sc:0.804;--d:1.41s" />
+    <polygon points="296,356 248,418 314,414" fill="#5C0A0A" class="bw-frag" style="--dx:7.4px;--dy:57.4px;--dx2:8.1px;--dy2:61.9px;--rot:-45.0deg;--rot2:-50.4deg;--sc:0.738;--d:1.44s" />
+    <polygon points="188,412 256,472 248,418" fill="#6B0F1A" class="bw-frag" style="--dx:-7.4px;--dy:67.0px;--dx2:-8.2px;--dy2:72.4px;--rot:-55.0deg;--rot2:-61.6deg;--sc:0.723;--d:1.47s" />
+    <polygon points="248,418 256,472 314,414" fill="#3B0606" class="bw-frag" style="--dx:-2.8px;--dy:58.2px;--dx2:-3.1px;--dy2:62.9px;--rot:-57.9deg;--rot2:-64.9deg;--sc:0.725;--d:1.50s" />
+  </g>
+</svg>

@@ -617,28 +617,104 @@ try {
     'faq answers whether it can be downloaded',
     (await page.locator('#faq details summary', { hasText: 'download it today' }).count()) === 1,
   )
-  // The hero image is the LCP element: give it priority and fixed dimensions.
-  const heroImage = await page.evaluate(() => {
-    const img = document.querySelector('.hero .cover img')
-    if (!img) return null
-    const entry = performance.getEntriesByType('resource').find((item) => item.name === img.currentSrc)
+  // The animated iceberg is now a background layer: centered, hidden from AT,
+  // slowly looping while the red glyph rain draws in front of it.
+  const bgArt = await page.evaluate(() => {
+    const svg = document.querySelector('[data-background-iceberg] svg')
+    if (!svg) return null
+    const styles = [...svg.querySelectorAll('style')].map((node) => node.textContent ?? '')
+    const box = svg.getBoundingClientRect()
+    const cx = box.left + box.width / 2
+    const cy = box.top + box.height / 2
     return {
-      src: img.currentSrc,
-      fetchpriority: img.getAttribute('fetchpriority'),
-      width: img.getAttribute('width'),
-      height: img.getAttribute('height'),
-      loaded: !!entry && entry.transferSize > 0,
+      viewBox: svg.getAttribute('viewBox'),
+      fragments: svg.querySelectorAll('polygon.bw-frag').length,
+      lines: svg.querySelectorAll('line').length,
+      loop: styles.some((text) => /bwPiece/.test(text) && /infinite/.test(text)),
+      reduced: styles.some((text) => /prefers-reduced-motion/.test(text)),
+      hidden: !!svg.closest('[aria-hidden="true"]'),
+      heroCover: !!document.querySelector('.hero .cover, .hero .cover-art'),
+      width: Math.round(box.width),
+      dx: Math.round(cx - window.innerWidth / 2),
+      dy: Math.round(cy - window.innerHeight / 2),
+      opacity: Number.parseFloat(getComputedStyle(svg).opacity),
     }
   })
   check(
-    'hero image is the size it claims and loads with priority',
-    !!heroImage &&
-      heroImage.fetchpriority === 'high' &&
-      heroImage.width === '1024' &&
-      heroImage.height === '1024' &&
-      /webp$/.test(heroImage.src) &&
-      heroImage.loaded,
-    JSON.stringify(heroImage),
+    'animated iceberg is centered in the background layer',
+    !!bgArt &&
+      bgArt.viewBox === '0 0 512 512' &&
+      bgArt.fragments >= 40 &&
+      bgArt.lines === 0 &&
+      bgArt.loop &&
+      bgArt.reduced &&
+      bgArt.hidden &&
+      !bgArt.heroCover &&
+      bgArt.width >= 240 &&
+      Math.abs(bgArt.dx) <= 2 &&
+      Math.abs(bgArt.dy) <= 2 &&
+      bgArt.opacity >= 0.3 &&
+      bgArt.opacity <= 0.75,
+    JSON.stringify(bgArt),
+  )
+
+  const matrix = await page.evaluate(() => {
+    const el = document.querySelector('canvas[data-matrix-rain]')
+    if (!el) return null
+    const box = el.getBoundingClientRect()
+    const ctx = el.getContext('2d')
+    let lit = 0
+    if (ctx && el.width > 0 && el.height > 0) {
+      const data = ctx.getImageData(0, 0, el.width, el.height).data
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] > 8) lit += 1
+      }
+    }
+    const style = getComputedStyle(el)
+    return {
+      fixed: style.position === 'fixed',
+      pointerEvents: style.pointerEvents,
+      ariaHidden: el.getAttribute('aria-hidden'),
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+      lit,
+      opacity: Number.parseFloat(style.opacity),
+    }
+  })
+  check(
+    'background matrix rain canvas draws behind content',
+    !!matrix &&
+      matrix.fixed &&
+      matrix.pointerEvents === 'none' &&
+      matrix.ariaHidden === 'true' &&
+      matrix.width >= 300 &&
+      matrix.height >= 300 &&
+      matrix.lit > 300 &&
+      matrix.opacity >= 0.7,
+    JSON.stringify(matrix),
+  )
+
+  const brandIcon = await page.evaluate(() => {
+    const svg = document.querySelector('.brand .monogram svg')
+    if (!svg) return null
+    const styles = [...svg.querySelectorAll('style')].map((node) => node.textContent ?? '')
+    return {
+      viewBox: svg.getAttribute('viewBox'),
+      fragments: svg.querySelectorAll('polygon.bw-frag').length,
+      loop: styles.some((text) => /bwIconPiece/.test(text) && /infinite/.test(text)),
+      reduced: styles.some((text) => /prefers-reduced-motion/.test(text)),
+      width: Math.round(svg.getBoundingClientRect().width),
+    }
+  })
+  check(
+    'header monogram is the animated iceberg icon SVG',
+    !!brandIcon &&
+      brandIcon.viewBox === '0 0 512 512' &&
+      brandIcon.fragments >= 40 &&
+      brandIcon.loop &&
+      brandIcon.reduced &&
+      brandIcon.width >= 28,
+    JSON.stringify(brandIcon),
   )
 
   // The contribution section is mounted and the public-repository message is explicit.

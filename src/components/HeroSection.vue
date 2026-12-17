@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { StatusData, UiStrings } from '../content/types'
-import logo from '../../design-system/assets/logos/blackwall-logo-1024.webp'
 
 const props = defineProps<{
   ui: UiStrings
@@ -66,11 +65,7 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
       </div>
 
       <aside class="side">
-        <figure class="cover slide-up">
-          <img :src="logo" alt="" width="1024" height="1024" fetchpriority="high" decoding="async" />
-        </figure>
-
-        <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
+        <div class="panel hud slide-up" aria-hidden="true">
           <div class="panel-head">
             <span class="dot"></span>
             <span class="panel-label mono">{{ ui.hero.pipeline.label }}</span>
@@ -143,6 +138,20 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 4.5rem;
   align-items: center;
+}
+
+.copy {
+  position: relative;
+}
+
+/* Soft dark halo keeps the hero copy clean over the background iceberg. */
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -3rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(8, 8, 8, 0.78), rgba(8, 8, 8, 0.4) 58%, transparent 78%);
+  pointer-events: none;
 }
 
 .live {
@@ -312,25 +321,6 @@ h1 {
   gap: 1.4rem;
 }
 
-.cover {
-  position: relative;
-  margin: 0;
-  padding: 10px;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-lg);
-  background: #0b0b0b;
-  box-shadow: 0 30px 70px -42px rgba(0, 0, 0, 0.95);
-}
-
-.cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  border-radius: var(--radius);
-  background: #000;
-}
 
 .panel {
   position: relative;

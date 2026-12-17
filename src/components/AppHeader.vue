@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { Lang, UiStrings } from '../content/types'
-import monogram from '../../design-system/assets/icons/blackwall-icon.svg'
+import monogram from '../../design-system/assets/icons/blackwall-icon-animated.svg?raw'
 
 const props = defineProps<{
   ui: UiStrings
@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" :aria-label="ui.a11y.brandHome" @click="closeMenu">
-        <img class="monogram" :src="monogram" alt="" width="32" height="32" />
+        <span class="monogram" aria-hidden="true" v-html="monogram"></span>
         <span class="wordmark">Blackwall</span>
         <span class="badge mono">x64</span>
       </a>
@@ -254,12 +254,19 @@ onBeforeUnmount(() => {
 }
 
 .monogram {
-  display: block;
+  display: grid;
+  place-items: center;
   width: 2.05rem;
   height: 2.05rem;
   flex: none;
   border-radius: var(--radius-sm);
   filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.3));
+}
+
+.monogram :deep(svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .wordmark {
