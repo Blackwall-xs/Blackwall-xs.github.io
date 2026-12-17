@@ -13,6 +13,7 @@ import { extname, join, normalize, resolve } from 'node:path'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { statusSnapshotProblems } from './snapshot-guards.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
@@ -219,11 +220,16 @@ try {
   // Default language: English, whatever the visitor's locale.
   check('document lang is en', (await page.getAttribute('html', 'lang')) === 'en')
   const statusData = JSON.parse(readFileSync(STATUS, 'utf8'))
+  // The shared guard rejects a cancelled, skipped or neutral CI run as the
+  // snapshot source and checks that gates follow the recorded verdict.
+  const snapshotProblems = statusSnapshotProblems(statusData)
   check(
-    'status snapshot gates follow the last completed CI run',
-    ['success', 'failure'].includes(statusData.ci.conclusion) &&
-      statusData.gates.every((gate) => gate.state === (statusData.ci.conclusion === 'success' ? 'pass' : 'fail')),
-    `${statusData.ci.conclusion} -> ${statusData.gates.map((gate) => `${gate.id}:${gate.state}`).join(' ')}`,
+    'status snapshot records a real CI run verdict and gates follow it',
+    snapshotProblems.length === 0,
+    snapshotProblems.join('; ') ||
+      `${statusData.ci.conclusion} <- ${statusData.ci.runConclusion} (run ${statusData.ci.runId}) -> ${statusData.gates
+        .map((gate) => `${gate.id}:${gate.state}`)
+        .join(' ')}`,
   )
   const h1 = (await page.textContent('h1'))?.trim() ?? ''
   check('hero headline is English', h1.includes('Xbox Series X|S titles'), h1)

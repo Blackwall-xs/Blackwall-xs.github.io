@@ -1402,6 +1402,7 @@ const titleStages = computed(() =>
   }
 }
 
+/* One column at 360px and below; two stage cards fit from 361px up. */
 @media (max-width: 360px) {
   .stages {
     grid-template-columns: minmax(0, 1fr);

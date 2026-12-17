@@ -4,6 +4,10 @@ export type TrackId = 'studies' | 'pocs' | 'core' | 'bench'
 export type StageState = 'done' | 'active' | 'pending'
 export type GateState = 'pass' | 'fail' | 'unknown'
 export type RunState = 'success' | 'failure' | 'running' | 'unknown'
+// Raw conclusion of the core CI run the snapshot was built from. Only a run
+// that reached a verdict is recorded: cancelled, skipped and neutral runs are
+// skipped by the selector, so none of those can appear here.
+export type CiRunConclusion = 'success' | 'failure' | 'timed_out' | 'startup_failure'
 export type TitleTestStageState = 'notStarted' | 'inProgress' | 'done'
 
 export interface TabContent {
@@ -190,7 +194,14 @@ export interface StatusData {
   gates: { id: string; state: GateState }[]
   tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
   totals: { done: number; active: number; queued: number; blocked: number; total: number }
-  ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
+  ci: {
+    workflow: string
+    conclusion: RunState
+    runConclusion: CiRunConclusion | null
+    runId: number | null
+    branch: string
+    at: string | null
+  }
   titleTesting: TitleTestData
 }
 

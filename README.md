@@ -50,6 +50,8 @@ npm run build     # vue-tsc --noEmit, then vite build into dist/
 npm run preview   # serve the built dist/
 npm run status    # refresh the status snapshot from the task issues
 npm run core-info # refresh the coverage snapshot from the runner README
+npm run test:selector    # unit tests for the CI run selection rule and snapshot guard
+npm run verify:snapshots # static snapshot guards, no build and no browser
 npm run verify    # build, serve dist at the site root /, drive it in Chromium
 ```
 
@@ -100,15 +102,22 @@ The status section (`src/components/StatusSection.vue`) renders
 `src/content/status.json`:
 
 - `stages`: plan stages and their state.
-- `gates`: the repository gates (G1 to G4) and whether the last completed CI
-  run on `main` passed. A core run that is still in progress does not flip the
-  gates to unknown.
+- `gates`: the repository gates (G1 to G4) and whether the last CI run on
+  `main` with a real verdict passed. A core run that is still in progress does
+  not flip the gates to unknown.
 - `tracks` / `totals`: task counts per track, from the task issues in
   `Blackwall-xs/blackwall-core`: the `task` label marks a task, an `E`/`V`/`N`/`M`
   id in the title names the track, and an `N` task or one with no id counts as
   core. Closed = done, open with the `blocked` label = blocked, open with the
   `in-progress` label = active, the rest = queued.
-- `ci`: the last completed `CI` workflow run on `main`.
+- `ci`: the last `CI` workflow run on `main` that reached a verdict, with its
+  raw `runConclusion` and `runId`. A run that is still in progress is ignored.
+  Core CI cancels superseded runs on `main`, so a completed run can be
+  `cancelled`, `skipped` or `neutral`; the selector skips those and picks the
+  newest run whose conclusion is `success`, `failure`, `timed_out` or
+  `startup_failure`. When no run reached a verdict the fields stay `unknown`.
+  `npm run verify:snapshots` and `npm run verify` reject a snapshot that
+  records any other conclusion as its source, or whose gates do not follow it.
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
 build offline and reproducible. `npm run status` regenerates the file with the local
@@ -149,10 +158,13 @@ schedule every 15 minutes and by hand (`workflow_dispatch`):
 1. `npm ci`, then on every non-pull-request run `npm run status` and
    `npm run core-info` with `GH_TOKEN` (`secrets.GITHUB_TOKEN`), so the deployed
    page carries fresh figures without pushing to protected `main`.
-2. `npm run build`.
-3. The build fails if `dist/index.html` does not reference `/assets/`.
-4. `dist/` is uploaded as the Pages artifact and deployed.
-5. On a pull request the same job skips the refresh and builds from the
+2. `npm run test:selector` and `npm run verify:snapshots` on every event, so a
+   deploy build that regenerated the snapshots is checked by the same rules as
+   a pull request.
+3. `npm run build`.
+4. The build fails if `dist/index.html` does not reference `/assets/`.
+5. `dist/` is uploaded as the Pages artifact and deployed.
+6. On a pull request the same job skips the refresh and builds from the
    committed snapshots, installs Chromium and runs `npm run verify`, so the
    check stays offline and reproducible and a broken page is caught before the
    merge that would publish it.

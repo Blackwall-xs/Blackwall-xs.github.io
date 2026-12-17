@@ -10,6 +10,8 @@
     "test": "node scripts/verify-build.mjs",
     "status": "node scripts/build-status.mjs",
     "core-info": "node scripts/fetch-core-readme.mjs",
+    "test:selector": "node --test scripts/ci-run-selector.test.mjs",
+    "verify:snapshots": "node scripts/verify-snapshots.mjs",
     "verify": "node scripts/verify-build.mjs"
   },
   "devDependencies": {

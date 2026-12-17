@@ -549,8 +549,9 @@ h1 {
   .no-build {
     margin-top: 0.75rem;
   }
-  /* Keep the banner as a shallow strip on phones so the status section is not
-     pushed more than a screen below the fold. */
+  /* Keep the banner as a shallow strip on phones. Measured at 390x844 this
+     cuts the hero by about 250px (to 1645px EN, 1726px PT); the status section
+     still starts about two screens down, not one. */
   .cover img {
     aspect-ratio: 2 / 1;
   }
