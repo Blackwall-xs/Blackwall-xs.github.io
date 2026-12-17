@@ -186,7 +186,8 @@ const conclusion = !latest
       ? 'success'
       : 'failure'
 
-const gates = ['G1', 'G2', 'G3'].map((id) => ({
+// G1 to G4 are the gates tools/check_gates.py runs in the runner repository.
+const gates = ['G1', 'G2', 'G3', 'G4'].map((id) => ({
   id,
   state: conclusion === 'success' ? 'pass' : conclusion === 'failure' ? 'fail' : 'unknown',
 }))

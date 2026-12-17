@@ -1,4 +1,3 @@
-<!-- Importer/caller: Blackwall Orchestrator (this chat). Affected repo: Blackwall-xs/Blackwall-xs.github.io. Affected API/data: src/components/StatusSection.vue tt-stage chip styling for TitleTestStageState 'notStarted'. Data schema: types.ts TitleTestStageState ('notStarted' | 'inProgress' | 'done'). User verbatim instruction: "The website status is wrong, the executable of the title is not running yet, make the visual beter". -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CoreInfoData, Lang, StatusData, UiStrings } from '../content/types'
@@ -56,8 +55,28 @@ const ciLabel = computed(() => props.ui.status.runLabels[ciState.value] ?? props
 
 const percent = (done: number, total: number) => (total === 0 ? 0 : Math.round((done / total) * 100))
 
+const coreUpdatedLabel = computed(() => {
+  const date = new Date(`${props.coreInfo.updated}T00:00:00Z`)
+  if (Number.isNaN(date.getTime())) return props.coreInfo.updated
+  return new Intl.DateTimeFormat(locale.value, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date)
+})
+
 const coveragePercent = computed(() => props.coreInfo.coverage.percent.toFixed(1))
 const coverageWidth = computed(() => Math.min(100, Math.max(0, props.coreInfo.coverage.percent)))
+
+// The snapshot lists only the subsystems still below 100%, or every subsystem
+// when all are complete. Say which list this is and how many of the total it
+// shows, so a single 4/5 row never reads as the whole coverage picture.
+const subsystemLabel = computed(() =>
+  props.coreInfo.subsystems.some((row) => row.percent < 100)
+    ? props.ui.status.subsystemsBelow
+    : props.ui.status.subsystemsAll,
+)
 
 const overall = computed(() => percent(props.status.totals.done, props.status.totals.total))
 const activePercent = computed(() =>
@@ -149,14 +168,14 @@ const titleStages = computed(() =>
         </div>
         <ol class="stages">
           <li
-            v-for="(stage, index) in status.stages"
+            v-for="stage in status.stages"
             :key="stage.id"
             class="stage"
             :data-state="stage.state"
             :aria-current="stage.state === 'active' ? 'step' : undefined"
           >
             <span class="stage-top">
-              <span class="stage-num">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="stage-num">{{ String(stage.id).padStart(2, '0') }}</span>
               <span class="stage-state">{{ ui.status.stateLabels[stage.state] }}</span>
             </span>
             <span class="stage-name">{{ ui.status.stageNames[String(stage.id)] }}</span>
@@ -186,8 +205,9 @@ const titleStages = computed(() =>
             <span class="coverage-bar">
               <span class="coverage-fill" :style="{ width: `${coverageWidth}%` }"></span>
             </span>
-            <p class="coverage-count mono">
+            <p class="coverage-count mono" :data-updated="coreInfo.updated">
               {{ coreInfo.coverage.covered }} / {{ coreInfo.coverage.total }} {{ ui.status.coverageItems }}
+              <span class="coverage-stamp"> · {{ ui.status.updated }} {{ coreUpdatedLabel }}</span>
             </p>
           </div>
           <dl class="coverage-figures">
@@ -206,6 +226,10 @@ const titleStages = computed(() =>
           </dl>
         </div>
 
+        <div class="subsystems-head">
+          <p class="metric-label">{{ subsystemLabel }}</p>
+          <span class="subsystems-count mono">{{ coreInfo.subsystems.length }} / {{ coreInfo.subsystemCount }}</span>
+        </div>
         <ul class="subsystems" role="list">
           <li v-for="row in coreInfo.subsystems" :key="row.name" class="subsystem">
             <span class="subsystem-top">
@@ -713,7 +737,7 @@ const titleStages = computed(() =>
   gap: 0.35rem;
   margin-top: 0.15rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--stage-color);
@@ -795,6 +819,10 @@ const titleStages = computed(() =>
   color: var(--muted);
 }
 
+.coverage-stamp {
+  color: var(--faint);
+}
+
 .coverage-figures {
   display: grid;
   grid-auto-rows: minmax(0, 1fr);
@@ -829,12 +857,26 @@ const titleStages = computed(() =>
   color: var(--text);
 }
 
+.subsystems-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.subsystems-count {
+  flex: none;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
 .subsystems {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   padding: 0;
-  margin: 0.75rem 0 0;
+  margin: 0.45rem 0 0;
   list-style: none;
 }
 
@@ -932,7 +974,7 @@ const titleStages = computed(() =>
   align-items: center;
   gap: 0.45rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.22rem 0.6rem 0.22rem 0.5rem;
@@ -1076,7 +1118,7 @@ const titleStages = computed(() =>
 }
 
 .tt-step-num {
-  font-size: 0.64rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   color: var(--faint);
 }
@@ -1205,7 +1247,7 @@ const titleStages = computed(() =>
 
 .gate-state {
   padding: 0.2rem 0.55rem;
-  font-size: 0.64rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;

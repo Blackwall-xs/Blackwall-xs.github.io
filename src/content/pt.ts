@@ -1,6 +1,7 @@
 import type { SiteData } from './types'
 
 export const pt: SiteData = {
+  documentTitle: 'Blackwall: runner de títulos Xbox Series X|S para Windows x64 (em desenvolvimento)',
   tabs: {
     simple: {
       title: 'O que é o Blackwall',
@@ -33,7 +34,7 @@ export const pt: SiteData = {
           id: 'license',
           heading: 'Licença',
           paragraphs: [
-            'O código do núcleo está sob GPL-3.0-or-later, para que qualquer derivação futura do ecossistema de compatibilidade Xbox existente esteja conforme desde o primeiro commit.',
+            'O núcleo é GPL-3.0-or-later e foi escrito para o Blackwall. O código de terceiros é lido como referência, nunca copiado, por isso a posição de licenciamento está definida desde o primeiro commit.',
           ],
         },
       ],
@@ -41,7 +42,7 @@ export const pt: SiteData = {
     advanced: {
       title: 'Como funciona por dentro',
       intro:
-        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later: carregador PE, mapeamento de endereços XMem, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC.',
+        'O núcleo é C++20 e GPL-3.0-or-later: carregador PE, mapeamento de endereços XMem, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC.',
       sections: [
         {
           id: 'pipeline',
@@ -66,7 +67,7 @@ export const pt: SiteData = {
           id: 'method',
           heading: 'Como entram as alterações',
           paragraphs: [
-            'Cada alteração entra por pull request com âmbito fechado, e as verificações do repositório correm em cada pull request e em cada push para a main: a G1 procura caminhos pessoais e extensões de binários ou dados de jogo proibidas, a G2 valida o cabeçalho das tarefas e as ligações relativas, a G3 verifica a sintaxe dos scripts de automação.',
+            'Cada alteração entra por pull request com âmbito fechado, e as verificações do repositório correm em cada pull request e em cada push para a main: a G1 procura caminhos pessoais e extensões de binários ou dados de jogo proibidas, a G2 verifica que todas as ligações relativas de markdown resolvem para um ficheiro real, a G3 analisa cada script tools/*.py e a G4 confirma que os artefactos de estado gerados estão atuais e que todos os documentos citam os mesmos números.',
             'Outra linguagem além de C++ é permitida por componente, mas só com uma medição anexada à decisão.',
           ],
         },
@@ -100,31 +101,31 @@ export const pt: SiteData = {
   },
   features: [
     {
-      meta: 'Etapa 1 · Carregador',
+      meta: 'Núcleo · Carregador',
       title: 'Carregador PE',
       body: 'Lê o executável do título, mapeia as secções onde a imagem as espera e encaminha cada símbolo importado para uma implementação local com o mesmo contrato.',
       tag: 'imagem x64',
     },
     {
-      meta: 'Etapa 3 · Memória',
+      meta: 'Núcleo · Memória',
       title: 'Mapeamento de endereços XMem',
       body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, e liga o registo de páginas físicas da consola ao xgameruntime e ao d3d12_xs. Coberto pela suíte de testes.',
       tag: 'no runner',
     },
     {
-      meta: 'Etapa 2 · Gráficos',
+      meta: 'Núcleo · Gráficos',
       title: 'D3D12.X para D3D12 de PC',
       body: 'A criação de dispositivo, fila e descritores é traduzida chamada a chamada, por isso o driver recebe trabalho D3D12 comum, sem objetos que só existem na consola.',
       tag: 'contrato de descritores',
     },
     {
-      meta: 'Etapa 2 · Shaders',
+      meta: 'Núcleo · Shaders',
       title: 'RDNA2 para DXIL',
       body: 'Os contentores de shaders são descodificados, reescritos e entregues ao compilador do computador. Todos os opcodes GFX10 que o tracker conta levantam para DXIL e validam no dxil.dll. O contrato do contentor é a referência fixa, para que uma falha seja reproduzível.',
       tag: 'contrato do contentor',
     },
     {
-      meta: 'Etapa 3 · Frame',
+      meta: 'Núcleo · Frame',
       title: 'Entrega em PresentX',
       body: 'Apresenta o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto.',
       tag: 'tempo de frame',
@@ -132,8 +133,8 @@ export const pt: SiteData = {
     {
       meta: 'Em cada pull request',
       title: 'Verificações do repositório',
-      body: 'Três verificações correm em cada pull request e em cada push para a main: G1 higiene, G2 documentação e tarefas, G3 scripts. Uma alteração que falhe uma verificação não chega à main.',
-      tag: 'G1 · G2 · G3',
+      body: 'Quatro verificações correm em cada pull request e em cada push para a main: G1 higiene, G2 documentação, G3 scripts e G4 artefactos de estado. Uma alteração que falhe uma verificação não chega à main.',
+      tag: 'G1 · G2 · G3 · G4',
     },
   ],
   faq: [
@@ -145,22 +146,22 @@ export const pt: SiteData = {
     {
       question: 'Já corre jogos?',
       answer:
-        'Não. Nada corre de ponta a ponta: o runner está na etapa 3, o núcleo, e nenhum título comercial chegou a um arranque com um frame jogável. O painel de estado acima é o retrato honesto, porque vem do quadro de tarefas e do README do runner, não de texto escrito à mão.',
+        'Não. Nada corre de ponta a ponta: o runner está na etapa 3, o núcleo, e nenhum título comercial chegou a um arranque com um frame jogável. O painel de estado acima é o retrato honesto, porque vem das issues de tarefas e do README do runner, não de texto escrito à mão.',
     },
     {
       question: 'Posso descarregar hoje?',
       answer:
-        'Não. Não há release, nem download, nem instalador. Quando houver uma build publicada, será primeiro uma build de teste para testadores convidados, anunciada no Discord e no painel de estado desta página.',
+        'Não. Não há release, nem download, nem instalador, porque nada corre de ponta a ponta. Qualquer build publicada no futuro exigiria uma nova decisão registada que diga o que é e quem a pode correr.',
     },
     {
-      question: 'Onde está o projeto no conjunto?',
+      question: 'Em que ponto está o projeto no geral?',
       answer:
-        'A fundação, os estudos e as quatro provas de conceito estão fechados, o núcleo está em curso e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração.',
+        'A fundação, os estudos e as quatro provas de conceito estão fechados, o núcleo está em curso e a fidelidade e alcance ainda não começou. As verificações G1 a G4 correm em cada pull request e em cada push para a main.',
     },
     {
       question: 'Qual é a licença?',
       answer:
-        'O código do núcleo e as ferramentas são GPL-3.0-or-later. O projeto deriva de um ecossistema de compatibilidade Xbox já existente, por isso a posição de copyleft fica resolvida no primeiro commit.',
+        'O código do núcleo, as ferramentas e este site são GPL-3.0-or-later. O núcleo foi escrito para o Blackwall; o código de terceiros é lido como referência, nunca copiado, por isso a posição de licenciamento está definida desde o primeiro commit.',
     },
     {
       question: 'Ficheiros de jogos ou chaves fazem parte do projeto?',
@@ -168,14 +169,14 @@ export const pt: SiteData = {
         'Nunca. Não há chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em repositório algum. O runner trabalha sobre títulos já descompactados que o utilizador possui.',
     },
     {
-      question: 'Qual é a idade destes números?',
+      question: 'Até que ponto estes números estão atualizados?',
       answer:
-        'Vêm de retratos guardados no repositório, e as datas de sincronização estão impressas na secção de estado. Dois comandos atualizam-nos: npm run status para o quadro de tarefas e o CI, npm run core-info para a cobertura do runner. A página nunca chama a API do GitHub enquanto alguém a lê.',
+        'Vêm de retratos guardados no repositório, e as datas dos retratos estão impressas na secção de estado. Dois comandos atualizam-nos: npm run status para as issues de tarefas e o CI, npm run core-info para a cobertura do runner. As builds publicadas correm os dois antes de publicar. A página nunca chama a API do GitHub enquanto alguém a lê.',
     },
     {
       question: 'O projeto é open source? Como contribuo?',
       answer:
-        'Sim. O núcleo do runner e o plano são públicos no GitHub em Blackwall-xs/blackwall-core, sob GPL-3.0-or-later. Escolhe uma tarefa nas issues ou no quadro da organização, abre uma issue e envia um pull request; o Discord serve para coordenação, não para acesso.'
+        'Sim. O núcleo do runner e o plano são públicos no GitHub em Blackwall-xs/blackwall-core, sob GPL-3.0-or-later. Escolhe uma tarefa nas issues abertas, abre uma issue ou comenta a que já descreve o trabalho, e envia um pull request; o Discord serve para coordenação, não para acesso.'
     },
   ],
   ui: {
@@ -245,7 +246,7 @@ export const pt: SiteData = {
     },
     faq: {
       eyebrow: 'Respostas diretas',
-      title: 'Perguntas que aparecem primeiro',
+      title: 'As perguntas que se fazem primeiro',
       intro: 'As respostas curtas, sem panos quentes.',
     },
     status: {
@@ -280,7 +281,9 @@ export const pt: SiteData = {
       coverageItems: 'itens cobertos',
       coverageExports: 'Exportações',
       coverageTests: 'Testes',
-      coverageOpcodes: 'Opcode GFX10',
+      coverageOpcodes: 'Opcodes GFX10',
+      subsystemsBelow: 'Subsistemas abaixo da cobertura total',
+      subsystemsAll: 'Subsistemas',
       stateLabels: { done: 'Concluída', active: 'Em curso', pending: 'Não iniciada' },
       gateLabels: { pass: 'A passar', fail: 'A falhar', unknown: 'Desconhecido' },
       runLabels: { success: 'A passar', failure: 'A falhar', running: 'A correr', unknown: 'Desconhecido' },
@@ -293,8 +296,9 @@ export const pt: SiteData = {
       },
       gateNames: {
         G1: { name: 'Higiene', checks: 'Sem caminhos pessoais nem binários proibidos nos ficheiros versionados' },
-        G2: { name: 'Documentação e tarefas', checks: 'Cabeçalho das tarefas válido e ligações relativas a resolver' },
-        G3: { name: 'Scripts', checks: 'Verificação de sintaxe da automação do repositório' },
+        G2: { name: 'Documentação', checks: 'Todas as ligações relativas de markdown resolvem para um ficheiro real' },
+        G3: { name: 'Scripts', checks: 'Cada script tools/*.py analisa sem erros' },
+        G4: { name: 'Artefactos de estado', checks: 'Os artefactos de estado gerados estão atuais e todos os documentos citam os mesmos números' },
       },
       trackNames: {
         studies: 'Estudos',
@@ -303,7 +307,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado das issues públicas de tarefas em Blackwall-xs/blackwall-core: a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado das issues públicas de tarefas em Blackwall-xs/blackwall-core: a página nunca chama a API do GitHub em execução, e os números são atualizados pelos scripts dos retratos.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
         'Progresso pelos estágios de teste do primeiro título. A barra preenche à medida que os estágios são concluídos.',
@@ -327,7 +331,7 @@ export const pt: SiteData = {
       eyebrow: 'Contribuir',
       title: 'Desenvolvido em aberto.',
       intro:
-        'O Blackwall é desenvolvido em repositórios públicos no GitHub, sob GPL-3.0-or-later. Escolhe uma tarefa do quadro, abre uma issue e envia um pull request.',
+        'O Blackwall é desenvolvido em repositórios públicos no GitHub, sob GPL-3.0-or-later. Escolhe uma tarefa nas issues abertas, combina o âmbito e envia um pull request.',
       ctaDiscord: 'Entrar no Discord',
       ctaGithub: 'GitHub',
       ctaStatus: 'Ver o estado',
@@ -335,7 +339,7 @@ export const pt: SiteData = {
       steps: [
         {
           title: 'Lê o plano',
-          body: 'Começa por docs/plan/PLAN.md em Blackwall-xs/blackwall-core e pelo quadro da organização (github.com/orgs/Blackwall-xs/projects/1): as tarefas e o seu estado são públicos.',
+          body: 'Começa por docs/plan/PLAN.md em Blackwall-xs/blackwall-core e pelas issues de tarefas abertas (github.com/Blackwall-xs/blackwall-core/issues): as tarefas e o seu estado são públicos.',
         },
         {
           title: 'Escolhe uma tarefa aberta',
@@ -346,14 +350,15 @@ export const pt: SiteData = {
           body: 'Trabalha num branch, corre as verificações e pede revisão. Cada alteração tem uma segunda revisão antes de fazer merge.',
         },
       ],
-      boardTitle: 'Quadro de tarefas',
+      boardTitle: 'Fila de tarefas',
       boardRows: [
-        { label: 'Quadro', value: 'Público' },
+        { label: 'Issues de tarefas', value: 'blackwall-core/issues', href: 'https://github.com/Blackwall-xs/blackwall-core/issues' },
+        { label: 'Plano', value: 'docs/plan/PLAN.md', href: 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md' },
         { label: 'Esta página', value: 'Retrato' },
         { label: 'Acesso', value: 'Aberto' },
       ],
       boardNote:
-        'O quadro e o código são públicos no GitHub; o painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados.',
+        'As issues de tarefas e o plano são públicos no GitHub; o painel de estado acima é gerado a partir do mesmo retrato das issues, para os números ficarem alinhados.',
       rulesTitle: 'Antes de começares',
       rules: [
         'Sem dados de jogo, chaves, capturas ou binários proprietários em repositório algum.',

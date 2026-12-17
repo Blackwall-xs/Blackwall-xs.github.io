@@ -242,6 +242,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  min-height: 2.75rem;
   color: var(--text);
   text-decoration: none;
   flex: none;
@@ -291,7 +292,7 @@ onBeforeUnmount(() => {
 }
 
 .badge {
-  font-size: 0.62rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -315,6 +316,9 @@ onBeforeUnmount(() => {
 }
 
 .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--muted);
   transition: color 0.05s steps(1);
 }
@@ -345,7 +349,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.4rem;
   flex: none;
-  min-height: 2rem;
+  min-height: 2.75rem;
   font-family: var(--mono);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
@@ -377,7 +381,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.4rem;
   flex: none;
-  min-height: 2rem;
+  min-height: 2.75rem;
   font-family: var(--mono);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
@@ -431,8 +435,8 @@ onBeforeUnmount(() => {
 
 .lang-btn.on {
   color: #080808;
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--warm);
+  border-color: var(--warm);
   text-decoration: none;
 }
 
@@ -445,13 +449,14 @@ onBeforeUnmount(() => {
   display: none;
   align-items: center;
   gap: 0.5rem;
+  min-height: 2.75rem;
   padding: 0.42rem 0.55rem;
   background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -516,7 +521,7 @@ onBeforeUnmount(() => {
 }
 
 .mobile-nav .idx {
-  font-size: 0.56rem;
+  font-size: var(--fs-label);
   color: var(--border-strong);
 }
 

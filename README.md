@@ -9,13 +9,14 @@ The runner core and the plan live in `Blackwall-xs/blackwall-core`, public on
 GitHub under GPL-3.0-or-later, and so is this site. The former planning
 repository was archived on 2026-12-15 and folded into core: its issues moved
 with numbers preserved and the plan docs live at `docs/plan/`
-(`docs/plan/PLAN.md`, `docs/plan/README.md`). Tasks are tracked in the core
-issues and on the organisation board
-<https://github.com/orgs/Blackwall-xs/projects/1>. Contribution happens through
-public issues and pull requests: pick a task, agree the scope in an issue, and
-send a pull request with a second reviewer. The Blackwall Discord
-(<https://discord.gg/eeuYhcP3av>) is for coordination and questions, not for
-access.
+(`docs/plan/PLAN.md`, `docs/plan/README.md`). Tasks are tracked as public
+issues in the core repository (`label:task`), listed at
+<https://github.com/Blackwall-xs/blackwall-core/issues>. The organisation
+project board is maintainer-side and not public, so the site never points
+visitors at it. Contribution happens through public issues and pull requests:
+pick a task, agree the scope in an issue, and send a pull request with a second
+reviewer. The Blackwall Discord (<https://discord.gg/eeuYhcP3av>) is for
+coordination and questions, not for access.
 
 ## What exists today
 
@@ -47,19 +48,22 @@ npm ci            # install exactly what package-lock.json pins
 npm run dev       # dev server at http://localhost:5173/
 npm run build     # vue-tsc --noEmit, then vite build into dist/
 npm run preview   # serve the built dist/
-npm run status    # refresh the status snapshot from the task board
+npm run status    # refresh the status snapshot from the task issues
 npm run core-info # refresh the coverage snapshot from the runner README
 npm run verify    # build, serve dist at the site root /, drive it in Chromium
 ```
 
 `npm run verify` is the check that matters before a pull request: it rebuilds the
 site, serves `dist/` under the same path prefix GitHub Pages uses, and asserts
-the default language, the status section data (including one segment per state),
-the tabs and that the tab labels follow a language change, that the hero and
-footer tab links really switch the tab, that every `aria-controls` target
-exists, that only cyan/violet/ash are used as decoration, muted-text contrast,
+the default language, the status section data (G1 to G4, one bar segment per
+state, the stage numbering, the coverage snapshot date and subsystem list
+context), the tabs and that the tab labels follow a language change, that the
+hero and footer tab links really switch the tab, that the page title follows a
+language change, that no private organisation board is linked, that every
+`aria-controls` target exists, that only cyan/violet/ash are used as decoration,
+muted-text and filled-control contrast, that visible labels are at least 11px,
 the 1200x630 unfurl image, the tap-target sizes, no console errors, no failed
-requests and no horizontal overflow between 360px and 1024px. It writes
+requests and no horizontal overflow between 320px and 1024px. It writes
 screenshots to `test-results/`.
 
 ## Page structure
@@ -70,11 +74,11 @@ One page, sections in this order:
 |---|---|---|
 | Sticky header, scroll progress, current-section marker | `AppHeader.vue` | nav labels in `en.ts` / `pt.ts` |
 | Hero, stage chips, four figure cards, pipeline panel | `HeroSection.vue` | `status.json` for the figures |
-| Project status: stage cards with percentages, gates, task progress, core coverage, CI | `StatusSection.vue` | `status.json`, `core-info.json` |
+| Project status: stage cards with percentages, gates G1 to G4, task progress, core coverage with subsystem context, CI | `StatusSection.vue` | `status.json`, `core-info.json` |
 | Six cards: five runner layers and the repository gates | `FeatureSection.vue` | `features` in `en.ts` / `pt.ts` |
 | Simple / Advanced tabs (the ranking copy stays in both language files, the tab is hidden until there is data) | `ContentTabs.vue` | `tabs` in `en.ts` / `pt.ts` |
 | FAQ accordion | `FaqSection.vue` | `faq` in `en.ts` / `pt.ts` |
-| Contribution band, access steps, task-board terminal, rules | `ContributeSection.vue` | `contribute` in `en.ts` / `pt.ts` |
+| Contribution band, access steps, task-queue terminal, rules | `ContributeSection.vue` | `contribute` in `en.ts` / `pt.ts` |
 | Footer with its own copy, the back-to-top link and the Discord and site icons | `AppFooter.vue` | `ui.footer` |
 
 Every string exists twice, once per language. `src/content/types.ts` is the
@@ -96,13 +100,13 @@ The status section (`src/components/StatusSection.vue`) renders
 `src/content/status.json`:
 
 - `stages`: plan stages and their state.
-- `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
+- `gates`: the repository gates (G1 to G4) and whether the last CI run on
   `main` passed.
 - `tracks` / `totals`: task counts per track, from the task issues in
-  `Blackwall-xs/blackwall-core`: an `E`/`V`/`N`/`M` id in the title names the
-  track, and the `task` label marks the core track. Closed = done, open with the
-  `blocked` label = blocked, open with the `in-progress` label = active, the
-  rest = queued.
+  `Blackwall-xs/blackwall-core`: the `task` label marks a task, an `E`/`V`/`N`/`M`
+  id in the title names the track, and an `N` task or one with no id counts as
+  core. Closed = done, open with the `blocked` label = blocked, open with the
+  `in-progress` label = active, the rest = queued.
 - `ci`: the last `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: a static snapshot keeps the
@@ -131,6 +135,10 @@ write a half-read snapshot: when a required line is missing, `gh` is not
 authenticated for that public repository, or the call fails, the script warns
 and keeps the committed snapshot, so the build stays offline and reproducible.
 Coverage counts shim and API items, not titles that run, and the panel says so.
+The panel lists only the subsystems still below 100% (or every subsystem when
+all are complete), with the count shown against `subsystemCount`, so a single
+partial row is not read as the whole coverage picture. The coverage snapshot
+date is printed under the coverage figure.
 
 ## Deploy
 

@@ -1,6 +1,7 @@
 import type { SiteData } from './types'
 
 export const en: SiteData = {
+  documentTitle: 'Blackwall: Xbox Series X|S title runner for Windows x64 (in development)',
   tabs: {
     simple: {
       title: 'What Blackwall is',
@@ -31,9 +32,9 @@ export const en: SiteData = {
         },
         {
           id: 'license',
-          heading: 'License',
+          heading: 'Licence',
           paragraphs: [
-            'Core code is GPL-3.0-or-later, so any future derivation from the existing Xbox compatibility ecosystem is compliant from the first commit.',
+            'The core is GPL-3.0-or-later and was written for Blackwall. Third-party code is read as reference, never copied, so the licence position is settled from the first commit.',
           ],
         },
       ],
@@ -41,7 +42,7 @@ export const en: SiteData = {
     advanced: {
       title: 'How it works inside',
       intro:
-        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later: a PE loader, XMem address mapping, descriptor translation, an RDNA2 to DXIL shader path and the D3D12.X to PC D3D12 layer.',
+        'The core is C++20 and GPL-3.0-or-later: a PE loader, XMem address mapping, descriptor translation, an RDNA2 to DXIL shader path and the D3D12.X to PC D3D12 layer.',
       sections: [
         {
           id: 'pipeline',
@@ -66,7 +67,7 @@ export const en: SiteData = {
           id: 'method',
           heading: 'How changes land',
           paragraphs: [
-            'Every change goes through a pull request with closed scope, and repository gates run on every pull request and every push to main: G1 checks for personal paths and forbidden binary or game-asset extensions, G2 validates task front matter and relative links, G3 syntax-checks the automation scripts.',
+            'Every change goes through a pull request with closed scope, and repository gates run on every pull request and every push to main: G1 checks for personal paths and forbidden binary or game-asset extensions, G2 checks that every relative markdown link resolves, G3 parses every tools/*.py script, and G4 checks that the generated status artifacts are fresh and every document quotes the same figures.',
             'A language other than C++ is allowed per component, but only with a measurement attached to the decision.',
           ],
         },
@@ -100,31 +101,31 @@ export const en: SiteData = {
   },
   features: [
     {
-      meta: 'Stage 1 · Loader',
+      meta: 'Core · Loader',
       title: 'PE loader',
       body: 'Reads the title executable, maps its sections where the image expects them, and routes every imported symbol to a host implementation with the same contract.',
       tag: 'x64 image',
     },
     {
-      meta: 'Stage 3 · Memory',
+      meta: 'Core · Memory',
       title: 'XMem address mapping',
       body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, and wires the console physical-page registry into xgameruntime and d3d12_xs. Covered by the test suite.',
       tag: 'in the runner',
     },
     {
-      meta: 'Stage 2 · Graphics',
+      meta: 'Core · Graphics',
       title: 'D3D12.X to PC D3D12',
       body: 'Device, queue and descriptor creation are translated call by call, so the host driver receives an ordinary D3D12 workload with no console-only objects left in it.',
       tag: 'descriptor contract',
     },
     {
-      meta: 'Stage 2 · Shaders',
+      meta: 'Core · Shaders',
       title: 'RDNA2 to DXIL',
       body: 'Shader containers are decoded, rewritten and handed to the host compiler. Every GFX10 opcode the tracker counts lifts to DXIL and validates through dxil.dll. The container contract is the fixed reference, so a failure is reproducible.',
       tag: 'container contract',
     },
     {
-      meta: 'Stage 3 · Frame',
+      meta: 'Core · Frame',
       title: 'PresentX hand-off',
       body: 'Presents the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point yet.',
       tag: 'frame time',
@@ -132,8 +133,8 @@ export const en: SiteData = {
     {
       meta: 'Every pull request',
       title: 'Repository gates',
-      body: 'Three gates run on every pull request and every push to main: G1 hygiene, G2 docs and tasks, G3 scripts. A change that fails a gate never reaches main.',
-      tag: 'G1 · G2 · G3',
+      body: 'Four gates run on every pull request and every push to main: G1 hygiene, G2 docs, G3 scripts and G4 status artifacts. A change that fails a gate never reaches main.',
+      tag: 'G1 · G2 · G3 · G4',
     },
   ],
   faq: [
@@ -145,22 +146,22 @@ export const en: SiteData = {
     {
       question: 'Does it run games today?',
       answer:
-        'No. Nothing runs end to end: the runner is in stage 3, the core, and no commercial title has been taken through a boot to a playable frame. The status panel above is the honest picture, because it comes from the task board and the runner README rather than from hand-written copy.',
+        'No. Nothing runs end to end: the runner is in stage 3, the core, and no commercial title has been taken through a boot to a playable frame. The status panel above is the honest picture, because it comes from the task issues and the runner README rather than from hand-written copy.',
     },
     {
       question: 'Can I download it today?',
       answer:
-        'No. There is no release, no download and no installer. When a build is published it will be a test build for invited testers first, announced on the Discord and in the status panel here.',
+        'No. There is no release, no download and no installer, because nothing runs end to end yet. Any future published build would need a new recorded decision that says what it is and who may run it.',
     },
     {
       question: 'Where does the project stand overall?',
       answer:
-        'Foundation, studies and the four proofs of concept are closed, the core is in progress, and fidelity and reach has not started. Gates G1 to G3 pass on every change.',
+        'Foundation, studies and the four proofs of concept are closed, the core is in progress, and fidelity and reach has not started. The gates G1 to G4 run on every pull request and every push to main.',
     },
     {
       question: 'What is the licence?',
       answer:
-        'Core code and tooling are GPL-3.0-or-later. The project derives from an existing Xbox compatibility ecosystem, so the copyleft position is settled from the first commit.',
+        'Core code, tooling and this site are GPL-3.0-or-later. The core was written for Blackwall; third-party code is read as reference, never copied, so the licence position is settled from the first commit.',
     },
     {
       question: 'Are game files or keys part of the project?',
@@ -170,12 +171,12 @@ export const en: SiteData = {
     {
       question: 'How current are the numbers on this page?',
       answer:
-        'They come from committed snapshots, and the sync dates are printed in the status section. Two commands refresh them: npm run status for the task board and CI, npm run core-info for the runner coverage. The page never calls the GitHub API while a visitor is reading it.',
+        'They come from committed snapshots, and the snapshot dates are printed in the status section. Two commands refresh them: npm run status for the task issues and CI, npm run core-info for the runner coverage. Deployed builds run both before they publish. The page never calls the GitHub API while a visitor is reading it.',
     },
     {
       question: 'Is the project open source? How do I contribute?',
       answer:
-        'Yes. The runner core and the plan are public on GitHub at Blackwall-xs/blackwall-core, under GPL-3.0-or-later. Pick a task from the issues or the organisation board, open an issue, and send a pull request; the Discord is for coordination, not for access.'
+        'Yes. The runner core and the plan are public on GitHub at Blackwall-xs/blackwall-core, under GPL-3.0-or-later. Pick a task from the open issues, open an issue or comment on the one that already explains the work, and send a pull request; the Discord is for coordination, not for access.'
     },
   ],
   ui: {
@@ -281,6 +282,8 @@ export const en: SiteData = {
       coverageExports: 'Exports',
       coverageTests: 'Tests',
       coverageOpcodes: 'GFX10 opcodes',
+      subsystemsBelow: 'Subsystems below full coverage',
+      subsystemsAll: 'Subsystems',
       stateLabels: { done: 'Done', active: 'In progress', pending: 'Not started' },
       gateLabels: { pass: 'Passing', fail: 'Failing', unknown: 'Unknown' },
       runLabels: { success: 'Passing', failure: 'Failing', running: 'Running', unknown: 'Unknown' },
@@ -293,8 +296,9 @@ export const en: SiteData = {
       },
       gateNames: {
         G1: { name: 'Hygiene', checks: 'No personal paths or forbidden binary assets in tracked files' },
-        G2: { name: 'Docs and tasks', checks: 'Valid task front matter and resolving relative links' },
-        G3: { name: 'Scripts', checks: 'Syntax check on the repository automation' },
+        G2: { name: 'Docs', checks: 'Every relative markdown link resolves to a real file' },
+        G3: { name: 'Scripts', checks: 'Every tools/*.py script parses' },
+        G4: { name: 'Status artifacts', checks: 'Generated status artifacts are fresh and every document quotes the same figures' },
       },
       trackNames: {
         studies: 'Studies',
@@ -303,7 +307,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot of the public task issues in Blackwall-xs/blackwall-core: the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the public task issues in Blackwall-xs/blackwall-core: the page never calls the GitHub API at runtime, and the numbers are refreshed by the snapshot scripts.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
         'Progress through the test stages of the first title. The bar fills as stages complete.',
@@ -327,7 +331,7 @@ export const en: SiteData = {
       eyebrow: 'Contribute',
       title: 'Built in the open.',
       intro:
-        'Blackwall is developed in public repositories on GitHub under GPL-3.0-or-later. Pick a task from the board, open an issue, and send a pull request.',
+        'Blackwall is developed in public repositories on GitHub under GPL-3.0-or-later. Pick a task from the open issues, agree the scope, and send a pull request.',
       ctaDiscord: 'Join the Discord',
       ctaGithub: 'GitHub',
       ctaStatus: 'See the status',
@@ -335,7 +339,7 @@ export const en: SiteData = {
       steps: [
         {
           title: 'Read the plan',
-          body: 'Start from docs/plan/PLAN.md in Blackwall-xs/blackwall-core and the organisation board (github.com/orgs/Blackwall-xs/projects/1): the tasks and their state are public.',
+          body: 'Start from docs/plan/PLAN.md in Blackwall-xs/blackwall-core and the open task issues (github.com/Blackwall-xs/blackwall-core/issues): the tasks and their state are public.',
         },
         {
           title: 'Pick an open task',
@@ -346,14 +350,15 @@ export const en: SiteData = {
           body: 'Work in a branch, run the checks, and request a review. Every change gets a second reviewer before it merges.',
         },
       ],
-      boardTitle: 'Task board',
+      boardTitle: 'Task queue',
       boardRows: [
-        { label: 'Board', value: 'Public' },
+        { label: 'Task issues', value: 'blackwall-core/issues', href: 'https://github.com/Blackwall-xs/blackwall-core/issues' },
+        { label: 'Plan', value: 'docs/plan/PLAN.md', href: 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md' },
         { label: 'This page', value: 'Snapshot' },
         { label: 'Access', value: 'Open' },
       ],
       boardNote:
-        'The board and the code are public on GitHub; the status panel above is generated from the same snapshot, so the numbers stay aligned.',
+        'The task issues and the plan are public on GitHub; the status panel above is generated from the same issue snapshot, so the numbers stay aligned.',
       rulesTitle: 'Before you start',
       rules: [
         'No game data, keys, captures or proprietary binaries in any repository.',

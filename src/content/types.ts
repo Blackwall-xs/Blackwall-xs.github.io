@@ -33,6 +33,7 @@ export interface FaqItem {
 }
 
 export interface SiteData {
+  documentTitle: string
   tabs: Record<TabId, TabContent>
   features: Feature[]
   faq: FaqItem[]
@@ -128,6 +129,8 @@ export interface UiStrings {
     coverageExports: string
     coverageTests: string
     coverageOpcodes: string
+    subsystemsBelow: string
+    subsystemsAll: string
     stateLabels: Record<StageState, string>
     gateLabels: Record<GateState, string>
     runLabels: Record<RunState, string>
@@ -152,7 +155,7 @@ export interface UiStrings {
     stepsTitle: string
     steps: { title: string; body: string }[]
     boardTitle: string
-    boardRows: { label: string; value: string }[]
+    boardRows: { label: string; value: string; href?: string }[]
     boardNote: string
     rulesTitle: string
     rules: string[]

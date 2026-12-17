@@ -201,7 +201,7 @@ h1 {
   display: block;
   margin-bottom: 0.25rem;
   color: var(--warm);
-  font-size: 0.64rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -294,14 +294,14 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--warm);
+  border-color: var(--warm);
   color: #080808;
 }
 
 .btn-primary:hover {
-  background: var(--warm);
-  border-color: var(--warm);
+  background: color-mix(in srgb, var(--warm) 82%, #ffffff);
+  border-color: color-mix(in srgb, var(--warm) 82%, #ffffff);
   color: #080808;
 }
 
@@ -382,7 +382,7 @@ h1 {
 }
 
 .panel-label {
-  font-size: 0.7rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -390,7 +390,7 @@ h1 {
 
 .panel-hint {
   margin-left: auto;
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   color: var(--faint);
 }
@@ -425,7 +425,7 @@ h1 {
 }
 
 .step {
-  font-size: 0.64rem;
+  font-size: var(--fs-label);
   color: var(--signal-cyan);
   letter-spacing: 0.08em;
   padding-top: 0.18rem;
@@ -464,7 +464,7 @@ h1 {
 }
 
 .stat dt {
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -494,7 +494,7 @@ h1 {
 .stat dd .stage-name {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -535,7 +535,7 @@ h1 {
     font-size: 1.25rem;
   }
   .chip {
-    font-size: 0.6rem;
+    font-size: var(--fs-label);
     padding: 0.26rem 0.5rem;
   }
 }

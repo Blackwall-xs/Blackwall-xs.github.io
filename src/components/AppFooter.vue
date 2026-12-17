@@ -116,7 +116,9 @@ const year = new Date().getFullYear()
 }
 
 .top-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin-top: 1.1rem;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--panel-border);
@@ -168,7 +170,7 @@ const year = new Date().getFullYear()
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.4rem;
+  min-height: 2.75rem;
   padding: 0.32rem 0.8rem 0.32rem 0.6rem;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-pill);

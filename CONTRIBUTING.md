@@ -9,11 +9,13 @@ the public repository `Blackwall-xs/blackwall-core`; both it and this site are
 on GitHub under GPL-3.0-or-later. The former planning repository was archived on
 2026-12-15 and folded into core: its issues moved with numbers preserved and the
 plan docs live at `docs/plan/` (`docs/plan/PLAN.md`, `docs/plan/README.md`).
-Tasks are tracked in the core issues and on the organisation board
-<https://github.com/orgs/Blackwall-xs/projects/1>. Contribution happens through
-public issues and pull requests: pick a task, agree the scope first, and send a
-pull request. The Blackwall Discord (<https://discord.gg/eeuYhcP3av>) is for
-coordination and questions, not for access.
+Tasks are tracked as public issues in the core repository (`label:task`), listed
+at <https://github.com/Blackwall-xs/blackwall-core/issues>. The organisation
+project board is maintainer-side and not public, so the site never points
+visitors at it. Contribution happens through public issues and pull requests:
+pick a task, agree the scope first, and send a pull request. The Blackwall
+Discord (<https://discord.gg/eeuYhcP3av>) is for coordination and questions, not
+for access.
 
 No build is published yet: there is no release, no download and no installer.
 Testing on other people's machines is not open at this stage.
@@ -42,17 +44,19 @@ npm run verify    # production build, then headless checks
 
 `npm run verify` is the gate before a pull request. It rebuilds the site, serves
 `dist/` at the site root `/` (the path GitHub Pages uses) and drives it in
-headless Chromium: default language, status data, tabs, the PT/EN toggle,
-console errors, failed requests and horizontal overflow at 390px. It writes
-screenshots to `test-results/`.
+headless Chromium: default language, status data (G1 to G4, stage numbering,
+coverage provenance and subsystem context), tabs, the PT/EN toggle and page
+title, private-board references, control contrast, label size, tap targets,
+console errors, failed requests and horizontal overflow from 320px to 1024px.
+It writes screenshots to `test-results/`.
 
 Other commands:
 
 | Command | What it does |
 |---|---|
-| `npm run build` | `tsc`, then `vite build` into `dist/` |
+| `npm run build` | `vue-tsc --noEmit`, then `vite build` into `dist/` |
 | `npm run preview` | serves the built `dist/` |
-| `npm run status` | refreshes `src/content/status.json` from the task board and the last CI run |
+| `npm run status` | refreshes `src/content/status.json` from the task issues and the last CI run |
 | `npm run core-info` | refreshes `src/content/core-info.json` from the runner README status block |
 
 ## What a change has to respect
