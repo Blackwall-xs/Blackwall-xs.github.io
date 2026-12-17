@@ -13,6 +13,7 @@ import { extname, join, normalize, resolve } from 'node:path'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { statusSnapshotProblems } from './snapshot-guards.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
@@ -218,6 +219,18 @@ try {
 
   // Default language: English, whatever the visitor's locale.
   check('document lang is en', (await page.getAttribute('html', 'lang')) === 'en')
+  const statusData = JSON.parse(readFileSync(STATUS, 'utf8'))
+  // The shared guard rejects a cancelled, skipped or neutral CI run as the
+  // snapshot source and checks that gates follow the recorded verdict.
+  const snapshotProblems = statusSnapshotProblems(statusData)
+  check(
+    'status snapshot records a real CI run verdict and gates follow it',
+    snapshotProblems.length === 0,
+    snapshotProblems.join('; ') ||
+      `${statusData.ci.conclusion} <- ${statusData.ci.runConclusion} (run ${statusData.ci.runId}) -> ${statusData.gates
+        .map((gate) => `${gate.id}:${gate.state}`)
+        .join(' ')}`,
+  )
   const h1 = (await page.textContent('h1'))?.trim() ?? ''
   check('hero headline is English', h1.includes('Xbox Series X|S titles'), h1)
   check('stage chip comes from status data', (await page.textContent('.chip-accent'))?.includes('Stage 3 of 4 · Core'))
@@ -241,7 +254,19 @@ try {
   const trackRows = await page.locator('.track').count()
   check('four task tracks rendered', trackRows === 4, String(trackRows))
   const overall = (await page.textContent('.score-value'))?.replace(/\s+/g, '') ?? ''
-  check('task totals rendered', /^\d+\/\d+$/.test(overall), overall)
+  check(
+    'task totals rendered',
+    overall === `${statusData.totals.done}/${statusData.totals.total}`,
+    `${overall} vs ${statusData.totals.done}/${statusData.totals.total}`,
+  )
+  const heroStats = ((await page.locator('.hero .stats').innerText()) ?? '').replace(/\s+/g, ' ')
+  const passingGates = statusData.gates.filter((gate) => gate.state === 'pass').length
+  check(
+    'hero figures match the status snapshot',
+    heroStats.includes(`${statusData.totals.done}/${statusData.totals.total}`) &&
+      heroStats.includes(`${passingGates}/${statusData.gates.length}`),
+    heroStats.slice(0, 140),
+  )
   const blockedLegend = page.locator('.legend .legend-blocked')
   const blockedText = (await blockedLegend.innerText()) ?? ''
   check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
@@ -273,7 +298,7 @@ try {
   const stageNums = (await page.locator('.stage .stage-num').allTextContents()).map((text) => text.trim())
   check('stage cards carry the plan stage ids 00 to 04', stageNums.join(',') === '00,01,02,03,04', stageNums.join(','))
   const activeStageNum = (await page.locator('.stage[data-state="active"] .stage-num').innerText()).trim()
-  const stageSnapshot = JSON.parse(readFileSync(STATUS, 'utf8')).stage
+  const stageSnapshot = statusData.stage
   check(
     'active stage card number matches the stage in the hero',
     activeStageNum === String(stageSnapshot.current).padStart(2, '0'),
@@ -371,11 +396,12 @@ try {
       ttSteps === titleTesting.stages.length,
     `${ttTitle || 'no title'} / ${ttPercent || 'no progress'} / ${ttSteps} steps`,
   )
-  const stagePercents = await page.locator('.stage .pct-value').allTextContents()
+  const stagePercents = (await page.locator('.stage .pct-value').allTextContents()).map((text) => text.trim())
+  const expectedStagePercents = statusData.stages.map((stage) => `${stage.percent}%`)
   check(
-    'stage percentages rendered',
-    stagePercents.length === 5 && stagePercents.every((text) => /^\d+%$/.test(text.trim())),
-    stagePercents.join(','),
+    'stage percentages match the snapshot',
+    stagePercents.join(',') === expectedStagePercents.join(','),
+    `${stagePercents.join(',')} vs ${expectedStagePercents.join(',')}`,
   )
 
   // Decoration is cyan, violet or ash. A status hue (green, amber, magenta, red)
@@ -407,12 +433,26 @@ try {
   )
   const coverageStamp = await page.getAttribute('.coverage-count', 'data-updated')
   check('coverage block carries the coverage snapshot date', coverageStamp === coreInfo.updated, `${coverageStamp} vs ${coreInfo.updated}`)
+  const exportsFigure = ((await page.locator('.coverage-figures .figure').nth(0).innerText()) ?? '').replace(/\s+/g, ' ')
+  check(
+    'exports figure matches the runner snapshot',
+    exportsFigure.includes(String(coreInfo.exports)),
+    `${exportsFigure} vs ${coreInfo.exports}`,
+  )
   const testsFigure = ((await page.locator('.coverage-figures .figure').nth(1).innerText()) ?? '').replace(/\s+/g, ' ')
   check(
     'tests figure matches the runner snapshot',
     testsFigure.includes(`${coreInfo.tests.passed}/${coreInfo.tests.total}`),
     `${testsFigure} vs ${coreInfo.tests.passed}/${coreInfo.tests.total}`,
   )
+  if (coreInfo.opcodes) {
+    const opcodesFigure = ((await page.locator('.coverage-figures .figure').nth(2).innerText()) ?? '').replace(/\s+/g, ' ')
+    check(
+      'opcodes figure matches the runner snapshot',
+      opcodesFigure.includes(`${coreInfo.opcodes.covered}/${coreInfo.opcodes.total}`),
+      `${opcodesFigure} vs ${coreInfo.opcodes.covered}/${coreInfo.opcodes.total}`,
+    )
+  }
   const coverageCountText = ((await page.locator('.coverage-count').innerText()) ?? '').replace(/\s+/g, ' ')
   check(
     'coverage block prints the coverage snapshot date',

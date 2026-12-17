@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ciFromRuns, gateStateFromConclusion } from './ci-run-selector.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/status.json')
@@ -134,10 +135,17 @@ try {
   const open = tasks.filter((task) => task.state !== 'closed').length
   console.log(`status: ${TRACK_SOURCE.label} task issues in ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
   // Gates follow the runner core's CI workflow on main: it is the workflow
-  // that builds and tests the runner itself. One page only: --paginate with
-  // per_page=1 walks every CI run page (hundreds of requests, minutes per
-  // refresh) to return the single run we need.
-  runs = ghApiSingle(`repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+  // that builds and tests the runner itself. Ask for completed runs only, so
+  // a deploy that lands while the next core run is still booting keeps the
+  // last known gate result instead of flipping every gate to unknown. Core CI
+  // cancels superseded main runs, so a page of 10 completed runs is fetched and
+  // ci-run-selector.mjs picks the newest one whose conclusion is a real verdict
+  // (success, failure, timed_out, startup_failure), skipping cancelled, skipped
+  // and neutral runs. One request only: --paginate would walk every CI run page
+  // (hundreds of requests) when ten runs already cover a busy merge hour.
+  runs = ghApiSingle(
+    `repos/${CORE_REPO}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10`,
+  )
 } catch (error) {
   fail(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
 }
@@ -177,19 +185,17 @@ const runList = Array.isArray(runs)
     : runs
       ? [runs]
       : []
-const latest = runList[0]
-const conclusion = !latest
-  ? 'unknown'
-  : latest.status !== 'completed'
-    ? 'running'
-    : latest.conclusion === 'success'
-      ? 'success'
-      : 'failure'
+// The newest real-verdict run decides the CI state; its raw conclusion is kept
+// in the snapshot so verify-build.mjs can reject a cancelled or skipped source.
+// No verdict run leaves the fields unknown (there is no in-progress branch: the
+// query asks for completed runs only).
+const ciFields = ciFromRuns(runList)
+const conclusion = ciFields.conclusion
 
 // G1 to G4 are the gates tools/check_gates.py runs in the runner repository.
 const gates = ['G1', 'G2', 'G3', 'G4'].map((id) => ({
   id,
-  state: conclusion === 'success' ? 'pass' : conclusion === 'failure' ? 'fail' : 'unknown',
+  state: gateStateFromConclusion(conclusion),
 }))
 
 const status = {
@@ -202,15 +208,19 @@ const status = {
   ci: {
     workflow: 'CI',
     conclusion,
-    branch: latest?.head_branch ?? 'main',
-    at: latest?.created_at ?? null,
+    runConclusion: ciFields.runConclusion,
+    runId: ciFields.runId,
+    branch: ciFields.branch,
+    at: ciFields.at,
   },
   titleTesting: TITLE_TESTING,
 }
 
 writeFileSync(OUT, `${JSON.stringify(status, null, 2)}\n`, 'utf8')
 console.log(
-  `status: wrote ${OUT} (${totals.done}/${totals.total} tasks done, ${totals.blocked} blocked, gates ${gates
+  `status: wrote ${OUT} (${totals.done}/${totals.total} tasks done, ${totals.blocked} blocked, ci ${
+    ciFields.runConclusion ?? 'unknown'
+  }${ciFields.runId ? ` run ${ciFields.runId}` : ''}, gates ${gates
     .map((gate) => `${gate.id}:${gate.state}`)
     .join(' ')})`,
 )

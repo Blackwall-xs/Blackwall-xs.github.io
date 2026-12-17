@@ -871,9 +871,11 @@ const titleStages = computed(() =>
   color: var(--muted);
 }
 
+/* auto-fit collapses the empty tracks when only one subsystem is listed, so a
+   single partial row spans the block instead of sitting in a lonely third. */
 .subsystems {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
   gap: 0.6rem;
   padding: 0;
   margin: 0.45rem 0 0;
@@ -1339,9 +1341,6 @@ const titleStages = computed(() =>
   .stages {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .subsystems {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .coverage {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1378,8 +1377,14 @@ const titleStages = computed(() =>
   .summary {
     grid-template-columns: minmax(0, 1fr);
   }
-  .subsystems {
-    grid-template-columns: minmax(0, 1fr);
+  .block {
+    margin-top: 2rem;
+  }
+  .block-head {
+    margin-bottom: 0.85rem;
+  }
+  .title-testing {
+    padding: 1rem 1rem 0.95rem;
   }
   .gate {
     grid-template-columns: 2.4rem minmax(0, 1fr);
@@ -1397,7 +1402,8 @@ const titleStages = computed(() =>
   }
 }
 
-@media (max-width: 420px) {
+/* One column at 360px and below; two stage cards fit from 361px up. */
+@media (max-width: 360px) {
   .stages {
     grid-template-columns: minmax(0, 1fr);
   }

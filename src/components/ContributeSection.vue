@@ -300,7 +300,7 @@ h2 {
 
 .board-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin: 0;

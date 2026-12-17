@@ -256,7 +256,7 @@ h1 {
 
 .no-build::before {
   content: "// ";
-  color: var(--accent);
+  color: var(--warm);
 }
 
 .btn {
@@ -527,6 +527,55 @@ h1 {
   }
   .cover {
     max-width: 30rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 2.2rem 0 0;
+  }
+  h1 {
+    margin-bottom: 0.9rem;
+  }
+  .lead {
+    margin-bottom: 1.15rem;
+  }
+  .chips {
+    margin-top: 1.15rem;
+  }
+  .actions {
+    margin-top: 1.25rem;
+  }
+  .no-build {
+    margin-top: 0.75rem;
+  }
+  /* Keep the banner as a shallow strip on phones. Measured at 390x844 this
+     cuts the hero by about 250px (to 1645px EN, 1726px PT); the status section
+     still starts about two screens down, not one. */
+  .cover img {
+    aspect-ratio: 2 / 1;
+  }
+  .panel {
+    padding: 0.85rem 1rem 0.9rem;
+  }
+  .flow li {
+    padding: 0.5rem 0;
+  }
+  .flow li::after {
+    top: 1.7rem;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2rem;
+  }
+  .stat {
+    padding: 0.85rem 0.95rem 0.95rem;
+  }
+  .stat.wide {
+    grid-column: auto;
+  }
+  .stat dd.stack {
+    font-size: 0.72rem;
   }
 }
 

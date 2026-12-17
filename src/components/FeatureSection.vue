@@ -6,8 +6,6 @@ defineProps<{
   features: Feature[]
 }>()
 
-const pad = (index: number) => String(index + 1).padStart(2, '0')
-
 // Decoration only: cyan, violet and ash. Status hues (green, amber, magenta,
 // red) are reserved for data so no accent can read as a state.
 const accents = ['var(--signal-cyan)', 'var(--signal-violet)', 'var(--faint)']
@@ -28,7 +26,6 @@ const accent = (index: number) => accents[index % accents.length]
         <li v-for="(feature, index) in features" :key="feature.title" class="card" :style="{ '--card-accent': accent(index) }">
           <div class="card-top">
             <span class="meta">{{ feature.meta }}</span>
-            <span class="index mono" aria-hidden="true">{{ pad(index) }}</span>
           </div>
           <h3>{{ feature.title }}</h3>
           <p class="body">{{ feature.body }}</p>
@@ -87,20 +84,17 @@ h2 {
   background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
   transition:
     border-color 0.05s steps(1),
-    transform 0.05s steps(1),
     box-shadow 0.05s steps(1);
 }
 
 .card:hover {
   border-color: var(--card-accent, var(--signal-cyan));
   box-shadow: 0 0 24px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 16%, transparent);
-  transform: translateY(-2px);
 }
 
 .card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
 }
 
@@ -114,12 +108,6 @@ h2 {
   background: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 12%, transparent);
   border-radius: var(--radius-pill);
   padding: 0.18rem 0.55rem;
-}
-
-.index {
-  font-size: var(--fs-label);
-  color: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 70%, var(--faint));
-  letter-spacing: 0.1em;
 }
 
 h3 {
