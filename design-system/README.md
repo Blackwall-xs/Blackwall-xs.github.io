@@ -1,13 +1,65 @@
-> Source of truth for Blackwall project branding. Imported 2026-12-05.
-> Assets live in `assets/`; the Tailwind token sample is `tailwind.config.sample.js`.
+> Canonical BLACKWALL design system package, version 1.3.0. Single source of
+> truth for the tokens, Tailwind preset and brand assets of every Blackwall
+> project (site, core docs, launcher, tooling), not only the website.
 
 # BLACKWALL Design System & Style Guide
-**Version:** 1.2.0
+**Version:** 1.3.0
 **Aesthetic:** Industrial security interface: aggressive firewall framing, high contrast, controlled signal effects.
 
 > **Direction change (1.2.0):** the interface is no longer an all-square frame.
 > Panels, cards and controls use the rounded corner scale in §4.1. Hard angles
 > remain the rule for brackets, chamfer accents and signal markers.
+>
+> **Brand update (1.3.0):** the new blackwall, BW and iceberg logos and the
+> official vector Blackwall icon (`assets/logos/blackwall-logo.svg`) replace the
+> old placeholder artwork. Launcher, window, taskbar, favicon and app icons use
+> the tiled `assets/icons/blackwall-icon.svg` and its `.ico`/PNG derivatives.
+
+---
+
+## 0. Portable package (use in any Blackwall project)
+
+Everything needed by a project lives in this folder and uses paths relative to
+it; nothing here imports from the website source tree.
+
+```
+design-system/
+  tokens.css                    CSS custom properties (canonical tokens)
+  tailwind.preset.cjs           Tailwind preset mirroring the tokens
+  tailwind.config.sample.js     example consumer config
+  assets/manifest.json          machine-readable list of every asset and rule
+  assets/originals/             source JPEGs: blackwall.jpeg, bw.jpeg, iceberg.jpeg
+  assets/logos/                 logo derivatives + blackwall-logo.svg (vector mark)
+  assets/icons/                 tiled vector icon, blackwall-icon.ico, PNG sizes, favicon
+  assets/social/                og-blackwall-1200x630.jpg
+  tools/build_assets.py         derives logos, social card and ICO from originals
+  tools/render_icons.mjs        rasterizes the vector icon with Playwright
+```
+
+Consume it in any project:
+
+- **Plain CSS:** `@import "./path/to/design-system/tokens.css";` at the top of
+  the project stylesheet. All variables (`--bg`, `--accent`, `--radius`,
+  `--status-*`, fonts) are then available.
+- **Tailwind:** add the preset in the project's `tailwind.config.js`:
+  ```js
+  module.exports = {
+    content: ['./index.html', './src/**/*.{vue,ts,html}'],
+    presets: [require('./path/to/design-system/tailwind.preset.cjs')],
+  }
+  ```
+  The preset is the only place Tailwind's colors, fonts, radii, shadows and
+  animations are defined; projects should not copy-paste token values.
+- **Assets:** reference or copy files from `design-system/assets/` using the
+  rules in §5.1 and the list in `assets/manifest.json`. Keep the folder intact
+  when vendoring (copying) the design system into another repository and note
+  the source commit, so updates stay traceable.
+- The site in this repository is one consumer: `src/styles/base.css` imports
+  `tokens.css`, `tailwind.config.js` loads `tailwind.preset.cjs`, and the header,
+  hero, favicon and social card use the assets here.
+- Regenerate derived assets from a project that has Pillow and Playwright
+  installed: `node design-system/tools/render_icons.mjs` then
+  `python design-system/tools/build_assets.py --public-dir public`.
 
 ---
 
@@ -60,12 +112,12 @@ Status is data, not decoration. Every state gets its own hue and a text label in
 
 Implementation rules:
 
-- Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
+- Tokens live in `tokens.css`; `tailwind.preset.cjs` exposes them as `status.*` and `signal.*`.
 - Components use `var(--status-*)` for state and `var(--signal-*)` for non-semantic accents. Do not hardcode state hex values in components.
 - Non-semantic decoration (feature cards, FAQ rows, footer links) cycles the signal palette; it must not imply a state.
 - Every filled bar or swatch has a legend label. Never rely on colour alone.
-- Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track. `npm run verify` calculates both ratios.
-- Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in `npm run verify`.
+- Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track; the consuming project's verification checks both ratios (the site's `npm run verify`).
+- Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in the consuming project's verify step.
 
 ### 2.2 Surfaces & Outlines
 
@@ -108,7 +160,7 @@ inconsistent. Two tokens now cover every uppercase label:
 | `--fs-label` | `0.7rem` | Eyebrows, metric names, state tags |
 | `--tracking-label` | `0.14em` | Tracking for the label size above |
 
-Body copy is `16px / 1.72` and monospace, with no extra tracking. Numeric
+Body copy is `16px / 1.78` in the system UI sans stack, with no extra tracking; monospace stays for code and technical labels. Numeric
 values (`dd`, `time`, `.mono`) use tabular figures so meters do not shift as a
 value changes. Section titles (`h2`) carry a 3px `--accent` wall edge on the
 left, so every section opens with the same mark.
@@ -148,13 +200,13 @@ Rules:
 
 | Token | Value | Use |
 | :--- | :--- | :--- |
-| `--radius-xs` | `3px` | Gate ids, legend swatches, number badges |
-| `--radius-sm` | `6px` | Buttons, chips of chrome, tabs, gate/track rows, code blocks |
-| `--radius` | `10px` | Cards, panels, terminal frames, tab strip |
-| `--radius-lg` | `14px` | Page-scale panels: status summary, content panel, contribute band |
+| `--radius-xs` | `4px` | Gate ids, legend swatches, number badges |
+| `--radius-sm` | `10px` | Buttons, chips of chrome, tabs, gate/track rows, code blocks |
+| `--radius` | `16px` | Cards, panels, terminal frames, tab strip |
+| `--radius-lg` | `24px` | Page-scale panels: status summary, content panel, contribute band |
 | `--radius-pill` | `999px` | Pills, meta chips, status labels, progress meters, dots |
 
-Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes the same scale as
+Tokens live in `tokens.css`; `tailwind.preset.cjs` exposes the same scale as
 `rounded-xs` / `rounded-sm` / `rounded` / `rounded-md` / `rounded-lg` / `rounded-pill`.
 Prefer the token over a literal in component CSS:
 
@@ -172,9 +224,34 @@ Build with heavy modular layouts using UI scanning crosshairs (`+`), structural 
 
 ## 5. UI Elements & State Behaviors
 
-### 5.1 The "BW" Connected Monogram (Primary Icon)
-*   For small interfaces, task bars, favicons, or app icons, use exclusively the connected **BW** symbol.
-*   The "B" and "W" must share a diagonal intersection. Use ultra-heavy, blocky lettering in bright glowing red.
+### 5.1 Brand assets: logo, official icon and monograms
+
+All assets are square and sit on `#080808`. Use `assets/manifest.json` as the
+authoritative list; the variants are:
+
+| Asset | Files | Use |
+| :--- | :--- | :--- |
+| **Primary logo (blackwall)** | `assets/logos/blackwall-logo-1024.webp`, `blackwall-logo-512.webp`, `blackwall-logo-1024.jpg` | Hero, banners, documentation covers, large cards |
+| **Official vector icon** | `assets/logos/blackwall-logo.svg` (transparent mark, owner-supplied) | Source vector for print, UI and derived icon sets |
+| **Tiled vector icon** | `assets/icons/blackwall-icon.svg`, `assets/icons/favicon.svg` | Launcher icon, Blackwall window icon, taskbar, favicon, app tiles |
+| **Windows/launcher icon set** | `assets/icons/blackwall-icon.ico` (16, 24, 32, 48, 64, 128, 256), `icon-16.png` to `icon-512.png`, `apple-touch-icon.png` (180) | Executable resource, launcher icon, window icon (`WM_SETICON`/`.ico`), PWA/app icons |
+| **BW monogram (alternate)** | `assets/logos/bw-logo-512.webp`, `bw-logo-256.webp`, `bw-logo-512.jpg`, `bw-mark-256.webp`, `bw-mark-128.webp` | Alternate monogram for places that already carried the BW mark; not the default project icon |
+| **Iceberg logo (alternate)** | `assets/logos/iceberg-logo-1024.webp`, `iceberg-logo-512.webp`, `iceberg-logo-1024.jpg` | Alternate raster rendering of the iceberg mark for large artwork |
+| **Social card** | `assets/social/og-blackwall-1200x630.jpg` | Open Graph / Twitter preview card |
+
+Rules:
+
+- Use the tiled vector icon (`blackwall-icon.svg` / `blackwall-icon.ico` / PNG
+  set) for every small slot: launcher icon, window icon, taskbar, favicon and
+  app tile. Do not redraw the BW letters as text for these slots.
+- Use the primary logo for hero/large slots; use the iceberg raster only when
+  the alternate mark is wanted. Never stretch, recolour or crop the outer frame.
+- Keep at least 8% clear space around the mark. On a light surface, place the
+  mark inside a `#080808` rounded tile first.
+- Icons contain no text elements or font references; the SVG favicon embeds the
+  tiled vector icon so every viewer renders the same mark.
+- Sources are in `assets/originals/`; derivatives are regenerated with
+  `tools/render_icons.mjs` and `tools/build_assets.py`, not hand-edited.
 
 ### 5.2 Buttons & Navigation LinkStates:
 *   **Idle:** Solid `#121212` with a sharp red border (`#E50914`), the `--radius-sm` corner token and all-caps Monospace text.

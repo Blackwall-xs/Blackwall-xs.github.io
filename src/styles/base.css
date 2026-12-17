@@ -1,69 +1,8 @@
+@import '../../design-system/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --bg: #080808;
-  --bg-soft: #0b0b0b;
-  --panel: #121212;
-  --panel-2: #171717;
-  /* Card surfaces sit one step above the panel so a frame reads as an object
-     instead of blending into the page. The step is deliberately small: the HUD
-     stays a dark room, not a stack of light boxes. */
-  --panel-card: #161618;
-  --panel-card-2: #121213;
-  --border: #1e1e1e;
-  /* Two outline weights: --border for hairlines inside a surface and the grid
-     overlay, --panel-border for the frame of a panel or card. The old single
-     value was too close to the panel fill to show where a card ends. */
-  --panel-border: #2b2b2f;
-  --border-strong: #47474d;
-  --track: #26262a;
-  --inset-highlight: rgba(255, 255, 255, 0.05);
-  --text: #f2f2f7;
-  --muted: #c3c3c9;
-  --faint: #8e8e93;
-  --accent: #e50914;
-  --accent-dim: rgba(229, 9, 20, 0.12);
-  --warm: #ff1f29;
-  --signal-cyan: #22d3ee;
-  --signal-amber: #fbbf24;
-  --signal-magenta: #e879f9;
-  --signal-violet: #8b5cf6;
-  --signal-green: #4ade80;
-  --signal-red: #f87171;
-  --ok: var(--signal-green);
-  --warn: var(--signal-amber);
-  --danger: var(--signal-red);
-  --status-done: var(--signal-cyan);
-  --status-active: var(--signal-amber);
-  --status-blocked: var(--signal-magenta);
-  --status-queued: #a1a1aa;
-  --status-pass: var(--signal-green);
-  --status-fail: var(--signal-red);
-  /* Corner treatment. The site moved off the all-square frame: panels, cards and
-     buttons now carry a controlled radius scale. Values stay small on purpose so
-     containment still reads as machined HUD hardware rather than soft app chrome. */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
-  --maxw: 1140px;
-  /* One label size for every uppercase micro-label (eyebrows, metric names,
-     state tags). Previously each component picked its own 0.62-0.68rem value,
-     which is what made the small type look inconsistent and hard to read. */
-  --fs-label: 0.7rem;
-  --tracking-label: 0.14em;
-  --section-space: 4rem;
-  /* No webfont is loaded: every family below is either shipped with the OS or a
-     generic fallback. Naming an unloaded webfont here would make the brand look
-     depend on whether that font happens to be installed. */
-  --sans: "Cascadia Mono", Consolas, "Courier New", monospace;
-  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
-  --display: "Arial Black", "Arial Bold", Impact, Haettenschweiler, "Franklin Gothic Heavy", sans-serif;
-  color-scheme: dark;
-}
 
 *,
 *::before,
@@ -83,14 +22,14 @@ body {
   /* Two signal tints (brand red and cyan) over the void black; the extra
      amber and violet washes were pure colour noise behind the content. */
   background-image:
-    radial-gradient(900px 460px at 78% -10%, rgba(229, 9, 20, 0.13), transparent 70%),
-    radial-gradient(760px 440px at 96% 12%, rgba(34, 211, 238, 0.08), transparent 70%),
-    linear-gradient(180deg, #080808 0%, #0a0a0a 48%, #080808 100%);
+    radial-gradient(1100px 560px at 78% -12%, rgba(229, 9, 20, 0.16), transparent 72%),
+    radial-gradient(800px 460px at 8% 8%, rgba(34, 211, 238, 0.045), transparent 70%),
+    linear-gradient(180deg, #080808 0%, #0a0a0a 52%, #080808 100%);
   background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.72;
+  line-height: 1.78;
   /* Monospace body copy never needs tracking; the extra 0.01em only made the
      narrow glyphs look loose compared with the display headings. */
   letter-spacing: 0;
@@ -105,25 +44,11 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(142, 142, 147, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 142, 147, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(80% 60% at 50% 0%, #000 25%, transparent 100%);
-  -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000 25%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Scanline overlay: the barrier reads as a live signal, not a flat page. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0) 0 2px,
-    rgba(229, 9, 20, 0.035) 2px 3px
-  );
+    linear-gradient(to right, rgba(142, 142, 147, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 142, 147, 0.024) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(70% 50% at 50% 0%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 50% at 50% 0%, #000 20%, transparent 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -139,15 +64,15 @@ h3,
 h4 {
   font-family: var(--display);
   text-transform: uppercase;
-  line-height: 1.15;
-  letter-spacing: 0.05em;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
   margin: 0;
   font-weight: 800;
   text-wrap: balance;
 }
 
 h1 {
-  letter-spacing: 0.015em;
+  letter-spacing: -0.01em;
 }
 
 h3,
@@ -159,8 +84,8 @@ h4 {
    interface instead of six separately titled blocks. The rule is thick enough
    to read as a marker, and spans the title's full height when it wraps. */
 h2 {
-  border-left: 3px solid var(--accent);
-  padding-left: 0.7rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
 }
 
 p {
@@ -227,7 +152,7 @@ kbd {
   width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
 
 .eyebrow {
@@ -245,30 +170,11 @@ kbd {
   position: relative;
 }
 
+/* Decorative corner brackets are tuned down on the public site: the clean
+   surface and whitespace carry the HUD feel without extra line noise. */
 .hud::before,
 .hud::after {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.hud::before {
-  top: 6px;
-  left: 6px;
-  border-top: 1px solid var(--signal-cyan);
-  border-left: 1px solid var(--signal-cyan);
-  border-top-left-radius: var(--radius-sm);
-}
-
-.hud::after {
-  bottom: 6px;
-  right: 6px;
-  border-bottom: 1px solid var(--signal-magenta);
-  border-right: 1px solid var(--signal-magenta);
-  border-bottom-right-radius: var(--radius-sm);
+  display: none;
 }
 
 .skip-link {
@@ -301,12 +207,12 @@ kbd {
 
 @media (max-width: 640px) {
   .wrap {
-    padding: 0 1.1rem;
+    padding: 0 1.25rem;
   }
 }
 
 @media (max-width: 620px) {
   :root {
-    --section-space: 2.9rem;
+    --section-space: 3.6rem;
   }
 }

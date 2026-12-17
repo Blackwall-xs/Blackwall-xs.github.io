@@ -343,8 +343,8 @@ const titleStages = computed(() =>
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
 }
 
 .head-copy {
@@ -352,15 +352,15 @@ const titleStages = computed(() =>
 }
 
 .head-title {
-  margin-top: 0.6rem;
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  margin-top: 0.75rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
 }
 
 .intro {
-  margin-top: 0.7rem;
+  margin-top: 0.9rem;
   color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 /* The snapshot date is provenance, not a metric: a quiet stamp that still
@@ -418,7 +418,7 @@ const titleStages = computed(() =>
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 1.2rem 1.4rem;
+  padding: 1.6rem 1.8rem;
 }
 
 .score-value {
@@ -452,7 +452,7 @@ const titleStages = computed(() =>
   flex-direction: column;
   justify-content: center;
   gap: 0.7rem;
-  padding: 1.2rem 1.4rem;
+  padding: 1.6rem 1.8rem;
   min-width: 0;
 }
 
@@ -542,7 +542,7 @@ const titleStages = computed(() =>
   flex-direction: column;
   justify-content: center;
   gap: 0.35rem;
-  padding: 1.2rem 1.4rem;
+  padding: 1.6rem 1.8rem;
 }
 
 .ci-value {

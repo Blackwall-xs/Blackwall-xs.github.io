@@ -72,7 +72,7 @@ const year = new Date().getFullYear()
 <style scoped>
 .site-footer {
   position: relative;
-  padding: 3.4rem 0 2.6rem;
+  padding: 4.5rem 0 3.4rem;
   background: linear-gradient(180deg, transparent, rgba(18, 18, 18, 0.8));
 }
 
@@ -86,8 +86,8 @@ const year = new Date().getFullYear()
 }
 
 .brand-block {
-  max-width: 62ch;
-  padding-bottom: 2rem;
+  max-width: 64ch;
+  padding-bottom: 2.4rem;
   border-bottom: 1px solid var(--border);
 }
 

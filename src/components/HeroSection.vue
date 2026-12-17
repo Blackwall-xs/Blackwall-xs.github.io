@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { StatusData, UiStrings } from '../content/types'
-import banner from '../assets/blackwall-banner.webp'
+import logo from '../../design-system/assets/logos/blackwall-logo-1024.webp'
 
 const props = defineProps<{
   ui: UiStrings
@@ -67,7 +67,7 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
 
       <aside class="side">
         <figure class="cover slide-up">
-          <img :src="banner" alt="" width="1100" height="825" fetchpriority="high" decoding="async" />
+          <img :src="logo" alt="" width="1024" height="1024" fetchpriority="high" decoding="async" />
         </figure>
 
         <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
@@ -120,7 +120,7 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
 <style scoped>
 .hero {
   position: relative;
-  padding: 3rem 0 0;
+  padding: 5.5rem 0 0;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
@@ -140,9 +140,9 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: 3rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 4.5rem;
+  align-items: center;
 }
 
 .live {
@@ -161,40 +161,38 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
 }
 
 h1 {
-  font-size: clamp(2.05rem, 4.4vw, 3.4rem);
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
   line-height: 1.04;
   max-width: 22ch;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.7rem;
   font-weight: 900;
 }
 
 .accent {
   display: block;
   color: var(--warm);
-  text-shadow:
-    2px 0 rgba(229, 9, 20, 0.45),
-    -2px 0 rgba(142, 142, 147, 0.22),
-    0 0 26px rgba(255, 31, 41, 0.35);
+  text-shadow: 0 0 30px rgba(255, 31, 41, 0.28);
 }
 
 .lead {
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.75;
-  max-width: 58ch;
-  margin-bottom: 1.6rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 56ch;
+  margin-bottom: 2rem;
 }
 
 .privacy {
   max-width: 58ch;
-  margin: -0.2rem 0 0;
-  padding: 0.7rem 0.85rem;
-  border-left: 2px solid var(--accent);
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--accent);
   border-radius: var(--radius-sm);
-  background: rgba(229, 9, 20, 0.055);
+  background: rgba(22, 22, 24, 0.72);
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.65;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
 .privacy-label {
@@ -214,22 +212,22 @@ h1 {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.5rem;
+  gap: 0.55rem 0.6rem;
   list-style: none;
   padding: 0;
-  margin: 1.6rem 0 0;
+  margin: 1.9rem 0 0;
 }
 
 .chip {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.68rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.42rem 0.85rem;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-pill);
-  background: rgba(22, 22, 24, 0.85);
+  background: rgba(255, 255, 255, 0.035);
   color: var(--muted);
 }
 
@@ -242,16 +240,16 @@ h1 {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.8rem;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
 }
 
 .no-build {
-  margin-top: 0.9rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin-top: 1.2rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  color: var(--faint);
 }
 
 .no-build::before {
@@ -262,20 +260,22 @@ h1 {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 0.72rem 1.1rem;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 0.85rem 1.55rem;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--panel);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
   color: var(--text);
   transition:
-    background-color 0.05s steps(1),
-    color 0.05s steps(1),
-    border-color 0.05s steps(1);
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .btn svg {
@@ -286,7 +286,8 @@ h1 {
 .btn:hover {
   text-decoration: none;
   border-color: var(--warm);
-  color: var(--warm);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .btn:active {
@@ -294,72 +295,48 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--warm);
-  border-color: var(--warm);
-  color: #080808;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: color-mix(in srgb, var(--warm) 82%, #ffffff);
-  border-color: color-mix(in srgb, var(--warm) 82%, #ffffff);
+  background: #ffffff;
+  border-color: #ffffff;
   color: #080808;
 }
 
 .side {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.4rem;
 }
 
 .cover {
   position: relative;
   margin: 0;
-  padding: 6px;
+  padding: 10px;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: #0b0b0b;
-}
-
-.cover::before,
-.cover::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  pointer-events: none;
-}
-
-.cover::before {
-  top: 7px;
-  left: 7px;
-  border-top: 2px solid var(--signal-cyan);
-  border-left: 2px solid var(--signal-cyan);
-  border-top-left-radius: var(--radius-sm);
-}
-
-.cover::after {
-  bottom: 7px;
-  right: 7px;
-  border-bottom: 2px solid var(--signal-magenta);
-  border-right: 2px solid var(--signal-magenta);
-  border-bottom-right-radius: var(--radius-sm);
+  box-shadow: 0 30px 70px -42px rgba(0, 0, 0, 0.95);
 }
 
 .cover img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  filter: contrast(1.04) saturate(1.05);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #000;
 }
 
 .panel {
   position: relative;
-  padding: 1.05rem 1.15rem 1.15rem;
+  padding: 1.5rem 1.6rem;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
   box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
@@ -447,20 +424,20 @@ h1 {
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(0, 1.3fr);
-  gap: 1px;
-  margin: 2.6rem 0 0;
+  gap: 1rem;
+  margin: 3.4rem 0 0;
   padding: 0;
-  border: 1px solid var(--panel-border);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
-  overflow: hidden;
-  background: var(--border);
+  border: 0;
+  background: transparent;
 }
 
 .stat {
   margin: 0;
-  padding: 1rem 1.3rem 1.1rem;
-  background: var(--panel);
+  padding: 1.35rem 1.5rem 1.45rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
 
 .stat dt {
@@ -471,10 +448,10 @@ h1 {
 }
 
 .stat dd {
-  margin: 0.35rem 0 0;
+  margin: 0.45rem 0 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: 1.9rem;
   letter-spacing: 0.02em;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -503,7 +480,7 @@ h1 {
 
 .stat dd.stack {
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -511,10 +488,10 @@ h1 {
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2.75rem;
   }
   .hero {
-    padding: 2.6rem 0 0;
+    padding: 3.4rem 0 0;
   }
   h1 {
     max-width: 26ch;
@@ -526,13 +503,13 @@ h1 {
     grid-column: 1 / -1;
   }
   .cover {
-    max-width: 30rem;
+    max-width: 22rem;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: 2.2rem 0 0;
+    padding: 2.8rem 0 0;
   }
   h1 {
     margin-bottom: 0.9rem;

@@ -634,8 +634,8 @@ try {
     'hero image is the size it claims and loads with priority',
     !!heroImage &&
       heroImage.fetchpriority === 'high' &&
-      heroImage.width === '1100' &&
-      heroImage.height === '825' &&
+      heroImage.width === '1024' &&
+      heroImage.height === '1024' &&
       /webp$/.test(heroImage.src) &&
       heroImage.loaded,
     JSON.stringify(heroImage),
