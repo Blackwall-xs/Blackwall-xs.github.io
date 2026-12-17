@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates src/content/status.json from the blackwall-core task board and CI
+// Regenerates src/content/status.json from the blackwall-core task issues and CI
 // runs.
 //
 // Usage:
@@ -31,7 +31,7 @@ const TRACK_SOURCE = {
   repo: CORE_REPO,
   label: 'core',
   track: (title, labels) => {
-    // Board hygiene issues carry the label but no task id; they are not tasks.
+    // Hygiene issues carry the label but no task id; they are not tasks.
     if (!labels.includes('task')) return null
     const match = /^\[?([EVNM])\d+\b/.exec(title)
     return match ? TRACK_BY_PREFIX[match[1]] : 'core'
@@ -132,7 +132,7 @@ let tasks = []
 try {
   tasks = loadTasks(TRACK_SOURCE)
   const open = tasks.filter((task) => task.state !== 'closed').length
-  console.log(`status: ${TRACK_SOURCE.label} board ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
+  console.log(`status: ${TRACK_SOURCE.label} task issues in ${TRACK_SOURCE.repo}: ${tasks.length} tasks, ${open} open`)
   // Gates follow the runner core's CI workflow on main: it is the workflow
   // that builds and tests the runner itself. One page only: --paginate with
   // per_page=1 walks every CI run page (hundreds of requests, minutes per
@@ -186,7 +186,8 @@ const conclusion = !latest
       ? 'success'
       : 'failure'
 
-const gates = ['G1', 'G2', 'G3'].map((id) => ({
+// G1 to G4 are the gates tools/check_gates.py runs in the runner repository.
+const gates = ['G1', 'G2', 'G3', 'G4'].map((id) => ({
   id,
   state: conclusion === 'success' ? 'pass' : conclusion === 'failure' ? 'fail' : 'unknown',
 }))

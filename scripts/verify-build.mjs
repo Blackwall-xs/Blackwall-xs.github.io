@@ -97,11 +97,40 @@ check('dist/index.html exists', indexHtml.length > 0)
 check('dist assets are served from /assets/', indexHtml.includes(`${BASE}assets/`))
 check('dist html carries no /blackwall-site/ path', !indexHtml.includes('/blackwall-site/'))
 check('dist html declares English', /<html lang="en"/.test(indexHtml))
+const statusSource = readFileSync(join(ROOT, 'src', 'components', 'StatusSection.vue'), 'utf8')
+check(
+  'source carries no internal working note',
+  !/verbatim instruction|Importer\/caller/i.test(statusSource),
+  'StatusSection.vue carries an agent note',
+)
 
 // Metadata: a 1200x630 unfurl card, an explicit canonical URL and a title that
 // says the project is not shipping yet.
 check('title says in development', /<title>[^<]*in development[^<]*<\/title>/.test(indexHtml), indexHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
 check('meta description drops the live claim', !/Live project status/i.test(indexHtml))
+// The organisation task board is private. Search engines and link unfurls read
+// the built head, so the metadata must say the runner core and its task issues
+// are public, never the board, and never link the private board. The stale
+// wording "task board are public" fails here.
+const headMetaTags = indexHtml.match(/<meta\b[^>]*>/gis) ?? []
+const metaContent = (attr, key) => {
+  const tag = headMetaTags.find((candidate) => new RegExp(`${attr}="${key}"`).test(candidate)) ?? ''
+  return tag.match(/content="([^"]*)"/i)?.[1] ?? ''
+}
+const description = metaContent('name', 'description')
+const ogDescription = metaContent('property', 'og:description')
+const staleBoardWording = /task\s+board|orgs\/Blackwall-xs\/projects\/1/i
+check(
+  'built head never claims a public task board',
+  !staleBoardWording.test(indexHtml),
+  indexHtml.match(staleBoardWording)?.[0] ?? '',
+)
+check(
+  'description and og:description say the runner core and its task issues are public',
+  [description, ogDescription].every((text) => /runner core/i.test(text) && /task issues/i.test(text)) &&
+    [description, ogDescription].every((text) => !staleBoardWording.test(text)),
+  `${description} || ${ogDescription}`,
+)
 // Match the canonical link tag itself: og:image and twitter:image also carry
 // the Pages prefix, so a loose substring check would pass on a partial revert.
 check(
@@ -199,9 +228,16 @@ try {
   const activeStages = await page.locator('.stage[data-state="active"]').count()
   check('active stages highlighted', activeStages >= 1, String(activeStages))
   const gateIds = await page.locator('.gate .gate-id').allTextContents()
-  check('gates G1-G3 rendered', ['G1', 'G2', 'G3'].every((id) => gateIds.includes(id)), gateIds.join(','))
+  check('gates G1-G4 rendered', ['G1', 'G2', 'G3', 'G4'].every((id) => gateIds.includes(id)), gateIds.join(','))
   const gateStates = await page.locator('.gate[data-state="pass"]').count()
-  check('gate states shown', gateStates === 3, String(gateStates))
+  check('gate states shown', gateStates === 4, String(gateStates))
+  const gatesText = (await page.locator('.gates').innerText()) ?? ''
+  check(
+    'G2 describes the public link check, not removed task front matter',
+    /relative markdown link resolves/i.test(gatesText) && !/front matter/i.test(gatesText),
+    gatesText.replace(/\s+/g, ' ').slice(0, 220),
+  )
+  check('G4 status gate is described', /Status artifacts/i.test(gatesText) && /status artifacts are fresh/i.test(gatesText))
   const trackRows = await page.locator('.track').count()
   check('four task tracks rendered', trackRows === 4, String(trackRows))
   const overall = (await page.textContent('.score-value'))?.replace(/\s+/g, '') ?? ''
@@ -212,7 +248,7 @@ try {
   check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
   // The queued segment has to match the snapshot it is drawn from: a visible
   // bar while tasks are waiting, a collapsed one once nothing is queued. A
-  // fixed "width > 0" assumption goes stale the moment the board reaches 0.
+  // fixed "width > 0" assumption goes stale the moment the queued count hits 0.
   const queuedTotal = JSON.parse(readFileSync(STATUS, 'utf8')).totals.queued
   const queuedBar = await page.evaluate(() => {
     const queued = document.querySelector('.score-bars .bar .fill.queued')
@@ -234,9 +270,14 @@ try {
     stageStates[2]?.state === 'done' && stageStates[2]?.percent === '100%',
     JSON.stringify(stageStates[2]),
   )
+  const stageNums = (await page.locator('.stage .stage-num').allTextContents()).map((text) => text.trim())
+  check('stage cards carry the plan stage ids 00 to 04', stageNums.join(',') === '00,01,02,03,04', stageNums.join(','))
+  const activeStageNum = (await page.locator('.stage[data-state="active"] .stage-num').innerText()).trim()
+  const stageSnapshot = JSON.parse(readFileSync(STATUS, 'utf8')).stage
   check(
-    'stage cards are numbered from 01',
-    (await page.locator('.stage .stage-num').first().innerText()).trim() === '01',
+    'active stage card number matches the stage in the hero',
+    activeStageNum === String(stageSnapshot.current).padStart(2, '0'),
+    `${activeStageNum} vs ${stageSnapshot.current}`,
   )
   check(
     'status copy names the source repository',
@@ -355,6 +396,28 @@ try {
     'coverage lists the subsystems the snapshot carries',
     subsystemRows === coreInfo.subsystems.length && subsystemRows > 0,
     `${subsystemRows} rendered, ${coreInfo.subsystems.length} in the snapshot`,
+  )
+  const subsystemHead = ((await page.locator('.subsystems-head').innerText()) ?? '').replace(/\s+/g, ' ').trim()
+  const expectsBelow = coreInfo.subsystems.some((row) => row.percent < 100)
+  check(
+    'subsystem list states its scope and count',
+    subsystemHead.includes(`${coreInfo.subsystems.length} / ${coreInfo.subsystemCount}`) &&
+      (expectsBelow ? /below full coverage/i.test(subsystemHead) : /subsystems/i.test(subsystemHead)),
+    subsystemHead,
+  )
+  const coverageStamp = await page.getAttribute('.coverage-count', 'data-updated')
+  check('coverage block carries the coverage snapshot date', coverageStamp === coreInfo.updated, `${coverageStamp} vs ${coreInfo.updated}`)
+  const testsFigure = ((await page.locator('.coverage-figures .figure').nth(1).innerText()) ?? '').replace(/\s+/g, ' ')
+  check(
+    'tests figure matches the runner snapshot',
+    testsFigure.includes(`${coreInfo.tests.passed}/${coreInfo.tests.total}`),
+    `${testsFigure} vs ${coreInfo.tests.passed}/${coreInfo.tests.total}`,
+  )
+  const coverageCountText = ((await page.locator('.coverage-count').innerText()) ?? '').replace(/\s+/g, ' ')
+  check(
+    'coverage block prints the coverage snapshot date',
+    /snapshot updated/i.test(coverageCountText),
+    coverageCountText,
   )
 
   const footerIconLinks = await page.evaluate(() =>
@@ -545,6 +608,111 @@ try {
     'public development is explicit',
     ((await contribute.innerText()) ?? '').toLowerCase().includes('public repositories'),
   )
+  const pageBody = (await page.textContent('body')) ?? ''
+  const pageHead = await page.evaluate(() =>
+    [
+      document.title,
+      ...[...document.querySelectorAll('meta[name], meta[property]')].map(
+        (meta) => `${meta.getAttribute('name') ?? meta.getAttribute('property')}: ${meta.getAttribute('content') ?? ''}`,
+      ),
+    ].join('\n'),
+  )
+  check(
+    'page never points at the private organisation board',
+    !/orgs\/Blackwall-xs\/projects\/1/.test(pageBody) &&
+      !/organisation board/i.test(pageBody) &&
+      !/task\s+board/i.test(pageBody) &&
+      !/orgs\/Blackwall-xs\/projects\/1/.test(pageHead) &&
+      !/task\s+board/i.test(pageHead),
+    'private board, organisation board or task board mention found in the body or head',
+  )
+  check(
+    'rendered head metadata says the runner core and its task issues are public',
+    /runner core/i.test(pageHead) && /task issues/i.test(pageHead) && !/task\s+board/i.test(pageHead),
+    pageHead.replace(/\s+/g, ' ').slice(0, 260),
+  )
+  const boardLinks = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-link')].map((link) => ({
+      href: link.getAttribute('href'),
+      target: link.getAttribute('target'),
+      rel: link.getAttribute('rel') ?? '',
+    })),
+  )
+  check(
+    'task queue links to the public issues and the plan',
+    boardLinks.some((link) => link.href === 'https://github.com/Blackwall-xs/blackwall-core/issues') &&
+      boardLinks.some((link) => link.href === 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md') &&
+      boardLinks.every((link) => link.target === '_blank' && link.rel.includes('noreferrer') && link.rel.includes('noopener')),
+    JSON.stringify(boardLinks),
+  )
+  const boardLinkHeights = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-link')].map((link) => Math.round(link.getBoundingClientRect().height)),
+  )
+  check(
+    'task queue links are at least 44px tall',
+    boardLinkHeights.length === boardLinks.length && boardLinkHeights.every((height) => height >= 44),
+    boardLinkHeights.join(', '),
+  )
+  const queueRows = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-row')].map((row) => (row.textContent ?? '').replace(/\s+/g, ' ').trim()),
+  )
+  check(
+    'task queue does not label a row as board access',
+    queueRows.every((row) => !/^(access|acesso)\b/i.test(row)),
+    queueRows.join(' | '),
+  )
+  const filledControls = await page.evaluate(() => {
+    const parse = (value) => {
+      const match = value.match(/rgba?\(([^)]+)\)/)
+      if (!match) return null
+      const parts = match[1].split(',').map(Number)
+      if (parts.length > 3 && parts[3] === 0) return null
+      return parts.slice(0, 3)
+    }
+    const lum = ([r, g, b]) => {
+      const channel = (v) => {
+        const c = v / 255
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+      }
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+    }
+    const ratio = (fg, bg) => {
+      const a = lum(fg)
+      const b = lum(bg)
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    }
+    const bodyBg = parse(getComputedStyle(document.body).backgroundColor)
+    return ['.lang-btn.on', '.hero .btn-primary', '#contribute .btn.solid', '#contribute .num'].map((selector) => {
+      const el = document.querySelector(selector)
+      if (!el) return [selector, Number.NaN]
+      const style = getComputedStyle(el)
+      const bg = parse(style.backgroundColor)
+      const background = bg && bg.every(Number.isFinite) ? bg : bodyBg
+      const fg = parse(style.color)
+      return [selector, fg && background ? ratio(fg, background) : Number.NaN]
+    })
+  })
+  check(
+    'filled controls meet 4.5:1 text contrast',
+    filledControls.every(([, ratio]) => ratio >= 4.5),
+    filledControls.map(([name, ratio]) => `${name} ${Number.isFinite(ratio) ? ratio.toFixed(2) : 'n/a'}`).join(', '),
+  )
+  const tinyLabels = await page.evaluate(() => {
+    const small = []
+    for (const el of document.querySelectorAll('p, span, li, a, dt, dd, summary, button, h1, h2, h3, time')) {
+      const hasText = [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())
+      if (!hasText) continue
+      const box = el.getBoundingClientRect()
+      if (!box.width || !box.height) continue
+      const style = getComputedStyle(el)
+      if (style.visibility === 'hidden' || style.display === 'none') continue
+      if (parseFloat(style.fontSize) < 11) {
+        small.push(`${el.tagName}.${el.className} ${style.fontSize} ${el.textContent.trim().slice(0, 30)}`)
+      }
+    }
+    return small
+  })
+  check('visible text is at least 11px', tinyLabels.length === 0, tinyLabels.slice(0, 5).join(' | '))
   check(
     'hero states the public repositories',
     ((await page.textContent('.hero .privacy')) ?? '').includes('GitHub'),
@@ -650,6 +818,18 @@ try {
   const ptHeadline = (await page.textContent('h1'))?.trim() ?? ''
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
+  check('document title follows the toggle', (await page.title()).includes('runner de títulos'), await page.title())
+  const ptBody = (await page.textContent('body')) ?? ''
+  const ptQueueRows = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-row')].map((row) => (row.textContent ?? '').replace(/\s+/g, ' ').trim()),
+  )
+  check(
+    'private board is not mentioned in Portuguese either',
+    !/projects\/1/.test(ptBody) &&
+      !/quadro da organização/i.test(ptBody) &&
+      !/task\s+board/i.test(ptBody) &&
+      ptQueueRows.every((row) => !/^(access|acesso)\b/i.test(row)),
+  )
   const tabLabelsPt = (await page.locator('.tablist .tab').allTextContents()).map((text) => text.trim())
   check('tab labels follow the language change', tabLabelsPt.join('|') === 'Simples|Avançado', tabLabelsPt.join(' | '))
   const pressedStates = await page.evaluate(() =>
@@ -691,6 +871,7 @@ try {
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
   check('toggle returns to English', ((await page.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
+  check('document title returns to English', (await page.title()).includes('Xbox Series X|S title runner'), await page.title())
 
   // One current marker in the navigation, not one per mechanism.
   const currentMarkers = await page.evaluate(() => {
@@ -760,7 +941,64 @@ try {
   )
   check('hero chips keep a row gap when they wrap', chipLayout.rowGap > 0, `${chipLayout.rowGap}px`)
 
-  // The compact header must keep Status and FAQ reachable on phones.
+  // The compact header must keep Status and FAQ reachable on phones. Every
+  // matching control is measured, not only the first one, and the same check
+  // runs again in Portuguese.
+  const CONTROL_SELECTORS = [
+    '.header-github',
+    '.header-discord',
+    '.menu-toggle',
+    '.top-link',
+    '.icon-link',
+    '#contribute .btn',
+    '#contribute .board-link',
+  ]
+  const measureMobileControls = (target) =>
+    target.evaluate(
+      (selectors) =>
+        selectors.flatMap((selector) =>
+          [...document.querySelectorAll(selector)].map((el, index) => {
+            const box = el.getBoundingClientRect()
+            return {
+              selector,
+              index,
+              width: Math.round(box.width),
+              height: Math.round(box.height),
+              label: (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 24),
+            }
+          }),
+        ),
+      CONTROL_SELECTORS,
+    )
+  const formatControls = (controls) =>
+    controls.map(({ selector, index, width, height }) => `${selector}[${index}] ${width}x${height}`).join(', ')
+  const missingControlGroups = (controls) =>
+    CONTROL_SELECTORS.filter((selector) => !controls.some((control) => control.selector === selector))
+  const mobileChrome = await measureMobileControls(mobile)
+  check(
+    'header, footer, task queue and call-to-action controls are at least 44px tall on mobile',
+    missingControlGroups(mobileChrome).length === 0 && mobileChrome.every(({ height }) => height >= 44),
+    missingControlGroups(mobileChrome).length
+      ? `missing: ${missingControlGroups(mobileChrome).join(', ')}`
+      : formatControls(mobileChrome),
+  )
+  await mobile.getByRole('button', { name: 'Português' }).click()
+  check('mobile page switches to Portuguese', ((await mobile.textContent('h1')) ?? '').includes('Títulos do Xbox Series X|S'))
+  const mobileChromePt = await measureMobileControls(mobile)
+  const mobileChromePtComplete =
+    missingControlGroups(mobileChromePt).length === 0 &&
+    CONTROL_SELECTORS.every(
+      (selector) =>
+        mobileChromePt.filter((control) => control.selector === selector).length ===
+        mobileChrome.filter((control) => control.selector === selector).length,
+    )
+  check(
+    'every control is at least 44px tall on mobile in Portuguese too',
+    mobileChromePtComplete && mobileChromePt.every(({ height }) => height >= 44),
+    formatControls(mobileChromePt),
+  )
+  await mobile.getByRole('button', { name: 'English' }).click()
+  check('mobile page returns to English', ((await mobile.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
   const menuButton = mobile.getByRole('button', { name: 'Menu' })
   check('mobile menu button is visible', await menuButton.isVisible())
   await menuButton.click()

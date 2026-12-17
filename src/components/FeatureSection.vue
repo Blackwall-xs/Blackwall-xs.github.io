@@ -106,7 +106,7 @@ h2 {
 
 .meta {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--card-accent, var(--signal-cyan));
@@ -117,7 +117,7 @@ h2 {
 }
 
 .index {
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   color: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 70%, var(--faint));
   letter-spacing: 0.1em;
 }
@@ -140,7 +140,7 @@ h3 {
   align-items: center;
   gap: 0.4rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.05em;
   color: var(--faint);
   padding-top: 0.7rem;

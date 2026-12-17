@@ -59,7 +59,12 @@ const GITHUB_REPO = 'https://github.com/Blackwall-xs/blackwall-core'
             <dl class="board">
               <div v-for="row in ui.contribute.boardRows" :key="row.label" class="board-row">
                 <dt class="board-label mono">{{ row.label }}</dt>
-                <dd class="board-value">{{ row.value }}</dd>
+                <dd class="board-value">
+                  <a v-if="row.href" class="board-link" :href="row.href" target="_blank" rel="noreferrer noopener">
+                    {{ row.value }}
+                  </a>
+                  <template v-else>{{ row.value }}</template>
+                </dd>
               </div>
             </dl>
             <p class="note">{{ ui.contribute.boardNote }}</p>
@@ -121,6 +126,9 @@ h2 {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   padding: 0.65rem 1.05rem;
@@ -144,13 +152,14 @@ h2 {
 }
 
 .btn.solid {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--warm);
+  border-color: var(--warm);
   color: #080808;
 }
 
 .btn.solid:hover {
-  background: var(--warm);
+  background: color-mix(in srgb, var(--warm) 82%, #ffffff);
+  border-color: color-mix(in srgb, var(--warm) 82%, #ffffff);
   color: #080808;
 }
 
@@ -205,9 +214,9 @@ h2 {
 }
 
 .num {
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--warm);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
   height: 1.55rem;
@@ -275,7 +284,7 @@ h2 {
 }
 
 .terminal-title {
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
@@ -306,7 +315,7 @@ h2 {
 
 .board-label {
   color: var(--faint);
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -316,6 +325,22 @@ h2 {
   color: var(--text);
   font-size: 0.84rem;
   text-align: right;
+  min-width: 0;
+}
+
+.board-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--signal-cyan);
+  border-bottom: 1px solid color-mix(in srgb, var(--signal-cyan) 45%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.board-link:hover {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom-color: var(--signal-cyan);
 }
 
 .note {

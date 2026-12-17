@@ -39,6 +39,7 @@ watch(
   lang,
   (value) => {
     document.documentElement.lang = value === 'pt' ? 'pt-PT' : 'en'
+    document.title = data.value.documentTitle
     try {
       localStorage.setItem(STORAGE_KEY, value)
     } catch {
