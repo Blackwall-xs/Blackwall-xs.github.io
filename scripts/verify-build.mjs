@@ -108,6 +108,29 @@ check(
 // says the project is not shipping yet.
 check('title says in development', /<title>[^<]*in development[^<]*<\/title>/.test(indexHtml), indexHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
 check('meta description drops the live claim', !/Live project status/i.test(indexHtml))
+// The organisation task board is private. Search engines and link unfurls read
+// the built head, so the metadata must say the runner core and its task issues
+// are public, never the board, and never link the private board. The stale
+// wording "task board are public" fails here.
+const headMetaTags = indexHtml.match(/<meta\b[^>]*>/gis) ?? []
+const metaContent = (attr, key) => {
+  const tag = headMetaTags.find((candidate) => new RegExp(`${attr}="${key}"`).test(candidate)) ?? ''
+  return tag.match(/content="([^"]*)"/i)?.[1] ?? ''
+}
+const description = metaContent('name', 'description')
+const ogDescription = metaContent('property', 'og:description')
+const staleBoardWording = /task\s+board|orgs\/Blackwall-xs\/projects\/1/i
+check(
+  'built head never claims a public task board',
+  !staleBoardWording.test(indexHtml),
+  indexHtml.match(staleBoardWording)?.[0] ?? '',
+)
+check(
+  'description and og:description say the runner core and its task issues are public',
+  [description, ogDescription].every((text) => /runner core/i.test(text) && /task issues/i.test(text)) &&
+    [description, ogDescription].every((text) => !staleBoardWording.test(text)),
+  `${description} || ${ogDescription}`,
+)
 // Match the canonical link tag itself: og:image and twitter:image also carry
 // the Pages prefix, so a loose substring check would pass on a partial revert.
 check(
@@ -225,7 +248,7 @@ try {
   check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
   // The queued segment has to match the snapshot it is drawn from: a visible
   // bar while tasks are waiting, a collapsed one once nothing is queued. A
-  // fixed "width > 0" assumption goes stale the moment the board reaches 0.
+  // fixed "width > 0" assumption goes stale the moment the queued count hits 0.
   const queuedTotal = JSON.parse(readFileSync(STATUS, 'utf8')).totals.queued
   const queuedBar = await page.evaluate(() => {
     const queued = document.querySelector('.score-bars .bar .fill.queued')
@@ -586,10 +609,27 @@ try {
     ((await contribute.innerText()) ?? '').toLowerCase().includes('public repositories'),
   )
   const pageBody = (await page.textContent('body')) ?? ''
+  const pageHead = await page.evaluate(() =>
+    [
+      document.title,
+      ...[...document.querySelectorAll('meta[name], meta[property]')].map(
+        (meta) => `${meta.getAttribute('name') ?? meta.getAttribute('property')}: ${meta.getAttribute('content') ?? ''}`,
+      ),
+    ].join('\n'),
+  )
   check(
     'page never points at the private organisation board',
-    !/orgs\/Blackwall-xs\/projects\/1/.test(pageBody) && !/organisation board/i.test(pageBody),
-    'private board or organisation board mention found',
+    !/orgs\/Blackwall-xs\/projects\/1/.test(pageBody) &&
+      !/organisation board/i.test(pageBody) &&
+      !/task\s+board/i.test(pageBody) &&
+      !/orgs\/Blackwall-xs\/projects\/1/.test(pageHead) &&
+      !/task\s+board/i.test(pageHead),
+    'private board, organisation board or task board mention found in the body or head',
+  )
+  check(
+    'rendered head metadata says the runner core and its task issues are public',
+    /runner core/i.test(pageHead) && /task issues/i.test(pageHead) && !/task\s+board/i.test(pageHead),
+    pageHead.replace(/\s+/g, ' ').slice(0, 260),
   )
   const boardLinks = await page.evaluate(() =>
     [...document.querySelectorAll('#contribute .board-link')].map((link) => ({
@@ -604,6 +644,22 @@ try {
       boardLinks.some((link) => link.href === 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md') &&
       boardLinks.every((link) => link.target === '_blank' && link.rel.includes('noreferrer') && link.rel.includes('noopener')),
     JSON.stringify(boardLinks),
+  )
+  const boardLinkHeights = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-link')].map((link) => Math.round(link.getBoundingClientRect().height)),
+  )
+  check(
+    'task queue links are at least 44px tall',
+    boardLinkHeights.length === boardLinks.length && boardLinkHeights.every((height) => height >= 44),
+    boardLinkHeights.join(', '),
+  )
+  const queueRows = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-row')].map((row) => (row.textContent ?? '').replace(/\s+/g, ' ').trim()),
+  )
+  check(
+    'task queue does not label a row as board access',
+    queueRows.every((row) => !/^(access|acesso)\b/i.test(row)),
+    queueRows.join(' | '),
   )
   const filledControls = await page.evaluate(() => {
     const parse = (value) => {
@@ -763,9 +819,16 @@ try {
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
   check('document title follows the toggle', (await page.title()).includes('runner de títulos'), await page.title())
+  const ptBody = (await page.textContent('body')) ?? ''
+  const ptQueueRows = await page.evaluate(() =>
+    [...document.querySelectorAll('#contribute .board-row')].map((row) => (row.textContent ?? '').replace(/\s+/g, ' ').trim()),
+  )
   check(
     'private board is not mentioned in Portuguese either',
-    !/projects\/1/.test((await page.textContent('body')) ?? '') && !/quadro da organização/i.test((await page.textContent('body')) ?? ''),
+    !/projects\/1/.test(ptBody) &&
+      !/quadro da organização/i.test(ptBody) &&
+      !/task\s+board/i.test(ptBody) &&
+      ptQueueRows.every((row) => !/^(access|acesso)\b/i.test(row)),
   )
   const tabLabelsPt = (await page.locator('.tablist .tab').allTextContents()).map((text) => text.trim())
   check('tab labels follow the language change', tabLabelsPt.join('|') === 'Simples|Avançado', tabLabelsPt.join(' | '))
@@ -878,20 +941,64 @@ try {
   )
   check('hero chips keep a row gap when they wrap', chipLayout.rowGap > 0, `${chipLayout.rowGap}px`)
 
-  // The compact header must keep Status and FAQ reachable on phones.
-  const mobileChrome = await mobile.evaluate(() =>
-    ['.header-github', '.header-discord', '.menu-toggle', '.top-link', '.icon-link', '#contribute .btn'].map((selector) => {
-      const el = document.querySelector(selector)
-      if (!el) return [selector, 0, 0]
-      const box = el.getBoundingClientRect()
-      return [selector, Math.round(box.width), Math.round(box.height)]
-    }),
-  )
+  // The compact header must keep Status and FAQ reachable on phones. Every
+  // matching control is measured, not only the first one, and the same check
+  // runs again in Portuguese.
+  const CONTROL_SELECTORS = [
+    '.header-github',
+    '.header-discord',
+    '.menu-toggle',
+    '.top-link',
+    '.icon-link',
+    '#contribute .btn',
+    '#contribute .board-link',
+  ]
+  const measureMobileControls = (target) =>
+    target.evaluate(
+      (selectors) =>
+        selectors.flatMap((selector) =>
+          [...document.querySelectorAll(selector)].map((el, index) => {
+            const box = el.getBoundingClientRect()
+            return {
+              selector,
+              index,
+              width: Math.round(box.width),
+              height: Math.round(box.height),
+              label: (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 24),
+            }
+          }),
+        ),
+      CONTROL_SELECTORS,
+    )
+  const formatControls = (controls) =>
+    controls.map(({ selector, index, width, height }) => `${selector}[${index}] ${width}x${height}`).join(', ')
+  const missingControlGroups = (controls) =>
+    CONTROL_SELECTORS.filter((selector) => !controls.some((control) => control.selector === selector))
+  const mobileChrome = await measureMobileControls(mobile)
   check(
-    'header, footer and call-to-action controls are at least 44px tall on mobile',
-    mobileChrome.every(([, , height]) => height >= 44),
-    mobileChrome.map(([selector, width, height]) => `${selector} ${width}x${height}`).join(', '),
+    'header, footer, task queue and call-to-action controls are at least 44px tall on mobile',
+    missingControlGroups(mobileChrome).length === 0 && mobileChrome.every(({ height }) => height >= 44),
+    missingControlGroups(mobileChrome).length
+      ? `missing: ${missingControlGroups(mobileChrome).join(', ')}`
+      : formatControls(mobileChrome),
   )
+  await mobile.getByRole('button', { name: 'Português' }).click()
+  check('mobile page switches to Portuguese', ((await mobile.textContent('h1')) ?? '').includes('Títulos do Xbox Series X|S'))
+  const mobileChromePt = await measureMobileControls(mobile)
+  const mobileChromePtComplete =
+    missingControlGroups(mobileChromePt).length === 0 &&
+    CONTROL_SELECTORS.every(
+      (selector) =>
+        mobileChromePt.filter((control) => control.selector === selector).length ===
+        mobileChrome.filter((control) => control.selector === selector).length,
+    )
+  check(
+    'every control is at least 44px tall on mobile in Portuguese too',
+    mobileChromePtComplete && mobileChromePt.every(({ height }) => height >= 44),
+    formatControls(mobileChromePt),
+  )
+  await mobile.getByRole('button', { name: 'English' }).click()
+  check('mobile page returns to English', ((await mobile.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
   const menuButton = mobile.getByRole('button', { name: 'Menu' })
   check('mobile menu button is visible', await menuButton.isVisible())
   await menuButton.click()

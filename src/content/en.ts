@@ -355,7 +355,7 @@ export const en: SiteData = {
         { label: 'Task issues', value: 'blackwall-core/issues', href: 'https://github.com/Blackwall-xs/blackwall-core/issues' },
         { label: 'Plan', value: 'docs/plan/PLAN.md', href: 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md' },
         { label: 'This page', value: 'Snapshot' },
-        { label: 'Access', value: 'Open' },
+        { label: 'Contribution', value: 'Open to everyone' },
       ],
       boardNote:
         'The task issues and the plan are public on GitHub; the status panel above is generated from the same issue snapshot, so the numbers stay aligned.',

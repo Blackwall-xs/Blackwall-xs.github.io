@@ -355,7 +355,7 @@ export const pt: SiteData = {
         { label: 'Issues de tarefas', value: 'blackwall-core/issues', href: 'https://github.com/Blackwall-xs/blackwall-core/issues' },
         { label: 'Plano', value: 'docs/plan/PLAN.md', href: 'https://github.com/Blackwall-xs/blackwall-core/blob/main/docs/plan/PLAN.md' },
         { label: 'Esta página', value: 'Retrato' },
-        { label: 'Acesso', value: 'Aberto' },
+        { label: 'Contribuição', value: 'Aberta a todos' },
       ],
       boardNote:
         'As issues de tarefas e o plano são públicos no GitHub; o painel de estado acima é gerado a partir do mesmo retrato das issues, para os números ficarem alinhados.',

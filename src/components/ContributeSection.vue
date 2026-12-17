@@ -331,7 +331,7 @@ h2 {
 .board-link {
   display: inline-flex;
   align-items: center;
-  min-height: 1.5rem;
+  min-height: 2.75rem;
   color: var(--signal-cyan);
   border-bottom: 1px solid color-mix(in srgb, var(--signal-cyan) 45%, transparent);
   overflow-wrap: anywhere;
