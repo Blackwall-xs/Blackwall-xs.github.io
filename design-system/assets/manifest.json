@@ -136,6 +136,11 @@
       "name": "blackwall-icon",
       "path": "assets/icons/blackwall-icon.svg",
       "role": "tiled vector icon on #080808 for launcher, window icon, favicon and app tiles"
+    },
+    {
+      "name": "blackwall-logo-animated",
+      "path": "assets/logos/blackwall-logo-animated.svg",
+      "role": "animated loop of the iceberg mark (white tip, red lower body), pure SVG/CSS, reduced-motion aware"
     }
   ],
   "icons": [
@@ -195,6 +200,10 @@
         512
       ],
       "use": "high-DPI launcher and store tile"
+    },
+    {
+      "path": "assets/icons/blackwall-icon-animated.svg",
+      "use": "animated loop of the tiled iceberg icon for header monogram and small UI slots; pure SVG/CSS, reduced-motion aware"
     }
   ],
   "social": [

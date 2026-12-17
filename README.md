@@ -100,8 +100,10 @@ and a 1200x630 card (`public/og-blackwall-1200x630.jpg`, declared with
 the same SVG and the hero uses the new blackwall logo from
 `design-system/assets/logos/`. Regenerate the derived icons and social card
 with `python design-system/tools/build_assets.py --public-dir public` and
-`node design-system/tools/render_icons.mjs`. The hero image is a 1:1 webp sized
-in the markup so the fold does not shift while it loads.
+`node design-system/tools/render_icons.mjs`; regenerate the animated hero
+mark with `python design-system/tools/build_animated_mark.py` and
+`python design-system/tools/build_animated_icon.py`. The hero art is an inline vector SVG, so it scales sharply and needs no
+image request.
 
 ## The status snapshot
 

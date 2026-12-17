@@ -33,6 +33,8 @@ design-system/
   assets/icons/                 tiled vector icon, blackwall-icon.ico, PNG sizes, favicon
   assets/social/                og-blackwall-1200x630.jpg
   tools/build_assets.py         derives logos, social card and ICO from originals
+  tools/build_animated_mark.py  builds the animated hero mark from blackwall-logo.svg
+  tools/build_animated_icon.py  builds the animated tiled icon from blackwall-icon.svg
   tools/render_icons.mjs        rasterizes the vector icon with Playwright
 ```
 
@@ -232,8 +234,10 @@ authoritative list; the variants are:
 | Asset | Files | Use |
 | :--- | :--- | :--- |
 | **Primary logo (blackwall)** | `assets/logos/blackwall-logo-1024.webp`, `blackwall-logo-512.webp`, `blackwall-logo-1024.jpg` | Hero, banners, documentation covers, large cards |
-| **Official vector icon** | `assets/logos/blackwall-logo.svg` (transparent mark, owner-supplied) | Source vector for print, UI and derived icon sets |
+| **Official vector icon** | `assets/logos/blackwall-logo.svg` (transparent mark, owner-supplied: iceberg with a white tip and a red lower body) | Source vector for print, UI and derived icon sets |
+| **Animated vector mark** | `assets/logos/blackwall-logo-animated.svg` | Hero/banner loop for web UI; facets break apart and reassemble triangle by triangle; pure SVG/CSS, pauses under `prefers-reduced-motion` |
 | **Tiled vector icon** | `assets/icons/blackwall-icon.svg`, `assets/icons/favicon.svg` | Launcher icon, Blackwall window icon, taskbar, favicon, app tiles |
+| **Animated tiled icon** | `assets/icons/blackwall-icon-animated.svg` | Header monogram / small icon loop; same triangle-by-triangle break-apart and reassemble at icon scale; reduced-motion aware |
 | **Windows/launcher icon set** | `assets/icons/blackwall-icon.ico` (16, 24, 32, 48, 64, 128, 256), `icon-16.png` to `icon-512.png`, `apple-touch-icon.png` (180) | Executable resource, launcher icon, window icon (`WM_SETICON`/`.ico`), PWA/app icons |
 | **BW monogram (alternate)** | `assets/logos/bw-logo-512.webp`, `bw-logo-256.webp`, `bw-logo-512.jpg`, `bw-mark-256.webp`, `bw-mark-128.webp` | Alternate monogram for places that already carried the BW mark; not the default project icon |
 | **Iceberg logo (alternate)** | `assets/logos/iceberg-logo-1024.webp`, `iceberg-logo-512.webp`, `iceberg-logo-1024.jpg` | Alternate raster rendering of the iceberg mark for large artwork |

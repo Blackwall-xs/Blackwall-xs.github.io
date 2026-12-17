@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import SiteBackground from './components/SiteBackground.vue'
 import AppHeader from './components/AppHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import StatusSection from './components/StatusSection.vue'
@@ -63,6 +64,7 @@ function selectTab(tab: TabId) {
 </script>
 
 <template>
+  <SiteBackground />
   <div id="top">
     <a class="skip-link" href="#status">{{ ui.skipTo }}</a>
 
