@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { Lang, UiStrings } from '../content/types'
+import monogram from '../../design-system/assets/icons/blackwall-icon.svg'
 
 const props = defineProps<{
   ui: UiStrings
@@ -91,7 +92,7 @@ onBeforeUnmount(() => {
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" :aria-label="ui.a11y.brandHome" @click="closeMenu">
-        <span class="monogram" aria-hidden="true">BW</span>
+        <img class="monogram" :src="monogram" alt="" width="32" height="32" />
         <span class="wordmark">Blackwall</span>
         <span class="badge mono">x64</span>
       </a>
@@ -226,16 +227,16 @@ onBeforeUnmount(() => {
      the sticky header; stay below the skip-link (z-20) so a focused skip-link
      remains visible at the top-left. */
   z-index: 15;
-  background: rgba(8, 8, 8, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--panel-border);
+  background: rgba(8, 8, 8, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
 
 .bar {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  height: 4rem;
+  gap: 1.4rem;
+  height: 4.5rem;
 }
 
 .brand {
@@ -253,34 +254,12 @@ onBeforeUnmount(() => {
 }
 
 .monogram {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 0.82rem;
-  letter-spacing: -0.09em;
-  color: var(--warm);
-  border: 1px solid var(--accent);
+  display: block;
+  width: 2.05rem;
+  height: 2.05rem;
+  flex: none;
   border-radius: var(--radius-sm);
-  background: #0b0b0b;
-  box-shadow:
-    0 0 10px rgba(229, 9, 20, 0.28),
-    inset 0 0 8px rgba(229, 9, 20, 0.14);
-  text-shadow: 0 0 6px rgba(255, 31, 41, 0.85);
-  overflow: hidden;
-}
-
-.monogram::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-top: 1px solid rgba(255, 31, 41, 0.28);
-  transform: skewX(-14deg);
-  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.3));
 }
 
 .wordmark {
@@ -304,15 +283,13 @@ onBeforeUnmount(() => {
 .links {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1.6rem;
   margin-left: auto;
-  font-family: var(--mono);
-  /* Section titles, not fine print: the nav is the primary map of the page, so
-     it carries body-copy size, muted (not faint) colour and only the tracking
-     keeps it a label. */
+  font-family: var(--sans);
   font-size: 0.94rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 
 .links a {

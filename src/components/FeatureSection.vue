@@ -46,28 +46,28 @@ const accent = (index: number) => accents[index % accents.length]
 }
 
 .head {
-  max-width: 62ch;
+  max-width: 66ch;
 }
 
 h2 {
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  margin-top: 0.75rem;
 }
 
 .intro {
   color: var(--muted);
-  margin-top: 0.7rem;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 .grid {
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 2.75rem 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 1.25rem;
 }
 
 .card {
@@ -77,19 +77,21 @@ h2 {
   /* The grid gap owns the spacing; the prose `li + li` rule would offset every
      card after the first. */
   margin: 0;
-  padding: 1.3rem 1.35rem 1.2rem;
+  gap: 0.8rem;
+  padding: 1.7rem 1.75rem 1.65rem;
   border: 1px solid var(--panel-border);
   border-top: 2px solid var(--card-accent, var(--signal-cyan));
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
   transition:
-    border-color 0.05s steps(1),
-    box-shadow 0.05s steps(1);
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .card:hover {
   border-color: var(--card-accent, var(--signal-cyan));
-  box-shadow: 0 0 24px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 16%, transparent);
+  box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 45%, transparent);
 }
 
 .card-top {
@@ -111,15 +113,15 @@ h2 {
 }
 
 h3 {
-  font-size: 1.02rem;
-  letter-spacing: -0.005em;
+  font-size: 1.1rem;
+  letter-spacing: 0;
   color: var(--text);
 }
 
 .body {
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.68;
+  font-size: 0.94rem;
+  line-height: 1.76;
   flex: 1;
 }
 
@@ -131,7 +133,7 @@ h3 {
   font-size: var(--fs-label);
   letter-spacing: 0.05em;
   color: var(--faint);
-  padding-top: 0.7rem;
+  padding-top: 0.95rem;
   border-top: 1px solid var(--border);
 }
 

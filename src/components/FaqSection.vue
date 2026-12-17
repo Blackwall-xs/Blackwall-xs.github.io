@@ -50,22 +50,22 @@ const accent = (index: number) => accents[index % accents.length]
 }
 
 h2 {
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  margin-top: 0.75rem;
 }
 
 .intro {
   color: var(--muted);
-  margin-top: 0.7rem;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 .list {
-  margin-top: 2rem;
+  margin-top: 2.75rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 1rem;
   align-items: start;
 }
 
@@ -74,6 +74,7 @@ h2 {
   border-left: 2px solid var(--faq-accent, var(--signal-cyan));
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
   overflow: hidden;
 }
 
@@ -86,13 +87,13 @@ h2 {
 summary {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 1rem 1.15rem;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
   cursor: pointer;
   list-style: none;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 550;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--text);
 }
 
@@ -146,10 +147,10 @@ summary:hover {
 }
 
 .a {
-  padding: 0 1.15rem 1.1rem;
+  padding: 0 1.4rem 1.35rem;
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.72;
+  font-size: 0.95rem;
+  line-height: 1.78;
   max-width: 72ch;
 }
 

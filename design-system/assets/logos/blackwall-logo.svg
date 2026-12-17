@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="redGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <g id="iceberg-bottom" stroke="#FF1E38" stroke-width="1.6" stroke-linejoin="round" filter="url(#redGlow)">
+    
+    <polygon points="128,178 102,224 164,246" fill="#991B1B" />
+    <polygon points="128,178 164,246 182,178" fill="#7F1D1D" />
+    <polygon points="182,178 164,246 224,232" fill="#B91C1C" />
+    <polygon points="182,178 224,232 248,178" fill="#DC2626" />
+    <polygon points="248,178 224,232 292,248" fill="#991B1B" />
+    <polygon points="248,178 292,248 318,178" fill="#6B0F1A" />
+    <polygon points="318,178 292,248 348,226" fill="#7F1D1D" />
+    <polygon points="318,178 348,226 384,178" fill="#5C0A0A" />
+    <polygon points="384,178 348,226 410,222" fill="#881337" />
+
+    
+    <polygon points="102,224 118,282 164,246" fill="#6B0F1A" />
+    <polygon points="164,246 118,282 188,298" fill="#4C0519" />
+    <polygon points="164,246 188,298 224,232" fill="#7F1D1D" />
+    <polygon points="224,232 188,298 258,292" fill="#991B1B" />
+    <polygon points="224,232 258,292 292,248" fill="#5C0A0A" />
+    <polygon points="292,248 258,292 332,304" fill="#6B0F1A" />
+    <polygon points="292,248 332,304 348,226" fill="#450A0A" />
+    <polygon points="348,226 332,304 392,282" fill="#5C0A0A" />
+    <polygon points="348,226 392,282 410,222" fill="#7F1D1D" />
+
+    
+    <polygon points="118,282 146,348 188,298" fill="#450A0A" />
+    <polygon points="188,298 146,348 214,360" fill="#5C0A0A" />
+    <polygon points="188,298 214,360 258,292" fill="#3B0606" />
+    <polygon points="258,292 214,360 296,356" fill="#6B0F1A" />
+    <polygon points="258,292 296,356 332,304" fill="#450A0A" />
+    <polygon points="332,304 296,356 362,350" fill="#5C0A0A" />
+    <polygon points="332,304 362,350 392,282" fill="#3B0606" />
+
+    
+    <polygon points="146,348 188,412 214,360" fill="#5C0A0A" />
+    <polygon points="214,360 188,412 248,418" fill="#450A0A" />
+    <polygon points="214,360 248,418 296,356" fill="#2D0404" />
+    <polygon points="296,356 248,418 314,414" fill="#5C0A0A" />
+    <polygon points="296,356 314,414 362,350" fill="#450A0A" />
+
+    
+    <polygon points="188,412 256,472 248,418" fill="#6B0F1A" />
+    <polygon points="248,418 256,472 314,414" fill="#3B0606" />
+  </g>
+
+  
+  <g id="iceberg-tip" stroke="#E2E8F0" stroke-width="0.6" stroke-linejoin="round">
+    <polygon points="256,56 212,114 244,124" fill="#FFFFFF" />
+    <polygon points="256,56 244,124 296,86" fill="#CBD5E1" />
+    <polygon points="296,86 244,124 284,138" fill="#94A3B8" />
+    <polygon points="296,86 284,138 316,124" fill="#E2E8F0" />
+    <polygon points="212,114 186,110 212,154" fill="#F8FAFC" />
+    <polygon points="212,114 212,154 244,124" fill="#E2E8F0" />
+    <polygon points="186,110 154,152 212,154" fill="#FFFFFF" />
+    <polygon points="154,152 128,178 182,178" fill="#E2E8F0" />
+    <polygon points="154,152 182,178 212,154" fill="#CBD5E1" />
+    <polygon points="212,154 182,178 248,178" fill="#F8FAFC" />
+    <polygon points="212,154 248,178 244,124" fill="#94A3B8" />
+    <polygon points="244,124 248,178 284,138" fill="#F1F5F9" />
+    <polygon points="284,138 248,178 318,178" fill="#94A3B8" />
+    <polygon points="284,138 318,178 334,156" fill="#CBD5E1" />
+    <polygon points="284,138 334,156 316,124" fill="#64748B" />
+    <polygon points="316,124 334,156 344,128" fill="#F1F5F9" />
+    <polygon points="344,128 334,156 364,156" fill="#94A3B8" />
+    <polygon points="334,156 318,178 384,178" fill="#64748B" />
+    <polygon points="334,156 384,178 364,156" fill="#CBD5E1" />
+  </g>
+
+  
+  <line x1="126" y1="178" x2="386" y2="178" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+</svg>

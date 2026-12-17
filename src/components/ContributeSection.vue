@@ -92,9 +92,9 @@ const GITHUB_REPO = 'https://github.com/Blackwall-xs/blackwall-core'
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 2.5rem;
   flex-wrap: wrap;
-  padding: 1.85rem 1.95rem;
+  padding: 2.6rem 2.7rem;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
   background:
@@ -108,58 +108,59 @@ const GITHUB_REPO = 'https://github.com/Blackwall-xs/blackwall-core'
 }
 
 h2 {
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  margin-top: 0.75rem;
 }
 
 .intro {
   color: var(--muted);
-  margin-top: 0.7rem;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 .cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.85rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 0.65rem 1.05rem;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  justify-content: center;
+  min-height: 2.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text);
-  background: var(--panel);
+  background: rgba(255, 255, 255, 0.035);
   transition:
-    border-color 0.05s steps(1),
-    color 0.05s steps(1),
-    background 0.05s steps(1);
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .btn:hover {
   text-decoration: none;
   border-color: var(--warm);
-  background: var(--warm);
-  color: #080808;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
 }
 
 .btn.solid {
-  background: var(--warm);
-  border-color: var(--warm);
-  color: #080808;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .btn.solid:hover {
-  background: color-mix(in srgb, var(--warm) 82%, #ffffff);
-  border-color: color-mix(in srgb, var(--warm) 82%, #ffffff);
+  background: #ffffff;
+  border-color: #ffffff;
   color: #080808;
 }
 
@@ -178,8 +179,8 @@ h2 {
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.25rem;
-  margin-top: 2.25rem;
+  gap: 2.75rem;
+  margin-top: 2.9rem;
 }
 
 .steps,
@@ -392,7 +393,7 @@ h2 {
     gap: 1.9rem;
   }
   .band {
-    padding: 1.5rem 1.3rem;
+    padding: 1.8rem 1.5rem;
   }
 }
 </style>

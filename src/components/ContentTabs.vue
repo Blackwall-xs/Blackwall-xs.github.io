@@ -99,48 +99,48 @@ function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 h2 {
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  margin-top: 0.75rem;
 }
 
 .intro {
   color: var(--muted);
-  margin-top: 0.7rem;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 .tablist {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 1.85rem 0 0;
-  padding: 0.35rem;
+  gap: 0.4rem;
+  margin: 2.4rem 0 0;
+  padding: 0.4rem;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background: var(--panel);
   width: fit-content;
   max-width: 100%;
 }
 
 .tab {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--faint);
   background: none;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 0.46rem 1rem;
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.15rem;
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
   cursor: pointer;
   transition:
-    color 0.05s steps(1),
-    background 0.05s steps(1),
-    border-color 0.05s steps(1);
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .tab:hover {
@@ -155,7 +155,7 @@ h2 {
 }
 
 .panel {
-  margin-top: 1.85rem;
+  margin-top: 2.4rem;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -167,10 +167,10 @@ h2 {
 
 .section {
   background: var(--panel);
-  padding: 1.6rem 1.7rem;
+  padding: 2.25rem 2.4rem;
   display: grid;
   grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
-  gap: 1.75rem;
+  gap: 2.4rem;
 }
 
 h3 {
@@ -188,16 +188,16 @@ h3 {
 
 .body p {
   color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.72;
+  font-size: 0.97rem;
+  line-height: 1.78;
 }
 
 .bullets {
   margin: 0;
   padding-left: 1.1rem;
   color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.7;
+  font-size: 0.97rem;
+  line-height: 1.78;
 }
 
 .bullets li::marker {
@@ -206,7 +206,7 @@ h3 {
 
 .code {
   margin: 0;
-  padding: 1.05rem 1.15rem;
+  padding: 1.25rem 1.35rem;
   background: #0b0b0b;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -219,8 +219,8 @@ h3 {
 @media (max-width: 820px) {
   .section {
     grid-template-columns: 1fr;
-    gap: 0.8rem;
-    padding: 1.3rem 1.2rem;
+    gap: 1rem;
+    padding: 1.6rem 1.4rem;
   }
   .content {
     padding: var(--section-space) 0;

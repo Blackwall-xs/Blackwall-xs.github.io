@@ -28,13 +28,16 @@ Testing on other people's machines is not open at this stage.
 - Vite 5 + Vue 3 + TypeScript. `npm run build` type-checks first with
   `vue-tsc --noEmit`, so a broken component or a mistyped prop fails the build,
   not the browser.
-- Tailwind 3 utilities plus one global stylesheet with the design tokens in
-  `src/styles/base.css`; component styles are scoped per component.
+- Tailwind 3 utilities plus the shared BLACKWALL design system in
+  `design-system/`: `tokens.css` is imported by `src/styles/base.css` and
+  `tailwind.preset.cjs` is loaded by `tailwind.config.js`, so the site consumes
+  the same tokens and brand assets as every other Blackwall project. Component
+  styles are scoped per component.
 - No webfonts. The font stacks name only families the OS ships (Arial Black,
   Impact, Cascadia Mono, Consolas) plus a generic fallback, so a request to a
   font CDN is never made and the stack cannot claim a face it does not load.
 - Visual language: the BLACKWALL industrial security design system in
-  `design-system/` (palette, typography, HUD framing, no rounded corners). Only
+  `design-system/` (palette, typography, HUD framing, rounded containment). Only
   cyan, violet and ash are used as non-semantic decoration; green, amber,
   magenta and red are reserved for status data.
 - English is the default language. The PT/EN switch in the header is two real
@@ -91,10 +94,14 @@ fails on a half-translated change.
 
 `index.html` carries the canonical URL, `og:url`, `og:locale`, `og:site_name`
 and a 1200x630 card (`public/og-blackwall-1200x630.jpg`, declared with
-`og:image:width`/`height` so unfurls do not crop it). `public/favicon.svg` draws
-the BW monogram as paths, so it does not depend on the viewer's fonts. The hero
-banner is a 4:3 webp (`src/assets/`), sized in the markup so the fold does not
-shift while it loads.
+`og:image:width`/`height` so unfurls do not crop it). `public/favicon.svg` and
+`public/apple-touch-icon.png` are the tiled Blackwall vector icon from
+`design-system/assets/icons/` (no text or fonts); the header monogram imports
+the same SVG and the hero uses the new blackwall logo from
+`design-system/assets/logos/`. Regenerate the derived icons and social card
+with `python design-system/tools/build_assets.py --public-dir public` and
+`node design-system/tools/render_icons.mjs`. The hero image is a 1:1 webp sized
+in the markup so the fold does not shift while it loads.
 
 ## The status snapshot
 
