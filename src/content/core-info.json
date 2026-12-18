@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "source": "Blackwall-xs/blackwall-core",
   "coverage": {
     "percent": 99.9,
-    "covered": 694,
-    "total": 695
+    "covered": 697,
+    "total": 698
   },
-  "exports": 560,
+  "exports": 561,
   "tests": {
-    "passed": 189,
-    "total": 189
+    "passed": 220,
+    "total": 220
   },
   "target": "Xbox Series X|S (Gen9)",
   "opcodes": {
@@ -20,9 +20,9 @@
     {
       "name": "Audio (XAudio2 / AcpHal / xapu / chad)",
       "category": "Media",
-      "covered": 4,
-      "total": 5,
-      "percent": 80
+      "covered": 5,
+      "total": 6,
+      "percent": 83
     }
   ],
   "subsystemCount": 18
