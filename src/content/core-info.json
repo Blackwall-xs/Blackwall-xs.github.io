@@ -6,10 +6,10 @@
     "covered": 697,
     "total": 698
   },
-  "exports": 567,
+  "exports": 569,
   "tests": {
-    "passed": 230,
-    "total": 230
+    "passed": 232,
+    "total": 232
   },
   "target": "Xbox Series X|S (Gen9)",
   "opcodes": {
