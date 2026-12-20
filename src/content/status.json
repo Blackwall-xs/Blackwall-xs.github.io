@@ -68,11 +68,11 @@
     },
     {
       "id": "core",
-      "done": 257,
-      "active": 3,
-      "queued": 0,
+      "done": 267,
+      "active": 5,
+      "queued": 23,
       "blocked": 0,
-      "total": 260
+      "total": 295
     },
     {
       "id": "bench",
@@ -84,19 +84,19 @@
     }
   ],
   "totals": {
-    "done": 271,
-    "active": 3,
-    "queued": 0,
+    "done": 281,
+    "active": 5,
+    "queued": 23,
     "blocked": 0,
-    "total": 274
+    "total": 309
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "runConclusion": "success",
-    "runId": 50583705364,
+    "runId": 50616812766,
     "branch": "main",
-    "at": "2026-12-20T05:01:18Z"
+    "at": "2026-12-20T11:03:37Z"
   },
   "titleTesting": {
     "title": "GTA VI",
