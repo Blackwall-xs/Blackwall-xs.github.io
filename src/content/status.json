@@ -34,19 +34,19 @@
   "gates": [
     {
       "id": "G1",
-      "state": "pass"
+      "state": "fail"
     },
     {
       "id": "G2",
-      "state": "pass"
+      "state": "fail"
     },
     {
       "id": "G3",
-      "state": "pass"
+      "state": "fail"
     },
     {
       "id": "G4",
-      "state": "pass"
+      "state": "fail"
     }
   ],
   "tracks": [
@@ -68,11 +68,11 @@
     },
     {
       "id": "core",
-      "done": 257,
-      "active": 3,
-      "queued": 0,
+      "done": 263,
+      "active": 7,
+      "queued": 25,
       "blocked": 0,
-      "total": 260
+      "total": 295
     },
     {
       "id": "bench",
@@ -84,19 +84,19 @@
     }
   ],
   "totals": {
-    "done": 271,
-    "active": 3,
-    "queued": 0,
+    "done": 277,
+    "active": 7,
+    "queued": 25,
     "blocked": 0,
-    "total": 274
+    "total": 309
   },
   "ci": {
     "workflow": "CI",
-    "conclusion": "success",
-    "runConclusion": "success",
-    "runId": 50583705364,
+    "conclusion": "failure",
+    "runConclusion": "failure",
+    "runId": 50602782487,
     "branch": "main",
-    "at": "2026-12-20T05:01:18Z"
+    "at": "2026-12-20T08:37:07Z"
   },
   "titleTesting": {
     "title": "GTA VI",
