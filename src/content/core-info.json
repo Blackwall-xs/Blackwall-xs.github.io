@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "source": "Blackwall-xs/blackwall-core",
   "coverage": {
-    "percent": 99.9,
-    "covered": 697,
+    "percent": 100,
+    "covered": 698,
     "total": 698
   },
-  "exports": 575,
+  "exports": 600,
   "tests": {
-    "passed": 239,
-    "total": 239
+    "passed": 257,
+    "total": 257
   },
   "target": "Xbox Series X|S (Gen9)",
   "opcodes": {
@@ -18,11 +18,46 @@
   },
   "subsystems": [
     {
-      "name": "Audio (XAudio2 / AcpHal / xapu / chad)",
-      "category": "Media",
-      "covered": 5,
-      "total": 6,
-      "percent": 83
+      "name": "RDNA2 XS2 → DXIL Shader Lifter",
+      "category": "Graphics",
+      "covered": 477,
+      "total": 477,
+      "percent": 100
+    },
+    {
+      "name": "XUser & Identity",
+      "category": "xgameruntime",
+      "covered": 35,
+      "total": 35,
+      "percent": 100
+    },
+    {
+      "name": "XGameSave (persistent)",
+      "category": "xgameruntime",
+      "covered": 30,
+      "total": 30,
+      "percent": 100
+    },
+    {
+      "name": "Input (GameInput)",
+      "category": "Input",
+      "covered": 27,
+      "total": 27,
+      "percent": 100
+    },
+    {
+      "name": "XTaskQueue & XAsync",
+      "category": "xgameruntime",
+      "covered": 24,
+      "total": 24,
+      "percent": 100
+    },
+    {
+      "name": "Vulkan / Cross-Platform Backend",
+      "category": "Graphics",
+      "covered": 20,
+      "total": 20,
+      "percent": 100
     }
   ],
   "subsystemCount": 18
