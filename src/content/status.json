@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "stage": {
     "current": 3,
     "total": 4
@@ -69,8 +69,8 @@
     {
       "id": "core",
       "done": 365,
-      "active": 2,
-      "queued": 49,
+      "active": 3,
+      "queued": 48,
       "blocked": 0,
       "total": 416
     },
@@ -85,8 +85,8 @@
   ],
   "totals": {
     "done": 379,
-    "active": 2,
-    "queued": 49,
+    "active": 3,
+    "queued": 48,
     "blocked": 0,
     "total": 430
   },
