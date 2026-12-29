@@ -64,11 +64,11 @@ const CURRENT_STAGE = 3
 // and drops the whole status panel from the page. Stage names and the estimate
 // are UI strings in src/content/en.ts and pt.ts, so the snapshot carries only
 // the done flags.
-// Note: GTA VI is playable in compatibility mode (blackwall-compatibility,
+// Note: The title is playable in compatibility mode (blackwall-compatibility,
 // bwcompat.exe). STAGES above still tracks the native blackwall-core plan,
 // where stage 3 remains active at 80% until Core reaches its own exit gate.
 const TITLE_TESTING = {
-  title: 'GTA VI',
+  title: 'The title',
   stage: 'done',
   progress: 100,
   stages: Array.from({ length: 5 }, () => ({ done: true })),
