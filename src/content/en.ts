@@ -146,7 +146,7 @@ export const en: SiteData = {
     {
       question: 'Does it run games today?',
       answer:
-        'Yes, in compatibility mode. GTA VI is playable through Blackwall Compatibility (bwcompat.exe) launched with Lilith, using your own legally obtained copy. The native C++20 runner core (blackwall-core) is still in stage 3 and has not yet reached its first rendered frame.',
+        'Yes, in compatibility mode. The title is playable through Blackwall Compatibility (bwcompat.exe) launched with Lilith, using your own legally obtained copy. The native C++20 runner core (blackwall-core) is still in stage 3 and has not yet reached its first rendered frame.',
     },
     {
       question: 'Can I download it today?',

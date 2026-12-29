@@ -146,7 +146,7 @@ export const pt: SiteData = {
     {
       question: 'Já corre jogos?',
       answer:
-        'Sim, em modo de compatibilidade. O GTA VI é jogável através do Blackwall Compatibility (bwcompat.exe) iniciado com o Lilith, com a tua própria cópia obtida legalmente. O núcleo nativo C++20 (blackwall-core) ainda está na etapa 3 e ainda não atingiu o primeiro frame.',
+        'Sim, em modo de compatibilidade. O título é jogável através do Blackwall Compatibility (bwcompat.exe) iniciado com o Lilith, com a tua própria cópia obtida legalmente. O núcleo nativo C++20 (blackwall-core) ainda está na etapa 3 e ainda não atingiu o primeiro frame.',
     },
     {
       question: 'Posso descarregar hoje?',
