@@ -6,7 +6,7 @@ export const pt: SiteData = {
     simple: {
       title: 'O que é o Blackwall',
       intro:
-        'O Blackwall é um runner nativo x64 de títulos do Xbox Series X|S no Windows x64, e não é um emulador: nada da consola é emulado. Pega no código x64 do próprio título, mapeia-o para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz as chamadas gráficas para os equivalentes de PC. Hoje não corre nenhum título de ponta a ponta.',
+        'O Blackwall é um runner nativo x64 de títulos do Xbox Series X|S no Windows x64, e não é um emulador: nada da consola é emulado. Pega no código x64 do próprio título, mapeia-o para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz as chamadas gráficas para os equivalentes de PC. O primeiro título já é jogável em modo de compatibilidade (Blackwall Compatibility) através do Lilith, enquanto o núcleo nativo C++20 (blackwall-core) ainda trabalha para o primeiro frame.',
       sections: [
         {
           id: 'overview',
@@ -93,7 +93,7 @@ export const pt: SiteData = {
           id: 'current-state',
           heading: 'Estado atual',
           paragraphs: [
-            'O projeto está na etapa do núcleo, por isso o ranking ainda não está publicado. Enquanto o primeiro título não chegar a um frame, o painel de estado acima é o retrato honesto de onde o trabalho está.',
+            'O projeto está na etapa do núcleo, por isso o ranking ainda não está publicado. Enquanto o núcleo nativo não chegar a um frame, o painel de estado acima é o retrato honesto de onde o trabalho está.',
           ],
         },
       ],
@@ -127,7 +127,7 @@ export const pt: SiteData = {
     {
       meta: 'Núcleo · Frame',
       title: 'Entrega em PresentX',
-      body: 'Apresenta o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto.',
+      body: 'Apresenta o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto no núcleo nativo; o modo de compatibilidade usa o seu próprio caminho D3D12.',
       tag: 'tempo de frame',
     },
     {
@@ -146,12 +146,12 @@ export const pt: SiteData = {
     {
       question: 'Já corre jogos?',
       answer:
-        'Não. Nada corre de ponta a ponta: o runner está na etapa 3, o núcleo, e nenhum título comercial chegou a um arranque com um frame jogável. O painel de estado acima é o retrato honesto, porque vem das issues de tarefas e do README do runner, não de texto escrito à mão.',
+        'Sim, em modo de compatibilidade. O GTA VI é jogável através do Blackwall Compatibility (bwcompat.exe) iniciado com o Lilith, com a tua própria cópia obtida legalmente. O núcleo nativo C++20 (blackwall-core) ainda está na etapa 3 e ainda não atingiu o primeiro frame.',
     },
     {
       question: 'Posso descarregar hoje?',
       answer:
-        'Não. Não há release, nem download, nem instalador, porque nada corre de ponta a ponta. Qualquer build publicada no futuro exigiria uma nova decisão registada que diga o que é e quem a pode correr.',
+        'Nenhuma build de runner ou motor é disponibilizada neste site. O código-fonte do Blackwall Core, do Blackwall Compatibility e do launcher Lilith está nos repositórios públicos Blackwall-xs no GitHub, e correr um título exige a tua própria cópia obtida legalmente.',
     },
     {
       question: 'Em que ponto está o projeto no geral?',
@@ -210,7 +210,7 @@ export const pt: SiteData = {
       title: 'Títulos do Xbox Series X|S,',
       titleAccent: 'feitos para correr nativamente no Windows x64.',
       lead:
-        'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola, e hoje nenhum título corre de ponta a ponta.',
+        'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola. O primeiro título é jogável em modo de compatibilidade (Blackwall Compatibility); o núcleo nativo (blackwall-core) ainda trabalha para o primeiro frame.',
       privacyLabel: 'Repositórios públicos',
       privacy:
         'Desenvolvido em aberto no GitHub, sob a organização Blackwall-xs: este site é a janela pública de estado, e pull requests são bem-vindos.',
@@ -221,7 +221,7 @@ export const pt: SiteData = {
       core: 'Núcleo em C++20',
       statStages: 'Etapa',
       statTasks: 'tarefas concluídas',
-      noBuild: 'Ainda não há build para descarregar: sem release, sem instalador.',
+      noBuild: 'Sem build para descarregar neste site: o código está em Blackwall-xs.',
       statGates: 'Verificações a passar',
       statStack: 'Stack do núcleo',
       statStackValue: 'C++20 · D3D12 · DXIL',
@@ -310,7 +310,7 @@ export const pt: SiteData = {
         'Um retrato versionado das issues públicas de tarefas em Blackwall-xs/blackwall-core: a página nunca chama a API do GitHub em execução, e os números são atualizados pelos scripts dos retratos.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
-        'Progresso pelos estágios de teste do primeiro título. A barra preenche à medida que os estágios são concluídos.',
+        'Progresso pelos estágios de teste do primeiro título em modo de compatibilidade (Blackwall Compatibility). O núcleo nativo C++20 (blackwall-core) ainda trabalha para o primeiro frame.',
       titleTestingNotRunning: 'Exe não está a correr',
       titleTestingStageLabels: {
         notStarted: 'Ainda não iniciado',
@@ -325,7 +325,7 @@ export const pt: SiteData = {
         'Jogável (30fps estáveis)',
       ],
       titleTestingEstimate:
-        'Sem estimativa de início: o primeiro título ainda não entrou em teste.',
+        'Jogável no Blackwall Compatibility (bwcompat.exe) através do Lilith. O núcleo nativo Blackwall Core (blackwall-core) ainda não atingiu o primeiro frame.',
     },
     contribute: {
       eyebrow: 'Contribuir',

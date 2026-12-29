@@ -6,7 +6,7 @@ export const en: SiteData = {
     simple: {
       title: 'What Blackwall is',
       intro:
-        'Blackwall is a native x64 title runner for Xbox Series X|S software on Windows x64, and it is not an emulator: nothing of the console is emulated. It takes a title\'s own x64 code, maps it onto the host CPU, replaces the console libraries Windows does not have and translates the graphics calls to their PC equivalents. No title runs end to end on it today.',
+        'Blackwall is a native x64 title runner for Xbox Series X|S software on Windows x64, and it is not an emulator: nothing of the console is emulated. It takes a title\'s own x64 code, maps it onto the host CPU, replaces the console libraries Windows does not have and translates the graphics calls to their PC equivalents. The first title is now playable in compatibility mode (Blackwall Compatibility) launched through Lilith, while the native C++20 core (blackwall-core) is still working toward its first rendered frame.',
       sections: [
         {
           id: 'overview',
@@ -93,7 +93,7 @@ export const en: SiteData = {
           id: 'current-state',
           heading: 'Current state',
           paragraphs: [
-            'The project is in its core stage, so the ranking is not published yet. Until the first title reaches a frame, the project status panel above is the honest picture of where the work stands.',
+            'The project is in its core stage, so the ranking is not published yet. Until the native core reaches a frame, the project status panel above is the honest picture of where the work stands.',
           ],
         },
       ],
@@ -127,7 +127,7 @@ export const en: SiteData = {
     {
       meta: 'Core · Frame',
       title: 'PresentX hand-off',
-      body: 'Presents the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point yet.',
+      body: 'Presents the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point on the native core yet; compatibility mode uses its own D3D12 path.',
       tag: 'frame time',
     },
     {
@@ -146,12 +146,12 @@ export const en: SiteData = {
     {
       question: 'Does it run games today?',
       answer:
-        'No. Nothing runs end to end: the runner is in stage 3, the core, and no commercial title has been taken through a boot to a playable frame. The status panel above is the honest picture, because it comes from the task issues and the runner README rather than from hand-written copy.',
+        'Yes, in compatibility mode. GTA VI is playable through Blackwall Compatibility (bwcompat.exe) launched with Lilith, using your own legally obtained copy. The native C++20 runner core (blackwall-core) is still in stage 3 and has not yet reached its first rendered frame.',
     },
     {
       question: 'Can I download it today?',
       answer:
-        'No. There is no release, no download and no installer, because nothing runs end to end yet. Any future published build would need a new recorded decision that says what it is and who may run it.',
+        'No runner or engine build is offered from this site. Source code for Blackwall Core, Blackwall Compatibility and the Lilith launcher lives in the public Blackwall-xs GitHub repositories, and running a title requires your own legally obtained copy.',
     },
     {
       question: 'Where does the project stand overall?',
@@ -210,7 +210,7 @@ export const en: SiteData = {
       title: 'Xbox Series X|S titles,',
       titleAccent: 'built to run natively on Windows x64.',
       lead:
-        'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation, and no title runs end to end today.',
+        'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation. The first title is playable in compatibility mode (Blackwall Compatibility); the native core (blackwall-core) is still working toward its first rendered frame.',
       privacyLabel: 'Public repositories',
       privacy:
         'Developed in the open on GitHub under the Blackwall-xs organisation: this site is the public status window, and pull requests are welcome.',
@@ -221,7 +221,7 @@ export const en: SiteData = {
       core: 'C++20 core',
       statStages: 'Stage',
       statTasks: 'tasks done',
-      noBuild: 'No build to download yet: no release, no installer.',
+      noBuild: 'No build to download from this site: source lives in Blackwall-xs.',
       statGates: 'Gates passing',
       statStack: 'Core stack',
       statStackValue: 'C++20 · D3D12 · DXIL',
@@ -310,7 +310,7 @@ export const en: SiteData = {
         'A committed snapshot of the public task issues in Blackwall-xs/blackwall-core: the page never calls the GitHub API at runtime, and the numbers are refreshed by the snapshot scripts.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
-        'Progress through the test stages of the first title. The bar fills as stages complete.',
+        'Progress through the test stages of the first title in compatibility mode (Blackwall Compatibility). The native C++20 core (blackwall-core) is still working toward its first rendered frame.',
       titleTestingNotRunning: 'Executable not running',
       titleTestingStageLabels: {
         notStarted: 'Not started yet',
@@ -325,7 +325,7 @@ export const en: SiteData = {
         'Playable (stable 30fps)',
       ],
       titleTestingEstimate:
-        'No start estimate yet: the first title has not entered testing.',
+        'Playable in Blackwall Compatibility (bwcompat.exe) via Lilith. Native Blackwall Core (blackwall-core) has not yet reached a rendered frame.',
     },
     contribute: {
       eyebrow: 'Contribute',

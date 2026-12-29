@@ -56,18 +56,22 @@ const STAGES = [
 ]
 const CURRENT_STAGE = 3
 
-// The title test panel is a plan decision too: which title is being prepared,
-// how far that run has got, and which of the five stages are closed. It is kept
-// here and not only in status.json because this script rewrites that file: a
-// field maintained by hand alone is deleted by the next `npm run status`, and
-// StatusSection.vue then throws on titleTesting.progress and drops the whole
-// status panel from the page. Stage names and the estimate are UI strings in
-// src/content/en.ts and pt.ts, so the snapshot carries only the done flags.
+// The title test panel is a plan decision too: which title is being tracked,
+// how far compatibility-mode testing has got, and which of the five stages are
+// closed. It is kept here and not only in status.json because this script
+// rewrites that file: a field maintained by hand alone is deleted by the next
+// `npm run status`, and StatusSection.vue then throws on titleTesting.progress
+// and drops the whole status panel from the page. Stage names and the estimate
+// are UI strings in src/content/en.ts and pt.ts, so the snapshot carries only
+// the done flags.
+// Note: GTA VI is playable in compatibility mode (blackwall-compatibility,
+// bwcompat.exe). STAGES above still tracks the native blackwall-core plan,
+// where stage 3 remains active at 80% until Core reaches its own exit gate.
 const TITLE_TESTING = {
   title: 'GTA VI',
-  stage: 'notStarted',
-  progress: 0,
-  stages: Array.from({ length: 5 }, () => ({ done: false })),
+  stage: 'done',
+  progress: 100,
+  stages: Array.from({ length: 5 }, () => ({ done: true })),
 }
 
 function hasGh() {
